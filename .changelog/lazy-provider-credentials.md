@@ -1,1 +1,0 @@
-- The provider no longer fails to configure if `username`, `password` or `url` (or the `NXOS_USERNAME`, `NXOS_PASSWORD` and `NXOS_URL` environment variables) are missing; an error is reported only once a resource, data source or action uses a device without them, e.g. a configuration with `devices = []` or without resource instances needs no credentials

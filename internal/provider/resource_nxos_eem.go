@@ -1218,7 +1218,8 @@ func (r *EEMResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanReq
 	if len(EEMMinVersions) > 0 && r.data != nil {
 		var plan, config EEMResourceModel
 		if !req.Plan.Get(ctx, &plan).HasError() && !req.Config.Get(ctx, &config).HasError() && !plan.Device.IsUnknown() {
-			if device, ok := r.data.Devices[plan.Device.ValueString()]; ok && device.Managed {
+			// Errors of the device lookup are reported by Create and Update
+			if device, diags := r.data.GetDevice(plan.Device.ValueString(), false); !diags.HasError() && device.Managed {
 				resp.Diagnostics.Append(helpers.CheckMinVersion(ctx, device.Client, plan.Device.ValueString(), plan.toBody(config.EEM).Str, EEMMinVersions)...)
 				if resp.Diagnostics.HasError() {
 					return
@@ -1263,9 +1264,8 @@ func (r *EEMResource) Create(ctx context.Context, req resource.CreateRequest, re
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Create", plan.getDn()))
 
-	device, ok := r.data.Devices[plan.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", plan.Device.ValueString()))
+	device, diags := r.data.GetDevice(plan.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -1337,9 +1337,8 @@ func (r *EEMResource) Read(ctx context.Context, req resource.ReadRequest, resp *
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Read", state.Dn.ValueString()))
 
-	device, ok := r.data.Devices[state.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", state.Device.ValueString()))
+	device, diags := r.data.GetDevice(state.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -1420,9 +1419,8 @@ func (r *EEMResource) Update(ctx context.Context, req resource.UpdateRequest, re
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Update", plan.getDn()))
 
-	device, ok := r.data.Devices[plan.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", plan.Device.ValueString()))
+	device, diags := r.data.GetDevice(plan.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -1524,9 +1522,8 @@ func (r *EEMResource) Delete(ctx context.Context, req resource.DeleteRequest, re
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Delete", state.Dn.ValueString()))
 
-	device, ok := r.data.Devices[state.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", state.Device.ValueString()))
+	device, diags := r.data.GetDevice(state.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 

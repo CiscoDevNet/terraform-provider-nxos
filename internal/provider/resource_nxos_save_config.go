@@ -89,9 +89,8 @@ func (r *SaveConfigResource) Create(ctx context.Context, req resource.CreateRequ
 
 	tflog.Debug(ctx, "Beginning to save config")
 
-	d, ok := r.data.Devices[device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", device.ValueString()))
+	d, diags := r.data.GetDevice(device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -132,9 +131,8 @@ func (r *SaveConfigResource) Update(ctx context.Context, req resource.UpdateRequ
 
 	tflog.Debug(ctx, "Beginning to save config")
 
-	d, ok := r.data.Devices[device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", device.ValueString()))
+	d, diags := r.data.GetDevice(device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 

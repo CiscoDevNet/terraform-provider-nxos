@@ -367,7 +367,8 @@ func (r *MSDPResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRe
 	if len(MSDPMinVersions) > 0 && r.data != nil {
 		var plan, config MSDPResourceModel
 		if !req.Plan.Get(ctx, &plan).HasError() && !req.Config.Get(ctx, &config).HasError() && !plan.Device.IsUnknown() {
-			if device, ok := r.data.Devices[plan.Device.ValueString()]; ok && device.Managed {
+			// Errors of the device lookup are reported by Create and Update
+			if device, diags := r.data.GetDevice(plan.Device.ValueString(), false); !diags.HasError() && device.Managed {
 				resp.Diagnostics.Append(helpers.CheckMinVersion(ctx, device.Client, plan.Device.ValueString(), plan.toBody(config.MSDP).Str, MSDPMinVersions)...)
 				if resp.Diagnostics.HasError() {
 					return
@@ -412,9 +413,8 @@ func (r *MSDPResource) Create(ctx context.Context, req resource.CreateRequest, r
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Create", plan.getDn()))
 
-	device, ok := r.data.Devices[plan.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", plan.Device.ValueString()))
+	device, diags := r.data.GetDevice(plan.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -486,9 +486,8 @@ func (r *MSDPResource) Read(ctx context.Context, req resource.ReadRequest, resp 
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Read", state.Dn.ValueString()))
 
-	device, ok := r.data.Devices[state.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", state.Device.ValueString()))
+	device, diags := r.data.GetDevice(state.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -569,9 +568,8 @@ func (r *MSDPResource) Update(ctx context.Context, req resource.UpdateRequest, r
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Update", plan.getDn()))
 
-	device, ok := r.data.Devices[plan.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", plan.Device.ValueString()))
+	device, diags := r.data.GetDevice(plan.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -673,9 +671,8 @@ func (r *MSDPResource) Delete(ctx context.Context, req resource.DeleteRequest, r
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Delete", state.Dn.ValueString()))
 
-	device, ok := r.data.Devices[state.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", state.Device.ValueString()))
+	device, diags := r.data.GetDevice(state.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 

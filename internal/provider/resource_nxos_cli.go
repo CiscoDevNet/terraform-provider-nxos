@@ -87,9 +87,8 @@ func (r *CliResource) Create(ctx context.Context, req resource.CreateRequest, re
 
 	tflog.Debug(ctx, "Beginning to send CLI commands")
 
-	d, ok := r.data.Devices[device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddAttributeError(path.Root("device"), "Invalid device", fmt.Sprintf("Device '%s' does not exist in provider configuration.", device.ValueString()))
+	d, diags := r.data.GetDevice(device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -130,9 +129,8 @@ func (r *CliResource) Update(ctx context.Context, req resource.UpdateRequest, re
 
 	tflog.Debug(ctx, "Beginning to send CLI commands")
 
-	d, ok := r.data.Devices[device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddAttributeError(path.Root("device"), "Invalid device", fmt.Sprintf("Device '%s' does not exist in provider configuration.", device.ValueString()))
+	d, diags := r.data.GetDevice(device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 

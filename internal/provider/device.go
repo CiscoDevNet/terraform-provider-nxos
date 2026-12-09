@@ -24,9 +24,82 @@ import (
 	"strings"
 
 	"github.com/CiscoDevNet/terraform-provider-nxos/internal/provider/helpers"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/netascode/go-nxos"
 )
+
+// newProviderDataDevice returns a device connecting to url with the given credentials. If any of them is
+// missing, the device has no client and records what is missing, which GetDevice reports once a resource,
+// data source or action uses the device.
+func newProviderDataDevice(url, username, password string, insecure bool, retries int64, managed bool) *NxosProviderDataDevice {
+	device := &NxosProviderDataDevice{Managed: managed}
+	if username == "" {
+		device.missing = append(device.missing, "username")
+	}
+	if password == "" {
+		device.missing = append(device.missing, "password")
+	}
+	if url == "" {
+		device.missing = append(device.missing, "url")
+	}
+	if len(device.missing) == 0 {
+		// NewClient does not connect to the device and does not fail
+		device.Client, _ = nxos.NewClient(url, username, password, insecure, nxos.MaxRetries(int(retries)))
+	}
+	return device
+}
+
+// GetDevice returns the device of a resource or action by name ("" selects the default device). It fails if
+// the device is not part of the provider configuration, or if it is managed but has no usable connection
+// because its username, password or URL is missing. Unmanaged devices are never contacted, so they are
+// returned without a connection as well. If connected is true, which is meant for data sources that read
+// from the device regardless of `managed`, it fails for unmanaged devices without a connection too.
+func (d *NxosProviderData) GetDevice(name string, connected bool) (*NxosProviderDataDevice, diag.Diagnostics) {
+	var diags diag.Diagnostics
+	if d == nil {
+		diags.AddError("Unconfigured provider", "The provider has not been configured, e.g. because its configuration contains values that are only known after apply.")
+		return nil, diags
+	}
+	device, ok := d.Devices[name]
+	if !ok {
+		diags.AddAttributeError(path.Root("device"), "Invalid device", fmt.Sprintf("Device '%s' does not exist in provider configuration.", name))
+		return nil, diags
+	}
+	if device.Client != nil || (!device.Managed && !connected) {
+		return device, diags
+	}
+	for _, setting := range device.missing {
+		diags.AddError(missingSettingSummary(name, setting), missingSettingDetail(name, setting))
+	}
+	return nil, diags
+}
+
+func missingSettingSummary(device, setting string) string {
+	label := setting
+	if setting == "url" {
+		label = "URL"
+	}
+	if device == "" {
+		return fmt.Sprintf("Unable to find %s for the default device", label)
+	}
+	return fmt.Sprintf("Unable to find %s for device %s", label, device)
+}
+
+func missingSettingDetail(device, setting string) string {
+	env := "NXOS_" + strings.ToUpper(setting)
+	switch {
+	case device == "" && setting == "url":
+		return fmt.Sprintf("Set `url` or %s, or add the device to `devices` and select it with the `device` attribute.", env)
+	case device == "":
+		return fmt.Sprintf("Set `%s` or %s. The default device is used if the `device` attribute is not set.", setting, env)
+	case setting == "url":
+		return fmt.Sprintf("Set `url` of device %s in `devices`.", device)
+	default:
+		return fmt.Sprintf("Set `%s` or %s, or `%s` of device %s in `devices`.", setting, env, setting, device)
+	}
+}
 
 // GetSubtree reads the object at dn including its subtree, restricted to the given child classes.
 // Classes with a minimum version higher than the device version (minVersions) are omitted. On a best

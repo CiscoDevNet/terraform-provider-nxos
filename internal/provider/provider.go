@@ -79,8 +79,11 @@ type NxosProviderData struct {
 }
 
 type NxosProviderDataDevice struct {
+	// Client is nil if the device has no usable connection, see missing
 	Client  *nxos.Client
 	Managed bool
+	// Connection settings missing to create the client ("username", "password" or "url"), reported by GetDevice
+	missing []string
 	// Classes reported as unknown by the device, see GetSubtree
 	unsupportedClassesMutex sync.Mutex
 	unsupportedClasses      map[string]bool
@@ -172,7 +175,8 @@ func (p *NxosProvider) Configure(ctx context.Context, req provider.ConfigureRequ
 		return
 	}
 
-	// User must provide a username to the provider
+	// Missing credentials or URLs do not fail the configuration, as resources might not use the device
+	// (e.g. with count = 0). They are reported when a resource, data source or action uses the device.
 	var username string
 	if config.Username.IsUnknown() {
 		// Cannot connect to client with an unknown value
@@ -189,16 +193,6 @@ func (p *NxosProvider) Configure(ctx context.Context, req provider.ConfigureRequ
 		username = config.Username.ValueString()
 	}
 
-	if username == "" {
-		// Error vs warning - empty value must stop execution
-		resp.Diagnostics.AddError(
-			"Unable to find username",
-			"Username cannot be an empty string",
-		)
-		return
-	}
-
-	// User must provide a password to the provider
 	var password string
 	if config.Password.IsUnknown() {
 		// Cannot connect to client with an unknown value
@@ -215,16 +209,6 @@ func (p *NxosProvider) Configure(ctx context.Context, req provider.ConfigureRequ
 		password = config.Password.ValueString()
 	}
 
-	if password == "" {
-		// Error vs warning - empty value must stop execution
-		resp.Diagnostics.AddError(
-			"Unable to find password",
-			"Password cannot be an empty string",
-		)
-		return
-	}
-
-	// User must provide a username to the provider
 	var url string
 	if config.URL.IsUnknown() {
 		// Cannot connect to client with an unknown value
@@ -242,15 +226,6 @@ func (p *NxosProvider) Configure(ctx context.Context, req provider.ConfigureRequ
 		}
 	} else {
 		url = config.URL.ValueString()
-	}
-
-	if url == "" {
-		// Error vs warning - empty value must stop execution
-		resp.Diagnostics.AddError(
-			"Unable to find url",
-			"URL cannot be an empty string",
-		)
-		return
 	}
 
 	var insecure bool
@@ -342,16 +317,7 @@ func (p *NxosProvider) Configure(ctx context.Context, req provider.ConfigureRequ
 	data := NxosProviderData{DeletionPolicy: deletionPolicy}
 	data.Devices = make(map[string]*NxosProviderDataDevice)
 
-	c, err := nxos.NewClient(url, username, password, insecure, nxos.MaxRetries(int(retries)))
-	if err != nil {
-		resp.Diagnostics.AddError(
-			"Unable to create client",
-			"Unable to create nxos client:\n\n"+err.Error(),
-		)
-		return
-	}
-
-	data.Devices[""] = &NxosProviderDataDevice{Client: c, Managed: true}
+	data.Devices[""] = newProviderDataDevice(url, username, password, insecure, retries, true)
 
 	for _, device := range config.Devices {
 		var managed bool
@@ -377,16 +343,7 @@ func (p *NxosProvider) Configure(ctx context.Context, req provider.ConfigureRequ
 		if !device.Password.IsNull() && !device.Password.IsUnknown() {
 			devicePassword = device.Password.ValueString()
 		}
-		c, err := nxos.NewClient(device.URL.ValueString(), deviceUsername, devicePassword, insecure, nxos.MaxRetries(int(retries)))
-		if err != nil {
-			resp.Diagnostics.AddError(
-				"Unable to create client",
-				"Unable to create nxos client:\n\n"+err.Error(),
-			)
-			return
-		}
-
-		data.Devices[device.Name.ValueString()] = &NxosProviderDataDevice{Client: c, Managed: managed}
+		data.Devices[device.Name.ValueString()] = newProviderDataDevice(device.URL.ValueString(), deviceUsername, devicePassword, insecure, retries, managed)
 	}
 
 	resp.DataSourceData = &data

@@ -197,7 +197,8 @@ func (r *ICMPv6Resource) ModifyPlan(ctx context.Context, req resource.ModifyPlan
 	if len(ICMPv6MinVersions) > 0 && r.data != nil {
 		var plan, config ICMPv6ResourceModel
 		if !req.Plan.Get(ctx, &plan).HasError() && !req.Config.Get(ctx, &config).HasError() && !plan.Device.IsUnknown() {
-			if device, ok := r.data.Devices[plan.Device.ValueString()]; ok && device.Managed {
+			// Errors of the device lookup are reported by Create and Update
+			if device, diags := r.data.GetDevice(plan.Device.ValueString(), false); !diags.HasError() && device.Managed {
 				resp.Diagnostics.Append(helpers.CheckMinVersion(ctx, device.Client, plan.Device.ValueString(), plan.toBody(config.ICMPv6).Str, ICMPv6MinVersions)...)
 				if resp.Diagnostics.HasError() {
 					return
@@ -242,9 +243,8 @@ func (r *ICMPv6Resource) Create(ctx context.Context, req resource.CreateRequest,
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Create", plan.getDn()))
 
-	device, ok := r.data.Devices[plan.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", plan.Device.ValueString()))
+	device, diags := r.data.GetDevice(plan.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -316,9 +316,8 @@ func (r *ICMPv6Resource) Read(ctx context.Context, req resource.ReadRequest, res
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Read", state.Dn.ValueString()))
 
-	device, ok := r.data.Devices[state.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", state.Device.ValueString()))
+	device, diags := r.data.GetDevice(state.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -399,9 +398,8 @@ func (r *ICMPv6Resource) Update(ctx context.Context, req resource.UpdateRequest,
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Update", plan.getDn()))
 
-	device, ok := r.data.Devices[plan.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", plan.Device.ValueString()))
+	device, diags := r.data.GetDevice(plan.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -503,9 +501,8 @@ func (r *ICMPv6Resource) Delete(ctx context.Context, req resource.DeleteRequest,
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Delete", state.Dn.ValueString()))
 
-	device, ok := r.data.Devices[state.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", state.Device.ValueString()))
+	device, diags := r.data.GetDevice(state.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 

@@ -76,9 +76,8 @@ func (r *SaveConfigAction) Invoke(ctx context.Context, req action.InvokeRequest,
 
 	tflog.Debug(ctx, "Beginning to save config")
 
-	d, ok := r.data.Devices[device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddAttributeError(path.Root("device"), "Invalid device", fmt.Sprintf("Device '%s' does not exist in provider configuration.", device.ValueString()))
+	d, diags := r.data.GetDevice(device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 

@@ -355,9 +355,8 @@ func (d *TelemetryDataSource) Read(ctx context.Context, req datasource.ReadReque
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Read", config.getDn()))
 
-	device, ok := d.data.Devices[config.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", config.Device.ValueString()))
+	device, diags := d.data.GetDevice(config.Device.ValueString(), true)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 

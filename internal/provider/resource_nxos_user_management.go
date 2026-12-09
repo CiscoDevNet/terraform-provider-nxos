@@ -1505,7 +1505,8 @@ func (r *UserManagementResource) ModifyPlan(ctx context.Context, req resource.Mo
 	if len(UserManagementMinVersions) > 0 && r.data != nil {
 		var plan, config UserManagementResourceModel
 		if !req.Plan.Get(ctx, &plan).HasError() && !req.Config.Get(ctx, &config).HasError() && !plan.Device.IsUnknown() {
-			if device, ok := r.data.Devices[plan.Device.ValueString()]; ok && device.Managed {
+			// Errors of the device lookup are reported by Create and Update
+			if device, diags := r.data.GetDevice(plan.Device.ValueString(), false); !diags.HasError() && device.Managed {
 				resp.Diagnostics.Append(helpers.CheckMinVersion(ctx, device.Client, plan.Device.ValueString(), plan.toBody(config.UserManagement).Str, UserManagementMinVersions)...)
 				if resp.Diagnostics.HasError() {
 					return
@@ -1550,9 +1551,8 @@ func (r *UserManagementResource) Create(ctx context.Context, req resource.Create
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Create", plan.getDn()))
 
-	device, ok := r.data.Devices[plan.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", plan.Device.ValueString()))
+	device, diags := r.data.GetDevice(plan.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -1624,9 +1624,8 @@ func (r *UserManagementResource) Read(ctx context.Context, req resource.ReadRequ
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Read", state.Dn.ValueString()))
 
-	device, ok := r.data.Devices[state.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", state.Device.ValueString()))
+	device, diags := r.data.GetDevice(state.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -1707,9 +1706,8 @@ func (r *UserManagementResource) Update(ctx context.Context, req resource.Update
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Update", plan.getDn()))
 
-	device, ok := r.data.Devices[plan.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", plan.Device.ValueString()))
+	device, diags := r.data.GetDevice(plan.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -1811,9 +1809,8 @@ func (r *UserManagementResource) Delete(ctx context.Context, req resource.Delete
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Delete", state.Dn.ValueString()))
 
-	device, ok := r.data.Devices[state.Device.ValueString()]
-	if !ok {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find device '%s' in provider configuration", state.Device.ValueString()))
+	device, diags := r.data.GetDevice(state.Device.ValueString(), false)
+	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
 	}
 

@@ -39,259 +39,260 @@ import (
 // Section below is generated&owned by "gen/generator.go". //template:begin types
 
 type System struct {
-	Device                                        types.String                                  `tfsdk:"device"`
-	Dn                                            types.String                                  `tfsdk:"id"`
-	Name                                          types.String                                  `tfsdk:"name"`
-	EthernetMtu                                   types.Int64                                   `tfsdk:"ethernet_mtu"`
-	EthernetDefaultAdminState                     types.String                                  `tfsdk:"ethernet_default_admin_state"`
-	EthernetAdminLinkDownSyslogLevel              types.Int64                                   `tfsdk:"ethernet_admin_link_down_syslog_level"`
-	EthernetAdminLinkUpSyslogLevel                types.Int64                                   `tfsdk:"ethernet_admin_link_up_syslog_level"`
-	EthernetAdminState                            types.String                                  `tfsdk:"ethernet_admin_state"`
-	EthernetAllowUnsupportedSfp                   types.Bool                                    `tfsdk:"ethernet_allow_unsupported_sfp"`
-	EthernetChassisInfrastructureAdaptorVlan      types.Int64                                   `tfsdk:"ethernet_chassis_infrastructure_adaptor_vlan"`
-	EthernetChassisInfrastructureEpdsPortNumber   types.Int64                                   `tfsdk:"ethernet_chassis_infrastructure_epds_port_number"`
-	EthernetChassisInfrastructureIpv6Address      types.String                                  `tfsdk:"ethernet_chassis_infrastructure_ipv6_address"`
-	EthernetChassisInfrastructureVlan             types.Int64                                   `tfsdk:"ethernet_chassis_infrastructure_vlan"`
-	EthernetChassisManagementInstance             types.String                                  `tfsdk:"ethernet_chassis_management_instance"`
-	EthernetChassisManagementInstanceFabricNumber types.String                                  `tfsdk:"ethernet_chassis_management_instance_fabric_number"`
-	EthernetControl                               types.String                                  `tfsdk:"ethernet_control"`
-	EthernetInterfaceSyslogInfo                   types.String                                  `tfsdk:"ethernet_interface_syslog_info"`
-	EthernetLogEvent                              types.String                                  `tfsdk:"ethernet_log_event"`
-	EthernetDefaultLayer                          types.String                                  `tfsdk:"ethernet_default_layer"`
-	EthernetSystemInterfaceAdminState             types.String                                  `tfsdk:"ethernet_system_interface_admin_state"`
-	EthernetSystemLinkFailureLaserOn              types.Bool                                    `tfsdk:"ethernet_system_link_failure_laser_on"`
-	EthernetSystemStormControlMultiThreshold      types.Bool                                    `tfsdk:"ethernet_system_storm_control_multi_threshold"`
-	EthernetVlanTagNative                         types.Bool                                    `tfsdk:"ethernet_vlan_tag_native"`
-	ErrdisableRecoveryAdminState                  types.String                                  `tfsdk:"errdisable_recovery_admin_state"`
-	ErrdisableRecoveryControl                     types.String                                  `tfsdk:"errdisable_recovery_control"`
-	ErrdisableRecoveryInterval                    types.Int64                                   `tfsdk:"errdisable_recovery_interval"`
-	ErrdisableEvents                              map[string]SystemErrdisableEvents             `tfsdk:"errdisable_events"`
-	ArpAdminState                                 types.String                                  `tfsdk:"arp_admin_state"`
-	ArpInstanceAdminState                         types.String                                  `tfsdk:"arp_instance_admin_state"`
-	ArpAllowStaticArpOutsideSubnet                types.String                                  `tfsdk:"arp_allow_static_arp_outside_subnet"`
-	ArpUnnumberedSviSoftwareReplication           types.String                                  `tfsdk:"arp_unnumbered_svi_software_replication"`
-	ArpCacheLimit                                 types.Int64                                   `tfsdk:"arp_cache_limit"`
-	ArpCacheSyslogRate                            types.Int64                                   `tfsdk:"arp_cache_syslog_rate"`
-	ArpControl                                    types.String                                  `tfsdk:"arp_control"`
-	ArpEvpnTimeout                                types.Int64                                   `tfsdk:"arp_evpn_timeout"`
-	ArpInterfaceCacheLimit                        types.Int64                                   `tfsdk:"arp_interface_cache_limit"`
-	ArpIpAdjacencyRouteDistance                   types.Int64                                   `tfsdk:"arp_ip_adjacency_route_distance"`
-	ArpIpArpCos                                   types.Int64                                   `tfsdk:"arp_ip_arp_cos"`
-	ArpOffListTimeout                             types.Int64                                   `tfsdk:"arp_off_list_timeout"`
-	ArpRarpFabricForwarding                       types.String                                  `tfsdk:"arp_rarp_fabric_forwarding"`
-	ArpRarpFabricForwardingRate                   types.Int64                                   `tfsdk:"arp_rarp_fabric_forwarding_rate"`
-	ArpResolveOutsideSubnet                       types.String                                  `tfsdk:"arp_resolve_outside_subnet"`
-	ArpSuppressionTimeout                         types.Int64                                   `tfsdk:"arp_suppression_timeout"`
-	ArpTimeout                                    types.Int64                                   `tfsdk:"arp_timeout"`
-	ArpVrfs                                       map[string]SystemArpVrfs                      `tfsdk:"arp_vrfs"`
-	ArpVpcDomains                                 map[string]SystemArpVpcDomains                `tfsdk:"arp_vpc_domains"`
-	NdAdminState                                  types.String                                  `tfsdk:"nd_admin_state"`
-	NdAcceptSolicitNeighborEntry                  types.String                                  `tfsdk:"nd_accept_solicit_neighbor_entry"`
-	NdInstanceAdminState                          types.String                                  `tfsdk:"nd_instance_admin_state"`
-	NdAgingInterval                               types.Int64                                   `tfsdk:"nd_aging_interval"`
-	NdCacheLimit                                  types.Int64                                   `tfsdk:"nd_cache_limit"`
-	NdCacheSyslogRate                             types.Int64                                   `tfsdk:"nd_cache_syslog_rate"`
-	NdControl                                     types.String                                  `tfsdk:"nd_control"`
-	NdIpv6AdjacencyRouteDistance                  types.Int64                                   `tfsdk:"nd_ipv6_adjacency_route_distance"`
-	NdOffListTimeout                              types.Int64                                   `tfsdk:"nd_off_list_timeout"`
-	NdProbeIntervalForSolicitNeighbor             types.Int64                                   `tfsdk:"nd_probe_interval_for_solicit_neighbor"`
-	NdSolicitNeighborAdvertisement                types.String                                  `tfsdk:"nd_solicit_neighbor_advertisement"`
-	NdVrfs                                        map[string]SystemNdVrfs                       `tfsdk:"nd_vrfs"`
-	NdVpcDomains                                  map[string]SystemNdVpcDomains                 `tfsdk:"nd_vpc_domains"`
-	TcpUdpAdminState                              types.String                                  `tfsdk:"tcp_udp_admin_state"`
-	TcpDscpLocallyOriginatedPackets               types.Int64                                   `tfsdk:"tcp_dscp_locally_originated_packets"`
-	TcpPathMtuDiscovery                           types.String                                  `tfsdk:"tcp_path_mtu_discovery"`
-	TcpSynWaitTime                                types.Int64                                   `tfsdk:"tcp_syn_wait_time"`
-	TcpEndPortRange                               types.Int64                                   `tfsdk:"tcp_end_port_range"`
-	TcpMss                                        types.Int64                                   `tfsdk:"tcp_mss"`
-	TcpStartPortRange                             types.Int64                                   `tfsdk:"tcp_start_port_range"`
-	ClockAdminState                               types.String                                  `tfsdk:"clock_admin_state"`
-	ClockAuthenticationState                      types.String                                  `tfsdk:"clock_authentication_state"`
-	ClockFormat                                   types.String                                  `tfsdk:"clock_format"`
-	ClockFormatDebug                              types.Bool                                    `tfsdk:"clock_format_debug"`
-	ClockFormatSyslog                             types.Bool                                    `tfsdk:"clock_format_syslog"`
-	ClockProtocol                                 types.String                                  `tfsdk:"clock_protocol"`
-	ClockTimezoneName                             types.String                                  `tfsdk:"clock_timezone_name"`
-	ClockTimezoneHours                            types.Int64                                   `tfsdk:"clock_timezone_hours"`
-	ClockTimezoneMinutes                          types.Int64                                   `tfsdk:"clock_timezone_minutes"`
-	ClockSummerTimeName                           types.String                                  `tfsdk:"clock_summer_time_name"`
-	ClockSummerTimeOffsetMinutes                  types.Int64                                   `tfsdk:"clock_summer_time_offset_minutes"`
-	ClockSummerTimeStartWeek                      types.Int64                                   `tfsdk:"clock_summer_time_start_week"`
-	ClockSummerTimeStartDay                       types.String                                  `tfsdk:"clock_summer_time_start_day"`
-	ClockSummerTimeStartMonth                     types.String                                  `tfsdk:"clock_summer_time_start_month"`
-	ClockSummerTimeStartTime                      types.String                                  `tfsdk:"clock_summer_time_start_time"`
-	ClockSummerTimeEndWeek                        types.Int64                                   `tfsdk:"clock_summer_time_end_week"`
-	ClockSummerTimeEndDay                         types.String                                  `tfsdk:"clock_summer_time_end_day"`
-	ClockSummerTimeEndMonth                       types.String                                  `tfsdk:"clock_summer_time_end_month"`
-	ClockSummerTimeEndTime                        types.String                                  `tfsdk:"clock_summer_time_end_time"`
-	DnsAdminState                                 types.String                                  `tfsdk:"dns_admin_state"`
-	DnsProfiles                                   map[string]SystemDnsProfiles                  `tfsdk:"dns_profiles"`
-	Vdcs                                          map[string]SystemVdcs                         `tfsdk:"vdcs"`
-	CliAliases                                    map[string]SystemCliAliases                   `tfsdk:"cli_aliases"`
-	SmartLicensingTransportMode                   types.String                                  `tfsdk:"smart_licensing_transport_mode"`
-	SmartLicensingTransportCsluUrl                types.String                                  `tfsdk:"smart_licensing_transport_cslu_url"`
-	BootAci                                       types.String                                  `tfsdk:"boot_aci"`
-	BootAutoCopy                                  types.String                                  `tfsdk:"boot_auto_copy"`
-	BootDhcp                                      types.Int64                                   `tfsdk:"boot_dhcp"`
-	BootExcludeConfiguration                      types.String                                  `tfsdk:"boot_exclude_configuration"`
-	BootFex                                       types.String                                  `tfsdk:"boot_fex"`
-	BootMode                                      types.String                                  `tfsdk:"boot_mode"`
-	BootOrder                                     types.String                                  `tfsdk:"boot_order"`
-	BootPoap                                      types.String                                  `tfsdk:"boot_poap"`
-	BootImageVerification                         types.String                                  `tfsdk:"boot_image_verification"`
-	BootImageSupervisor1                          types.String                                  `tfsdk:"boot_image_supervisor_1"`
-	BootImageSupervisor2                          types.String                                  `tfsdk:"boot_image_supervisor_2"`
-	CfsAdminState                                 types.String                                  `tfsdk:"cfs_admin_state"`
-	CfsDistribute                                 types.String                                  `tfsdk:"cfs_distribute"`
-	CfsEthernetDistribution                       types.String                                  `tfsdk:"cfs_ethernet_distribution"`
-	CfsIpv4Distribution                           types.String                                  `tfsdk:"cfs_ipv4_distribution"`
-	CfsIpv4MulticastAddress                       types.String                                  `tfsdk:"cfs_ipv4_multicast_address"`
-	CfsIpv6Distribution                           types.String                                  `tfsdk:"cfs_ipv6_distribution"`
-	CfsIpv6MulticastAddress                       types.String                                  `tfsdk:"cfs_ipv6_multicast_address"`
-	UdldAdminState                                types.String                                  `tfsdk:"udld_admin_state"`
-	UdldAggressive                                types.String                                  `tfsdk:"udld_aggressive"`
-	UdldMessageInterval                           types.Int64                                   `tfsdk:"udld_message_interval"`
-	UdldInterfaces                                map[string]SystemUdldInterfaces               `tfsdk:"udld_interfaces"`
-	LacpFrontPanelPortNumbering                   types.String                                  `tfsdk:"lacp_front_panel_port_numbering"`
-	LacpSystemPriority                            types.Int64                                   `tfsdk:"lacp_system_priority"`
-	LacpSystemRole                                types.String                                  `tfsdk:"lacp_system_role"`
-	LacpSystemMac                                 types.String                                  `tfsdk:"lacp_system_mac"`
-	LacpControl                                   types.String                                  `tfsdk:"lacp_control"`
-	LacpInterfaces                                map[string]SystemLacpInterfaces               `tfsdk:"lacp_interfaces"`
-	MacAddressTableAgingTime                      types.Int64                                   `tfsdk:"mac_address_table_aging_time"`
-	MacAddressTableNotificationMacMove            types.Bool                                    `tfsdk:"mac_address_table_notification_mac_move"`
-	MacAddressTableStaticClear                    types.Bool                                    `tfsdk:"mac_address_table_static_clear"`
-	MacAddressTableSystemLimit                    types.Int64                                   `tfsdk:"mac_address_table_system_limit"`
-	MacAddressTableThresholdInterval              types.Int64                                   `tfsdk:"mac_address_table_threshold_interval"`
-	MacAddressTableThresholdLimit                 types.Int64                                   `tfsdk:"mac_address_table_threshold_limit"`
-	MacAddressTableUserDefinedLimit               types.Int64                                   `tfsdk:"mac_address_table_user_defined_limit"`
-	MacAddressTableStaticEntries                  map[string]SystemMacAddressTableStaticEntries `tfsdk:"mac_address_table_static_entries"`
-	LldpAdminState                                types.String                                  `tfsdk:"lldp_admin_state"`
-	LldpInstanceAdminState                        types.String                                  `tfsdk:"lldp_instance_admin_state"`
-	LldpAdvertiseSystemChassisId                  types.String                                  `tfsdk:"lldp_advertise_system_chassis_id"`
-	LldpControl                                   types.String                                  `tfsdk:"lldp_control"`
-	LldpHoldTime                                  types.Int64                                   `tfsdk:"lldp_hold_time"`
-	LldpInfraVlan                                 types.Int64                                   `tfsdk:"lldp_infra_vlan"`
-	LldpInitDelayTime                             types.Int64                                   `tfsdk:"lldp_init_delay_time"`
-	LldpMultiPeer                                 types.String                                  `tfsdk:"lldp_multi_peer"`
-	LldpOptionalTlvSelect                         types.String                                  `tfsdk:"lldp_optional_tlv_select"`
-	LldpOptionalTlvSelectHidden                   types.String                                  `tfsdk:"lldp_optional_tlv_select_hidden"`
-	LldpPortChannel                               types.String                                  `tfsdk:"lldp_port_channel"`
-	LldpPortIdSubType                             types.String                                  `tfsdk:"lldp_port_id_sub_type"`
-	LldpSystemDescription                         types.String                                  `tfsdk:"lldp_system_description"`
-	LldpTransmitFrequency                         types.Int64                                   `tfsdk:"lldp_transmit_frequency"`
-	LldpInterfaces                                map[string]SystemLldpInterfaces               `tfsdk:"lldp_interfaces"`
-	CdpAdminState                                 types.String                                  `tfsdk:"cdp_admin_state"`
-	CdpDeviceIdType                               types.String                                  `tfsdk:"cdp_device_id_type"`
-	CdpHoldInterval                               types.Int64                                   `tfsdk:"cdp_hold_interval"`
-	CdpPnpStartupVlan                             types.Int64                                   `tfsdk:"cdp_pnp_startup_vlan"`
-	CdpTransmitFrequency                          types.Int64                                   `tfsdk:"cdp_transmit_frequency"`
-	CdpVersion                                    types.String                                  `tfsdk:"cdp_version"`
-	CdpInterfaces                                 map[string]SystemCdpInterfaces                `tfsdk:"cdp_interfaces"`
-	CoppAdminState                                types.String                                  `tfsdk:"copp_admin_state"`
-	CoppRateLimiter                               types.Bool                                    `tfsdk:"copp_rate_limiter"`
-	CoppProfileType                               types.String                                  `tfsdk:"copp_profile_type"`
-	CoppClassMaps                                 map[string]SystemCoppClassMaps                `tfsdk:"copp_class_maps"`
-	CoppPolicyMaps                                map[string]SystemCoppPolicyMaps               `tfsdk:"copp_policy_maps"`
-	CoppServicePolicies                           map[string]SystemCoppServicePolicies          `tfsdk:"copp_service_policies"`
-	QosDynamicBufferSharing                       types.Bool                                    `tfsdk:"qos_dynamic_buffer_sharing"`
-	QosMode                                       types.Bool                                    `tfsdk:"qos_mode"`
-	QosPoliciesStatistics                         types.String                                  `tfsdk:"qos_policies_statistics"`
-	QosResetDei                                   types.Bool                                    `tfsdk:"qos_reset_dei"`
-	QosStatistics                                 types.String                                  `tfsdk:"qos_statistics"`
-	ConsoleExecTimeout                            types.Int64                                   `tfsdk:"console_exec_timeout"`
-	VtyExecTimeout                                types.Int64                                   `tfsdk:"vty_exec_timeout"`
-	VtySessionLimit                               types.Int64                                   `tfsdk:"vty_session_limit"`
-	IcamMonitorInterval                           types.Int64                                   `tfsdk:"icam_monitor_interval"`
-	IcamNumberOfIntervals                         types.Int64                                   `tfsdk:"icam_number_of_intervals"`
-	IcamScaleCriticalThreshold                    types.Int64                                   `tfsdk:"icam_scale_critical_threshold"`
-	IcamScaleInfoThreshold                        types.Int64                                   `tfsdk:"icam_scale_info_threshold"`
-	IcamScaleConfiguration                        types.Bool                                    `tfsdk:"icam_scale_configuration"`
-	IcamScaleWarningThreshold                     types.Int64                                   `tfsdk:"icam_scale_warning_threshold"`
-	NxapiVrf                                      types.String                                  `tfsdk:"nxapi_vrf"`
-	NxapiHttpPort                                 types.Int64                                   `tfsdk:"nxapi_http_port"`
-	NxapiHttpsPort                                types.Int64                                   `tfsdk:"nxapi_https_port"`
-	NxapiIdleTimeout                              types.Int64                                   `tfsdk:"nxapi_idle_timeout"`
-	NxapiCertificateEnable                        types.Bool                                    `tfsdk:"nxapi_certificate_enable"`
-	NxapiCertificateFile                          types.String                                  `tfsdk:"nxapi_certificate_file"`
-	NxapiKeyFile                                  types.String                                  `tfsdk:"nxapi_key_file"`
-	NxapiEncryptedKeyPassphrase                   types.String                                  `tfsdk:"nxapi_encrypted_key_passphrase"`
-	NxapiEncryptedKeyPassphraseWo                 types.String                                  `tfsdk:"nxapi_encrypted_key_passphrase_wo"`
-	NxapiEncryptedKeyPassphraseWoVersion          types.Int64                                   `tfsdk:"nxapi_encrypted_key_passphrase_wo_version"`
-	NxapiTrustpoint                               types.String                                  `tfsdk:"nxapi_trustpoint"`
-	NxapiSslProtocols                             types.String                                  `tfsdk:"nxapi_ssl_protocols"`
-	NxapiSslCiphersWeak                           types.Bool                                    `tfsdk:"nxapi_ssl_ciphers_weak"`
-	NxapiClientCertificateAuthentication          types.String                                  `tfsdk:"nxapi_client_certificate_authentication"`
-	NxapiSudi                                     types.Bool                                    `tfsdk:"nxapi_sudi"`
-	GrpcCertificate                               types.String                                  `tfsdk:"grpc_certificate"`
-	GrpcClientRootCertificate                     types.String                                  `tfsdk:"grpc_client_root_certificate"`
-	GrpcPort                                      types.Int64                                   `tfsdk:"grpc_port"`
-	GrpcVrf                                       types.String                                  `tfsdk:"grpc_vrf"`
-	GrpcGnmiFilterFile                            types.String                                  `tfsdk:"grpc_gnmi_filter_file"`
-	GrpcGnmiFilterMd5Hash                         types.String                                  `tfsdk:"grpc_gnmi_filter_md5_hash"`
-	GrpcGnmiKeepaliveTimeout                      types.Int64                                   `tfsdk:"grpc_gnmi_keepalive_timeout"`
-	GrpcGnmiMaxConcurrentCalls                    types.Int64                                   `tfsdk:"grpc_gnmi_max_concurrent_calls"`
-	GrpcGnmiMergeSubscriptions                    types.Bool                                    `tfsdk:"grpc_gnmi_merge_subscriptions"`
-	GrpcGnmiMinSampleInterval                     types.Int64                                   `tfsdk:"grpc_gnmi_min_sample_interval"`
-	GrpcGnmiSubscriptionQueryCondition            types.String                                  `tfsdk:"grpc_gnmi_subscription_query_condition"`
-	BreakoutModules                               map[string]SystemBreakoutModules              `tfsdk:"breakout_modules"`
-	ServiceInstances                              map[string]SystemServiceInstances             `tfsdk:"service_instances"`
-	SshAdminState                                 types.String                                  `tfsdk:"ssh_admin_state"`
-	SshCiphers                                    types.String                                  `tfsdk:"ssh_ciphers"`
-	SshDescription                                types.String                                  `tfsdk:"ssh_description"`
-	SshEnableWeakCiphers                          types.String                                  `tfsdk:"ssh_enable_weak_ciphers"`
-	SshKeyExchangeAlgorithms                      types.String                                  `tfsdk:"ssh_key_exchange_algorithms"`
-	SshKeyTypes                                   types.String                                  `tfsdk:"ssh_key_types"`
-	SshLoginAttempts                              types.Int64                                   `tfsdk:"ssh_login_attempts"`
-	SshLoginGraceTime                             types.Int64                                   `tfsdk:"ssh_login_grace_time"`
-	SshMessageAuthenticationCodes                 types.String                                  `tfsdk:"ssh_message_authentication_codes"`
-	SshPort                                       types.Int64                                   `tfsdk:"ssh_port"`
-	SshKeys                                       map[string]SystemSshKeys                      `tfsdk:"ssh_keys"`
-	SshSourceInterfaces                           map[string]SystemSshSourceInterfaces          `tfsdk:"ssh_source_interfaces"`
-	FtpSourceInterfaces                           map[string]SystemFtpSourceInterfaces          `tfsdk:"ftp_source_interfaces"`
-	PasswordEncryptionAdminState                  types.String                                  `tfsdk:"password_encryption_admin_state"`
-	PasswordEncryptionUseTam                      types.String                                  `tfsdk:"password_encryption_use_tam"`
-	AclLogDetailed                                types.Bool                                    `tfsdk:"acl_log_detailed"`
-	AclLogEntries                                 types.Int64                                   `tfsdk:"acl_log_entries"`
-	AclLogIncludeMac                              types.Bool                                    `tfsdk:"acl_log_include_mac"`
-	AclLogIncludeSgt                              types.Bool                                    `tfsdk:"acl_log_include_sgt"`
-	AclLogInterval                                types.Int64                                   `tfsdk:"acl_log_interval"`
-	AclLogMatchLogLevel                           types.Int64                                   `tfsdk:"acl_log_match_log_level"`
-	AclLogThreshold                               types.Int64                                   `tfsdk:"acl_log_threshold"`
-	ErspanOriginIpIsGlobal                        types.Bool                                    `tfsdk:"erspan_origin_ip_is_global"`
-	ErspanOriginIpIsGlobalIpv6                    types.Bool                                    `tfsdk:"erspan_origin_ip_is_global_ipv6"`
-	ErspanOriginIpAddress                         types.String                                  `tfsdk:"erspan_origin_ip_address"`
-	ErspanOriginIpv6Address                       types.String                                  `tfsdk:"erspan_origin_ipv6_address"`
-	TtagMarkerInterval                            types.Int64                                   `tfsdk:"ttag_marker_interval"`
-	TtagInterfaces                                map[string]SystemTtagInterfaces               `tfsdk:"ttag_interfaces"`
-	PvlanFexTrunk                                 types.String                                  `tfsdk:"pvlan_fex_trunk"`
-	Pvlans                                        map[string]SystemPvlans                       `tfsdk:"pvlans"`
-	PvlanInterfaces                               map[string]SystemPvlanInterfaces              `tfsdk:"pvlan_interfaces"`
-	PvlanSvis                                     map[string]SystemPvlanSvis                    `tfsdk:"pvlan_svis"`
-	NgmvpnAdminState                              types.String                                  `tfsdk:"ngmvpn_admin_state"`
-	NgmvpnInstanceAdminState                      types.String                                  `tfsdk:"ngmvpn_instance_admin_state"`
-	NgmvpnControl                                 types.String                                  `tfsdk:"ngmvpn_control"`
-	NgmvpnOverlayDistributedDr                    types.Bool                                    `tfsdk:"ngmvpn_overlay_distributed_dr"`
-	NgmvpnOverlaySptOnly                          types.Bool                                    `tfsdk:"ngmvpn_overlay_spt_only"`
-	NgmvpnVrfs                                    map[string]SystemNgmvpnVrfs                   `tfsdk:"ngmvpn_vrfs"`
-	MribMultipathMode                             types.String                                  `tfsdk:"mrib_multipath_mode"`
-	MribMultipathModeAdminState                   types.String                                  `tfsdk:"mrib_multipath_mode_admin_state"`
-	MribHolddownAdminState                        types.String                                  `tfsdk:"mrib_holddown_admin_state"`
-	MribHolddown                                  types.Int64                                   `tfsdk:"mrib_holddown"`
-	MribMfdmBufferRouteSize                       types.Int64                                   `tfsdk:"mrib_mfdm_buffer_route_size"`
-	MribMfdmBufferRouteType                       types.String                                  `tfsdk:"mrib_mfdm_buffer_route_type"`
-	MribMultipathResilient                        types.Bool                                    `tfsdk:"mrib_multipath_resilient"`
-	MribRpfPreferPimNeighbor                      types.Bool                                    `tfsdk:"mrib_rpf_prefer_pim_neighbor"`
-	L2ribDuplicateMacDetectionDuration            types.Int64                                   `tfsdk:"l2rib_duplicate_mac_detection_duration"`
-	L2ribDuplicateMacDetectionMoves               types.Int64                                   `tfsdk:"l2rib_duplicate_mac_detection_moves"`
-	L2ribDuplicateMacRecoveryRetryCount           types.Int64                                   `tfsdk:"l2rib_duplicate_mac_recovery_retry_count"`
-	L2ribDuplicateMacRecoveryTimeout              types.Int64                                   `tfsdk:"l2rib_duplicate_mac_recovery_timeout"`
-	NgoamInstallAcl                               types.Bool                                    `tfsdk:"ngoam_install_acl"`
-	NgoamLoopDetection                            types.Bool                                    `tfsdk:"ngoam_loop_detection"`
-	NgoamLoopDetectionPeriodicProbeInterval       types.Int64                                   `tfsdk:"ngoam_loop_detection_periodic_probe_interval"`
-	NgoamLoopDetectionPortRecoveryInterval        types.Int64                                   `tfsdk:"ngoam_loop_detection_port_recovery_interval"`
-	MplsAdminState                                types.String                                  `tfsdk:"mpls_admin_state"`
-	MplsInterfaces                                map[string]SystemMplsInterfaces               `tfsdk:"mpls_interfaces"`
+	Device                                        types.String                                     `tfsdk:"device"`
+	Dn                                            types.String                                     `tfsdk:"id"`
+	Name                                          types.String                                     `tfsdk:"name"`
+	EthernetMtu                                   types.Int64                                      `tfsdk:"ethernet_mtu"`
+	EthernetDefaultAdminState                     types.String                                     `tfsdk:"ethernet_default_admin_state"`
+	EthernetAdminLinkDownSyslogLevel              types.Int64                                      `tfsdk:"ethernet_admin_link_down_syslog_level"`
+	EthernetAdminLinkUpSyslogLevel                types.Int64                                      `tfsdk:"ethernet_admin_link_up_syslog_level"`
+	EthernetAdminState                            types.String                                     `tfsdk:"ethernet_admin_state"`
+	EthernetAllowUnsupportedSfp                   types.Bool                                       `tfsdk:"ethernet_allow_unsupported_sfp"`
+	EthernetChassisInfrastructureAdaptorVlan      types.Int64                                      `tfsdk:"ethernet_chassis_infrastructure_adaptor_vlan"`
+	EthernetChassisInfrastructureEpdsPortNumber   types.Int64                                      `tfsdk:"ethernet_chassis_infrastructure_epds_port_number"`
+	EthernetChassisInfrastructureIpv6Address      types.String                                     `tfsdk:"ethernet_chassis_infrastructure_ipv6_address"`
+	EthernetChassisInfrastructureVlan             types.Int64                                      `tfsdk:"ethernet_chassis_infrastructure_vlan"`
+	EthernetChassisManagementInstance             types.String                                     `tfsdk:"ethernet_chassis_management_instance"`
+	EthernetChassisManagementInstanceFabricNumber types.String                                     `tfsdk:"ethernet_chassis_management_instance_fabric_number"`
+	EthernetControl                               types.String                                     `tfsdk:"ethernet_control"`
+	EthernetInterfaceSyslogInfo                   types.String                                     `tfsdk:"ethernet_interface_syslog_info"`
+	EthernetLogEvent                              types.String                                     `tfsdk:"ethernet_log_event"`
+	EthernetDefaultLayer                          types.String                                     `tfsdk:"ethernet_default_layer"`
+	EthernetSystemInterfaceAdminState             types.String                                     `tfsdk:"ethernet_system_interface_admin_state"`
+	EthernetSystemLinkFailureLaserOn              types.Bool                                       `tfsdk:"ethernet_system_link_failure_laser_on"`
+	EthernetSystemStormControlMultiThreshold      types.Bool                                       `tfsdk:"ethernet_system_storm_control_multi_threshold"`
+	EthernetVlanTagNative                         types.Bool                                       `tfsdk:"ethernet_vlan_tag_native"`
+	ErrdisableRecoveryAdminState                  types.String                                     `tfsdk:"errdisable_recovery_admin_state"`
+	ErrdisableRecoveryControl                     types.String                                     `tfsdk:"errdisable_recovery_control"`
+	ErrdisableRecoveryInterval                    types.Int64                                      `tfsdk:"errdisable_recovery_interval"`
+	ErrdisableEvents                              map[string]SystemErrdisableEvents                `tfsdk:"errdisable_events"`
+	ArpAdminState                                 types.String                                     `tfsdk:"arp_admin_state"`
+	ArpInstanceAdminState                         types.String                                     `tfsdk:"arp_instance_admin_state"`
+	ArpAllowStaticArpOutsideSubnet                types.String                                     `tfsdk:"arp_allow_static_arp_outside_subnet"`
+	ArpUnnumberedSviSoftwareReplication           types.String                                     `tfsdk:"arp_unnumbered_svi_software_replication"`
+	ArpCacheLimit                                 types.Int64                                      `tfsdk:"arp_cache_limit"`
+	ArpCacheSyslogRate                            types.Int64                                      `tfsdk:"arp_cache_syslog_rate"`
+	ArpControl                                    types.String                                     `tfsdk:"arp_control"`
+	ArpEvpnTimeout                                types.Int64                                      `tfsdk:"arp_evpn_timeout"`
+	ArpInterfaceCacheLimit                        types.Int64                                      `tfsdk:"arp_interface_cache_limit"`
+	ArpIpAdjacencyRouteDistance                   types.Int64                                      `tfsdk:"arp_ip_adjacency_route_distance"`
+	ArpIpArpCos                                   types.Int64                                      `tfsdk:"arp_ip_arp_cos"`
+	ArpOffListTimeout                             types.Int64                                      `tfsdk:"arp_off_list_timeout"`
+	ArpRarpFabricForwarding                       types.String                                     `tfsdk:"arp_rarp_fabric_forwarding"`
+	ArpRarpFabricForwardingRate                   types.Int64                                      `tfsdk:"arp_rarp_fabric_forwarding_rate"`
+	ArpResolveOutsideSubnet                       types.String                                     `tfsdk:"arp_resolve_outside_subnet"`
+	ArpSuppressionTimeout                         types.Int64                                      `tfsdk:"arp_suppression_timeout"`
+	ArpTimeout                                    types.Int64                                      `tfsdk:"arp_timeout"`
+	ArpVrfs                                       map[string]SystemArpVrfs                         `tfsdk:"arp_vrfs"`
+	ArpVpcDomains                                 map[string]SystemArpVpcDomains                   `tfsdk:"arp_vpc_domains"`
+	NdAdminState                                  types.String                                     `tfsdk:"nd_admin_state"`
+	NdAcceptSolicitNeighborEntry                  types.String                                     `tfsdk:"nd_accept_solicit_neighbor_entry"`
+	NdInstanceAdminState                          types.String                                     `tfsdk:"nd_instance_admin_state"`
+	NdAgingInterval                               types.Int64                                      `tfsdk:"nd_aging_interval"`
+	NdCacheLimit                                  types.Int64                                      `tfsdk:"nd_cache_limit"`
+	NdCacheSyslogRate                             types.Int64                                      `tfsdk:"nd_cache_syslog_rate"`
+	NdControl                                     types.String                                     `tfsdk:"nd_control"`
+	NdIpv6AdjacencyRouteDistance                  types.Int64                                      `tfsdk:"nd_ipv6_adjacency_route_distance"`
+	NdOffListTimeout                              types.Int64                                      `tfsdk:"nd_off_list_timeout"`
+	NdProbeIntervalForSolicitNeighbor             types.Int64                                      `tfsdk:"nd_probe_interval_for_solicit_neighbor"`
+	NdSolicitNeighborAdvertisement                types.String                                     `tfsdk:"nd_solicit_neighbor_advertisement"`
+	NdVrfs                                        map[string]SystemNdVrfs                          `tfsdk:"nd_vrfs"`
+	NdVpcDomains                                  map[string]SystemNdVpcDomains                    `tfsdk:"nd_vpc_domains"`
+	TcpUdpAdminState                              types.String                                     `tfsdk:"tcp_udp_admin_state"`
+	TcpDscpLocallyOriginatedPackets               types.Int64                                      `tfsdk:"tcp_dscp_locally_originated_packets"`
+	TcpPathMtuDiscovery                           types.String                                     `tfsdk:"tcp_path_mtu_discovery"`
+	TcpSynWaitTime                                types.Int64                                      `tfsdk:"tcp_syn_wait_time"`
+	TcpEndPortRange                               types.Int64                                      `tfsdk:"tcp_end_port_range"`
+	TcpMss                                        types.Int64                                      `tfsdk:"tcp_mss"`
+	TcpStartPortRange                             types.Int64                                      `tfsdk:"tcp_start_port_range"`
+	ClockAdminState                               types.String                                     `tfsdk:"clock_admin_state"`
+	ClockAuthenticationState                      types.String                                     `tfsdk:"clock_authentication_state"`
+	ClockFormat                                   types.String                                     `tfsdk:"clock_format"`
+	ClockFormatDebug                              types.Bool                                       `tfsdk:"clock_format_debug"`
+	ClockFormatSyslog                             types.Bool                                       `tfsdk:"clock_format_syslog"`
+	ClockProtocol                                 types.String                                     `tfsdk:"clock_protocol"`
+	ClockTimezoneName                             types.String                                     `tfsdk:"clock_timezone_name"`
+	ClockTimezoneHours                            types.Int64                                      `tfsdk:"clock_timezone_hours"`
+	ClockTimezoneMinutes                          types.Int64                                      `tfsdk:"clock_timezone_minutes"`
+	ClockSummerTimeName                           types.String                                     `tfsdk:"clock_summer_time_name"`
+	ClockSummerTimeOffsetMinutes                  types.Int64                                      `tfsdk:"clock_summer_time_offset_minutes"`
+	ClockSummerTimeStartWeek                      types.Int64                                      `tfsdk:"clock_summer_time_start_week"`
+	ClockSummerTimeStartDay                       types.String                                     `tfsdk:"clock_summer_time_start_day"`
+	ClockSummerTimeStartMonth                     types.String                                     `tfsdk:"clock_summer_time_start_month"`
+	ClockSummerTimeStartTime                      types.String                                     `tfsdk:"clock_summer_time_start_time"`
+	ClockSummerTimeEndWeek                        types.Int64                                      `tfsdk:"clock_summer_time_end_week"`
+	ClockSummerTimeEndDay                         types.String                                     `tfsdk:"clock_summer_time_end_day"`
+	ClockSummerTimeEndMonth                       types.String                                     `tfsdk:"clock_summer_time_end_month"`
+	ClockSummerTimeEndTime                        types.String                                     `tfsdk:"clock_summer_time_end_time"`
+	DnsAdminState                                 types.String                                     `tfsdk:"dns_admin_state"`
+	DnsProfiles                                   map[string]SystemDnsProfiles                     `tfsdk:"dns_profiles"`
+	Vdcs                                          map[string]SystemVdcs                            `tfsdk:"vdcs"`
+	CliAliases                                    map[string]SystemCliAliases                      `tfsdk:"cli_aliases"`
+	SmartLicensingTransportMode                   types.String                                     `tfsdk:"smart_licensing_transport_mode"`
+	SmartLicensingTransportCsluUrl                types.String                                     `tfsdk:"smart_licensing_transport_cslu_url"`
+	BootAci                                       types.String                                     `tfsdk:"boot_aci"`
+	BootAutoCopy                                  types.String                                     `tfsdk:"boot_auto_copy"`
+	BootDhcp                                      types.Int64                                      `tfsdk:"boot_dhcp"`
+	BootExcludeConfiguration                      types.String                                     `tfsdk:"boot_exclude_configuration"`
+	BootFex                                       types.String                                     `tfsdk:"boot_fex"`
+	BootMode                                      types.String                                     `tfsdk:"boot_mode"`
+	BootOrder                                     types.String                                     `tfsdk:"boot_order"`
+	BootPoap                                      types.String                                     `tfsdk:"boot_poap"`
+	BootImageVerification                         types.String                                     `tfsdk:"boot_image_verification"`
+	BootImageSupervisor1                          types.String                                     `tfsdk:"boot_image_supervisor_1"`
+	BootImageSupervisor2                          types.String                                     `tfsdk:"boot_image_supervisor_2"`
+	CfsAdminState                                 types.String                                     `tfsdk:"cfs_admin_state"`
+	CfsDistribute                                 types.String                                     `tfsdk:"cfs_distribute"`
+	CfsEthernetDistribution                       types.String                                     `tfsdk:"cfs_ethernet_distribution"`
+	CfsIpv4Distribution                           types.String                                     `tfsdk:"cfs_ipv4_distribution"`
+	CfsIpv4MulticastAddress                       types.String                                     `tfsdk:"cfs_ipv4_multicast_address"`
+	CfsIpv6Distribution                           types.String                                     `tfsdk:"cfs_ipv6_distribution"`
+	CfsIpv6MulticastAddress                       types.String                                     `tfsdk:"cfs_ipv6_multicast_address"`
+	UdldAdminState                                types.String                                     `tfsdk:"udld_admin_state"`
+	UdldAggressive                                types.String                                     `tfsdk:"udld_aggressive"`
+	UdldMessageInterval                           types.Int64                                      `tfsdk:"udld_message_interval"`
+	UdldInterfaces                                map[string]SystemUdldInterfaces                  `tfsdk:"udld_interfaces"`
+	LacpFrontPanelPortNumbering                   types.String                                     `tfsdk:"lacp_front_panel_port_numbering"`
+	LacpSystemPriority                            types.Int64                                      `tfsdk:"lacp_system_priority"`
+	LacpSystemRole                                types.String                                     `tfsdk:"lacp_system_role"`
+	LacpSystemMac                                 types.String                                     `tfsdk:"lacp_system_mac"`
+	LacpControl                                   types.String                                     `tfsdk:"lacp_control"`
+	LacpInterfaces                                map[string]SystemLacpInterfaces                  `tfsdk:"lacp_interfaces"`
+	MacAddressTableAgingTime                      types.Int64                                      `tfsdk:"mac_address_table_aging_time"`
+	MacAddressTableNotificationMacMove            types.Bool                                       `tfsdk:"mac_address_table_notification_mac_move"`
+	MacAddressTableStaticClear                    types.Bool                                       `tfsdk:"mac_address_table_static_clear"`
+	MacAddressTableSystemLimit                    types.Int64                                      `tfsdk:"mac_address_table_system_limit"`
+	MacAddressTableThresholdInterval              types.Int64                                      `tfsdk:"mac_address_table_threshold_interval"`
+	MacAddressTableThresholdLimit                 types.Int64                                      `tfsdk:"mac_address_table_threshold_limit"`
+	MacAddressTableUserDefinedLimit               types.Int64                                      `tfsdk:"mac_address_table_user_defined_limit"`
+	MacAddressTableStaticEntries                  map[string]SystemMacAddressTableStaticEntries    `tfsdk:"mac_address_table_static_entries"`
+	LldpAdminState                                types.String                                     `tfsdk:"lldp_admin_state"`
+	LldpInstanceAdminState                        types.String                                     `tfsdk:"lldp_instance_admin_state"`
+	LldpAdvertiseSystemChassisId                  types.String                                     `tfsdk:"lldp_advertise_system_chassis_id"`
+	LldpControl                                   types.String                                     `tfsdk:"lldp_control"`
+	LldpHoldTime                                  types.Int64                                      `tfsdk:"lldp_hold_time"`
+	LldpInfraVlan                                 types.Int64                                      `tfsdk:"lldp_infra_vlan"`
+	LldpInitDelayTime                             types.Int64                                      `tfsdk:"lldp_init_delay_time"`
+	LldpMultiPeer                                 types.String                                     `tfsdk:"lldp_multi_peer"`
+	LldpOptionalTlvSelect                         types.String                                     `tfsdk:"lldp_optional_tlv_select"`
+	LldpOptionalTlvSelectHidden                   types.String                                     `tfsdk:"lldp_optional_tlv_select_hidden"`
+	LldpPortChannel                               types.String                                     `tfsdk:"lldp_port_channel"`
+	LldpPortIdSubType                             types.String                                     `tfsdk:"lldp_port_id_sub_type"`
+	LldpSystemDescription                         types.String                                     `tfsdk:"lldp_system_description"`
+	LldpTransmitFrequency                         types.Int64                                      `tfsdk:"lldp_transmit_frequency"`
+	LldpInterfaces                                map[string]SystemLldpInterfaces                  `tfsdk:"lldp_interfaces"`
+	CdpAdminState                                 types.String                                     `tfsdk:"cdp_admin_state"`
+	CdpDeviceIdType                               types.String                                     `tfsdk:"cdp_device_id_type"`
+	CdpHoldInterval                               types.Int64                                      `tfsdk:"cdp_hold_interval"`
+	CdpPnpStartupVlan                             types.Int64                                      `tfsdk:"cdp_pnp_startup_vlan"`
+	CdpTransmitFrequency                          types.Int64                                      `tfsdk:"cdp_transmit_frequency"`
+	CdpVersion                                    types.String                                     `tfsdk:"cdp_version"`
+	CdpInterfaces                                 map[string]SystemCdpInterfaces                   `tfsdk:"cdp_interfaces"`
+	CoppAdminState                                types.String                                     `tfsdk:"copp_admin_state"`
+	CoppRateLimiter                               types.Bool                                       `tfsdk:"copp_rate_limiter"`
+	CoppProfileType                               types.String                                     `tfsdk:"copp_profile_type"`
+	CoppClassMaps                                 map[string]SystemCoppClassMaps                   `tfsdk:"copp_class_maps"`
+	CoppPolicyMaps                                map[string]SystemCoppPolicyMaps                  `tfsdk:"copp_policy_maps"`
+	CoppServicePolicies                           map[string]SystemCoppServicePolicies             `tfsdk:"copp_service_policies"`
+	QosDynamicBufferSharing                       types.Bool                                       `tfsdk:"qos_dynamic_buffer_sharing"`
+	QosMode                                       types.Bool                                       `tfsdk:"qos_mode"`
+	QosPoliciesStatistics                         types.String                                     `tfsdk:"qos_policies_statistics"`
+	QosResetDei                                   types.Bool                                       `tfsdk:"qos_reset_dei"`
+	QosStatistics                                 types.String                                     `tfsdk:"qos_statistics"`
+	ConsoleExecTimeout                            types.Int64                                      `tfsdk:"console_exec_timeout"`
+	VtyExecTimeout                                types.Int64                                      `tfsdk:"vty_exec_timeout"`
+	VtySessionLimit                               types.Int64                                      `tfsdk:"vty_session_limit"`
+	IcamMonitorInterval                           types.Int64                                      `tfsdk:"icam_monitor_interval"`
+	IcamNumberOfIntervals                         types.Int64                                      `tfsdk:"icam_number_of_intervals"`
+	IcamScaleCriticalThreshold                    types.Int64                                      `tfsdk:"icam_scale_critical_threshold"`
+	IcamScaleInfoThreshold                        types.Int64                                      `tfsdk:"icam_scale_info_threshold"`
+	IcamScaleConfiguration                        types.Bool                                       `tfsdk:"icam_scale_configuration"`
+	IcamScaleWarningThreshold                     types.Int64                                      `tfsdk:"icam_scale_warning_threshold"`
+	NxapiVrf                                      types.String                                     `tfsdk:"nxapi_vrf"`
+	NxapiHttpPort                                 types.Int64                                      `tfsdk:"nxapi_http_port"`
+	NxapiHttpsPort                                types.Int64                                      `tfsdk:"nxapi_https_port"`
+	NxapiIdleTimeout                              types.Int64                                      `tfsdk:"nxapi_idle_timeout"`
+	NxapiCertificateEnable                        types.Bool                                       `tfsdk:"nxapi_certificate_enable"`
+	NxapiCertificateFile                          types.String                                     `tfsdk:"nxapi_certificate_file"`
+	NxapiKeyFile                                  types.String                                     `tfsdk:"nxapi_key_file"`
+	NxapiEncryptedKeyPassphrase                   types.String                                     `tfsdk:"nxapi_encrypted_key_passphrase"`
+	NxapiEncryptedKeyPassphraseWo                 types.String                                     `tfsdk:"nxapi_encrypted_key_passphrase_wo"`
+	NxapiEncryptedKeyPassphraseWoVersion          types.Int64                                      `tfsdk:"nxapi_encrypted_key_passphrase_wo_version"`
+	NxapiTrustpoint                               types.String                                     `tfsdk:"nxapi_trustpoint"`
+	NxapiSslProtocols                             types.String                                     `tfsdk:"nxapi_ssl_protocols"`
+	NxapiSslCiphersWeak                           types.Bool                                       `tfsdk:"nxapi_ssl_ciphers_weak"`
+	NxapiClientCertificateAuthentication          types.String                                     `tfsdk:"nxapi_client_certificate_authentication"`
+	NxapiSudi                                     types.Bool                                       `tfsdk:"nxapi_sudi"`
+	GrpcCertificate                               types.String                                     `tfsdk:"grpc_certificate"`
+	GrpcClientRootCertificate                     types.String                                     `tfsdk:"grpc_client_root_certificate"`
+	GrpcPort                                      types.Int64                                      `tfsdk:"grpc_port"`
+	GrpcVrf                                       types.String                                     `tfsdk:"grpc_vrf"`
+	GrpcGnmiFilterFile                            types.String                                     `tfsdk:"grpc_gnmi_filter_file"`
+	GrpcGnmiFilterMd5Hash                         types.String                                     `tfsdk:"grpc_gnmi_filter_md5_hash"`
+	GrpcGnmiKeepaliveTimeout                      types.Int64                                      `tfsdk:"grpc_gnmi_keepalive_timeout"`
+	GrpcGnmiMaxConcurrentCalls                    types.Int64                                      `tfsdk:"grpc_gnmi_max_concurrent_calls"`
+	GrpcGnmiMergeSubscriptions                    types.Bool                                       `tfsdk:"grpc_gnmi_merge_subscriptions"`
+	GrpcGnmiMinSampleInterval                     types.Int64                                      `tfsdk:"grpc_gnmi_min_sample_interval"`
+	GrpcGnmiSubscriptionQueryCondition            types.String                                     `tfsdk:"grpc_gnmi_subscription_query_condition"`
+	BreakoutModules                               map[string]SystemBreakoutModules                 `tfsdk:"breakout_modules"`
+	ServiceInstances                              map[string]SystemServiceInstances                `tfsdk:"service_instances"`
+	SshAdminState                                 types.String                                     `tfsdk:"ssh_admin_state"`
+	SshCiphers                                    types.String                                     `tfsdk:"ssh_ciphers"`
+	SshDescription                                types.String                                     `tfsdk:"ssh_description"`
+	SshEnableWeakCiphers                          types.String                                     `tfsdk:"ssh_enable_weak_ciphers"`
+	SshKeyExchangeAlgorithms                      types.String                                     `tfsdk:"ssh_key_exchange_algorithms"`
+	SshKeyTypes                                   types.String                                     `tfsdk:"ssh_key_types"`
+	SshLoginAttempts                              types.Int64                                      `tfsdk:"ssh_login_attempts"`
+	SshLoginGraceTime                             types.Int64                                      `tfsdk:"ssh_login_grace_time"`
+	SshMessageAuthenticationCodes                 types.String                                     `tfsdk:"ssh_message_authentication_codes"`
+	SshPort                                       types.Int64                                      `tfsdk:"ssh_port"`
+	SshKeys                                       map[string]SystemSshKeys                         `tfsdk:"ssh_keys"`
+	SshSourceInterfaces                           map[string]SystemSshSourceInterfaces             `tfsdk:"ssh_source_interfaces"`
+	FtpSourceInterfaces                           map[string]SystemFtpSourceInterfaces             `tfsdk:"ftp_source_interfaces"`
+	PasswordEncryptionAdminState                  types.String                                     `tfsdk:"password_encryption_admin_state"`
+	PasswordEncryptionUseTam                      types.String                                     `tfsdk:"password_encryption_use_tam"`
+	AclLogDetailed                                types.Bool                                       `tfsdk:"acl_log_detailed"`
+	AclLogEntries                                 types.Int64                                      `tfsdk:"acl_log_entries"`
+	AclLogIncludeMac                              types.Bool                                       `tfsdk:"acl_log_include_mac"`
+	AclLogIncludeSgt                              types.Bool                                       `tfsdk:"acl_log_include_sgt"`
+	AclLogInterval                                types.Int64                                      `tfsdk:"acl_log_interval"`
+	AclLogMatchLogLevel                           types.Int64                                      `tfsdk:"acl_log_match_log_level"`
+	AclLogThreshold                               types.Int64                                      `tfsdk:"acl_log_threshold"`
+	ErspanOriginIpIsGlobal                        types.Bool                                       `tfsdk:"erspan_origin_ip_is_global"`
+	ErspanOriginIpIsGlobalIpv6                    types.Bool                                       `tfsdk:"erspan_origin_ip_is_global_ipv6"`
+	ErspanOriginIpAddress                         types.String                                     `tfsdk:"erspan_origin_ip_address"`
+	ErspanOriginIpv6Address                       types.String                                     `tfsdk:"erspan_origin_ipv6_address"`
+	TtagMarkerInterval                            types.Int64                                      `tfsdk:"ttag_marker_interval"`
+	TtagInterfaces                                map[string]SystemTtagInterfaces                  `tfsdk:"ttag_interfaces"`
+	PvlanFexTrunk                                 types.String                                     `tfsdk:"pvlan_fex_trunk"`
+	Pvlans                                        map[string]SystemPvlans                          `tfsdk:"pvlans"`
+	PvlanInterfaces                               map[string]SystemPvlanInterfaces                 `tfsdk:"pvlan_interfaces"`
+	PvlanSvis                                     map[string]SystemPvlanSvis                       `tfsdk:"pvlan_svis"`
+	NgmvpnAdminState                              types.String                                     `tfsdk:"ngmvpn_admin_state"`
+	NgmvpnInstanceAdminState                      types.String                                     `tfsdk:"ngmvpn_instance_admin_state"`
+	NgmvpnControl                                 types.String                                     `tfsdk:"ngmvpn_control"`
+	NgmvpnOverlayDistributedDr                    types.Bool                                       `tfsdk:"ngmvpn_overlay_distributed_dr"`
+	NgmvpnOverlaySptOnly                          types.Bool                                       `tfsdk:"ngmvpn_overlay_spt_only"`
+	NgmvpnVrfs                                    map[string]SystemNgmvpnVrfs                      `tfsdk:"ngmvpn_vrfs"`
+	MribMultipathMode                             types.String                                     `tfsdk:"mrib_multipath_mode"`
+	MribMultipathModeAdminState                   types.String                                     `tfsdk:"mrib_multipath_mode_admin_state"`
+	MribHolddownAdminState                        types.String                                     `tfsdk:"mrib_holddown_admin_state"`
+	MribHolddown                                  types.Int64                                      `tfsdk:"mrib_holddown"`
+	MribMfdmBufferRouteSize                       types.Int64                                      `tfsdk:"mrib_mfdm_buffer_route_size"`
+	MribMfdmBufferRouteType                       types.String                                     `tfsdk:"mrib_mfdm_buffer_route_type"`
+	MribMultipathResilient                        types.Bool                                       `tfsdk:"mrib_multipath_resilient"`
+	MribRpfPreferPimNeighbor                      types.Bool                                       `tfsdk:"mrib_rpf_prefer_pim_neighbor"`
+	L2ribDuplicateMacDetectionDuration            types.Int64                                      `tfsdk:"l2rib_duplicate_mac_detection_duration"`
+	L2ribDuplicateMacDetectionMoves               types.Int64                                      `tfsdk:"l2rib_duplicate_mac_detection_moves"`
+	L2ribDuplicateMacRecoveryRetryCount           types.Int64                                      `tfsdk:"l2rib_duplicate_mac_recovery_retry_count"`
+	L2ribDuplicateMacRecoveryTimeout              types.Int64                                      `tfsdk:"l2rib_duplicate_mac_recovery_timeout"`
+	NgoamInstallAcl                               types.Bool                                       `tfsdk:"ngoam_install_acl"`
+	NgoamLoopDetection                            types.Bool                                       `tfsdk:"ngoam_loop_detection"`
+	NgoamLoopDetectionPeriodicProbeInterval       types.Int64                                      `tfsdk:"ngoam_loop_detection_periodic_probe_interval"`
+	NgoamLoopDetectionPortRecoveryInterval        types.Int64                                      `tfsdk:"ngoam_loop_detection_port_recovery_interval"`
+	NgoamLoopDetectionDisabledVlans               map[string]SystemNgoamLoopDetectionDisabledVlans `tfsdk:"ngoam_loop_detection_disabled_vlans"`
+	MplsAdminState                                types.String                                     `tfsdk:"mpls_admin_state"`
+	MplsInterfaces                                map[string]SystemMplsInterfaces                  `tfsdk:"mpls_interfaces"`
 }
 
 type SystemErrdisableEvents struct {
@@ -603,6 +604,10 @@ type SystemNgmvpnVrfs struct {
 	MdtV6Vxlan types.Bool `tfsdk:"mdt_v6_vxlan"`
 }
 
+type SystemNgoamLoopDetectionDisabledVlans struct {
+	Port types.String `tfsdk:"port"`
+}
+
 type SystemMplsInterfaces struct {
 	AdminState  types.String `tfsdk:"admin_state"`
 	Description types.String `tfsdk:"description"`
@@ -639,11 +644,11 @@ var SystemMinVersions = map[string]helpers.MinVersion{
 }
 
 // SystemListClasses holds the list child classes of the resource.
-var SystemListClasses = map[string]bool{"ethpmEvent": true, "arpDom": true, "arpIf": true, "arpVpcDom": true, "ndDom": true, "ndIf": true, "ndVpcDom": true, "dnsProf": true, "dnsProvider": true, "dnsDomExt": true, "dnsHost": true, "dnsVrf": true, "nwVdc": true, "vshdCliAlias": true, "udldPhysIf": true, "lacpIf": true, "l2StaticEntry": true, "lldpIf": true, "cdpIf": true, "coppClass": true, "coppAcl": true, "coppExeOptions": true, "coppIpIcmp": true, "coppIpv6Icmp": true, "coppMulticast": true, "coppProtocol": true, "coppPolicy": true, "coppClassp": true, "coppPolicerAction": true, "coppSetCos": true, "coppLogging": true, "coppService": true, "imMod": true, "imFpP": true, "sasSvcInstance": true, "sasDom": true, "commSshKey": true, "srcintfSsh": true, "srcintfFtp": true, "ttagTtagIf": true, "pvlanVlan": true, "pvlanIf": true, "pvlanTrunkPromiscuousEntry": true, "pvlanTrunkSecondaryEntry": true, "pvlanSvi": true, "ngmvpnDom": true, "mplsIf": true}
+var SystemListClasses = map[string]bool{"ethpmEvent": true, "arpDom": true, "arpIf": true, "arpVpcDom": true, "ndDom": true, "ndIf": true, "ndVpcDom": true, "dnsProf": true, "dnsProvider": true, "dnsDomExt": true, "dnsHost": true, "dnsVrf": true, "nwVdc": true, "vshdCliAlias": true, "udldPhysIf": true, "lacpIf": true, "l2StaticEntry": true, "lldpIf": true, "cdpIf": true, "coppClass": true, "coppAcl": true, "coppExeOptions": true, "coppIpIcmp": true, "coppIpv6Icmp": true, "coppMulticast": true, "coppProtocol": true, "coppPolicy": true, "coppClassp": true, "coppPolicerAction": true, "coppSetCos": true, "coppLogging": true, "coppService": true, "imMod": true, "imFpP": true, "sasSvcInstance": true, "sasDom": true, "commSshKey": true, "srcintfSsh": true, "srcintfFtp": true, "ttagTtagIf": true, "pvlanVlan": true, "pvlanIf": true, "pvlanTrunkPromiscuousEntry": true, "pvlanTrunkSecondaryEntry": true, "pvlanSvi": true, "ngmvpnDom": true, "ngoamDisabled": true, "mplsIf": true}
 
 // getSystemTree reads the object together with the subtree of all classes managed by the resource and the data source.
 func getSystemTree(ctx context.Context, device *NxosProviderDataDevice, dn string) (nxos.Res, error) {
-	return device.GetSubtree(ctx, dn, []string{"ethpmEntity", "ethpmInst", "ethpmErrDisRecover", "ethpmEvent", "arpEntity", "arpInst", "arpDom", "arpIf", "arpVpc", "arpVpcDom", "ndEntity", "ndInst", "ndDom", "ndIf", "ndVpc", "ndVpcDom", "tcpudpEntity", "tcpudpInst", "datetimeClock", "datetimeTimezone", "datetimeSummerT", "dnsEntity", "dnsProf", "dnsDom", "dnsProvider", "dnsDomExt", "dnsHost", "dnsIpv4Host", "dnsIpv6Host", "dnsVrf", "dnsDom", "dnsProvider", "dnsDomExt", "nwVdc", "resmgrLimRes", "vshdCliAlias", "licensemanagerLicenseManager", "licensemanagerInst", "licensemanagerSmartLicensing", "licensemanagerTransportCsluUrl", "bootBoot", "bootImage", "cfsEntity", "cfsInst", "udldEntity", "udldInst", "udldPhysIf", "lacpEntity", "lacpInst", "lacpIf", "l2Macs", "l2Static", "l2StaticEntry", "lldpEntity", "lldpInst", "lldpIf", "cdpEntity", "cdpInst", "cdpIf", "coppEntity", "coppProfile", "coppClass", "coppAcl", "coppExeOptions", "coppIp", "coppIpv6", "coppRdirect", "coppFcoe", "coppIpIcmp", "coppIpv6Icmp", "coppMulticast", "coppProtocol", "coppMPLSoption", "coppPolicy", "coppClassp", "coppPolicerAction", "coppSetCos", "coppSetDscp", "coppPolicerActionExc", "coppLogging", "coppService", "ipqosEntity", "terminalTerminal", "terminalLine", "terminalConsole", "terminalExecTimeout", "terminalVty", "terminalExecTimeout", "terminalSesLmt", "icamEntity", "icamInst", "icamScale", "nxapiInst", "grpcInst", "grpcGnmi", "imBreakout", "imMod", "imFpP", "sasSas", "sasSvc", "sasSvcInstance", "sasSController", "sasFwSvcPolicy", "sasIpVrf", "sasDom", "commEntity", "commSsh", "commSshKey", "srcintfEntity", "srcintfSsh", "srcintfFtp", "smartcardPasswdEncrypt", "acllogEntity", "acllogInst", "acllogLogCache", "spanErspanOriginIp", "ttagTtagEntity", "ttagTtagIf", "pvlanPrivateVlan", "pvlanVlan", "pvlanIf", "pvlanAccess", "pvlanAccessPromiscuous", "pvlanAccessSecondary", "pvlanTrunk", "pvlanTrunkPromiscuousTable", "pvlanTrunkPromiscuousEntry", "pvlanTrunkSecondaryTable", "pvlanTrunkSecondaryEntry", "pvlanSvi", "ngmvpnEntity", "ngmvpnInst", "ngmvpnDom", "mribEntity", "mribInst", "mribDom", "mribConfig", "l2ribEntity", "l2ribInst", "l2ribEvpnMACmob", "ngoamEntity", "ngoamInstallAcl", "ngoamLoopDetection", "mplsEntity", "mplsIf"}, SystemSubtreeClassMinVersions)
+	return device.GetSubtree(ctx, dn, []string{"ethpmEntity", "ethpmInst", "ethpmErrDisRecover", "ethpmEvent", "arpEntity", "arpInst", "arpDom", "arpIf", "arpVpc", "arpVpcDom", "ndEntity", "ndInst", "ndDom", "ndIf", "ndVpc", "ndVpcDom", "tcpudpEntity", "tcpudpInst", "datetimeClock", "datetimeTimezone", "datetimeSummerT", "dnsEntity", "dnsProf", "dnsDom", "dnsProvider", "dnsDomExt", "dnsHost", "dnsIpv4Host", "dnsIpv6Host", "dnsVrf", "dnsDom", "dnsProvider", "dnsDomExt", "nwVdc", "resmgrLimRes", "vshdCliAlias", "licensemanagerLicenseManager", "licensemanagerInst", "licensemanagerSmartLicensing", "licensemanagerTransportCsluUrl", "bootBoot", "bootImage", "cfsEntity", "cfsInst", "udldEntity", "udldInst", "udldPhysIf", "lacpEntity", "lacpInst", "lacpIf", "l2Macs", "l2Static", "l2StaticEntry", "lldpEntity", "lldpInst", "lldpIf", "cdpEntity", "cdpInst", "cdpIf", "coppEntity", "coppProfile", "coppClass", "coppAcl", "coppExeOptions", "coppIp", "coppIpv6", "coppRdirect", "coppFcoe", "coppIpIcmp", "coppIpv6Icmp", "coppMulticast", "coppProtocol", "coppMPLSoption", "coppPolicy", "coppClassp", "coppPolicerAction", "coppSetCos", "coppSetDscp", "coppPolicerActionExc", "coppLogging", "coppService", "ipqosEntity", "terminalTerminal", "terminalLine", "terminalConsole", "terminalExecTimeout", "terminalVty", "terminalExecTimeout", "terminalSesLmt", "icamEntity", "icamInst", "icamScale", "nxapiInst", "grpcInst", "grpcGnmi", "imBreakout", "imMod", "imFpP", "sasSas", "sasSvc", "sasSvcInstance", "sasSController", "sasFwSvcPolicy", "sasIpVrf", "sasDom", "commEntity", "commSsh", "commSshKey", "srcintfEntity", "srcintfSsh", "srcintfFtp", "smartcardPasswdEncrypt", "acllogEntity", "acllogInst", "acllogLogCache", "spanErspanOriginIp", "ttagTtagEntity", "ttagTtagIf", "pvlanPrivateVlan", "pvlanVlan", "pvlanIf", "pvlanAccess", "pvlanAccessPromiscuous", "pvlanAccessSecondary", "pvlanTrunk", "pvlanTrunkPromiscuousTable", "pvlanTrunkPromiscuousEntry", "pvlanTrunkSecondaryTable", "pvlanTrunkSecondaryEntry", "pvlanSvi", "ngmvpnEntity", "ngmvpnInst", "ngmvpnDom", "mribEntity", "mribInst", "mribDom", "mribConfig", "l2ribEntity", "l2ribInst", "l2ribEvpnMACmob", "ngoamEntity", "ngoamInstallAcl", "ngoamLoopDetection", "ngoamDisabled", "mplsEntity", "mplsIf"}, SystemSubtreeClassMinVersions)
 }
 
 // End of section. //template:end types
@@ -847,6 +852,10 @@ func (data SystemPvlanSvis) getRn(key string) string {
 
 func (data SystemNgmvpnVrfs) getRn(key string) string {
 	return fmt.Sprintf("dom-%s", key)
+}
+
+func (data SystemNgoamLoopDetectionDisabledVlans) getRn(key string) string {
+	return fmt.Sprintf("dis-[%s]", key)
 }
 
 func (data SystemMplsInterfaces) getRn(key string) string {
@@ -3487,18 +3496,41 @@ func (data System) toBody(config System) nxos.Body {
 		if attrs != "{}" {
 			body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.ngoamInstallAcl.attributes", attrs)
 		}
-		attrs = "{}"
-		if !data.NgoamLoopDetection.IsUnknown() && !data.NgoamLoopDetection.IsNull() && !config.NgoamLoopDetection.IsNull() {
-			attrs, _ = sjson.Set(attrs, "enable", strconv.FormatBool(data.NgoamLoopDetection.ValueBool()))
-		}
-		if !data.NgoamLoopDetectionPeriodicProbeInterval.IsUnknown() && !data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && !config.NgoamLoopDetectionPeriodicProbeInterval.IsNull() {
-			attrs, _ = sjson.Set(attrs, "periodicProbeInterval", strconv.FormatInt(data.NgoamLoopDetectionPeriodicProbeInterval.ValueInt64(), 10))
-		}
-		if !data.NgoamLoopDetectionPortRecoveryInterval.IsUnknown() && !data.NgoamLoopDetectionPortRecoveryInterval.IsNull() && !config.NgoamLoopDetectionPortRecoveryInterval.IsNull() {
-			attrs, _ = sjson.Set(attrs, "portRecoveryInterval", strconv.FormatInt(data.NgoamLoopDetectionPortRecoveryInterval.ValueInt64(), 10))
-		}
-		if attrs != "{}" {
-			body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.ngoamLoopDetection.attributes", attrs)
+		{
+			attrs = "{}"
+			if !data.NgoamLoopDetection.IsUnknown() && !data.NgoamLoopDetection.IsNull() && !config.NgoamLoopDetection.IsNull() {
+				attrs, _ = sjson.Set(attrs, "enable", strconv.FormatBool(data.NgoamLoopDetection.ValueBool()))
+			}
+			if !data.NgoamLoopDetectionPeriodicProbeInterval.IsUnknown() && !data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && !config.NgoamLoopDetectionPeriodicProbeInterval.IsNull() {
+				attrs, _ = sjson.Set(attrs, "periodicProbeInterval", strconv.FormatInt(data.NgoamLoopDetectionPeriodicProbeInterval.ValueInt64(), 10))
+			}
+			if !data.NgoamLoopDetectionPortRecoveryInterval.IsUnknown() && !data.NgoamLoopDetectionPortRecoveryInterval.IsNull() && !config.NgoamLoopDetectionPortRecoveryInterval.IsNull() {
+				attrs, _ = sjson.Set(attrs, "portRecoveryInterval", strconv.FormatInt(data.NgoamLoopDetectionPortRecoveryInterval.ValueInt64(), 10))
+			}
+			childBody := ""
+			childBody, _ = sjson.SetRaw(childBody, "ngoamLoopDetection.attributes", attrs)
+			parentAttrs := attrs
+			parentPath := nestedChildrenPath
+			nestedChildrenPath := "ngoamLoopDetection.children"
+			_ = nestedChildrenPath
+			prevBody := body
+			body = childBody
+			for key, child := range data.NgoamLoopDetectionDisabledVlans {
+				configChild, configChildOk := config.NgoamLoopDetectionDisabledVlans[key]
+				_ = configChild
+				_ = configChildOk
+				attrs = "{}"
+				attrs, _ = sjson.Set(attrs, "vlanId", key)
+				if configChildOk && !child.Port.IsUnknown() && !child.Port.IsNull() && !configChild.Port.IsNull() {
+					attrs, _ = sjson.Set(attrs, "portId", child.Port.ValueString())
+				}
+				body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.ngoamDisabled.attributes", attrs)
+			}
+			childBody = body
+			body = prevBody
+			if parentAttrs != "{}" || gjson.Get(childBody, "ngoamLoopDetection.children").Exists() {
+				body, _ = sjson.SetRaw(body, parentPath+".-1", childBody)
+			}
 		}
 		childBody = body
 		body = prevBody
@@ -6008,6 +6040,25 @@ func (data *System) fromBody(res gjson.Result) {
 			data.NgoamLoopDetection = types.BoolValue(helpers.ParseNxosBoolean(rngoamLoopDetection.Get("ngoamLoopDetection.attributes.enable").String()))
 			data.NgoamLoopDetectionPeriodicProbeInterval = types.Int64Value(rngoamLoopDetection.Get("ngoamLoopDetection.attributes.periodicProbeInterval").Int())
 			data.NgoamLoopDetectionPortRecoveryInterval = types.Int64Value(rngoamLoopDetection.Get("ngoamLoopDetection.attributes.portRecoveryInterval").Int())
+			rngoamLoopDetection.Get("ngoamLoopDetection.children").ForEach(
+				func(_, v gjson.Result) bool {
+					v.ForEach(
+						func(classname, value gjson.Result) bool {
+							if classname.String() == "ngoamDisabled" {
+								var child SystemNgoamLoopDetectionDisabledVlans
+								child.Port = types.StringValue(value.Get("attributes.portId").String())
+								mapKey := value.Get("attributes.vlanId").String()
+								if data.NgoamLoopDetectionDisabledVlans == nil {
+									data.NgoamLoopDetectionDisabledVlans = make(map[string]SystemNgoamLoopDetectionDisabledVlans)
+								}
+								data.NgoamLoopDetectionDisabledVlans[mapKey] = child
+							}
+							return true
+						},
+					)
+					return true
+				},
+			)
 		}
 	}
 	{
@@ -9866,6 +9917,28 @@ func (data *System) updateFromBody(res gjson.Result) {
 		} else {
 			data.NgoamLoopDetectionPortRecoveryInterval = types.Int64Null()
 		}
+		for key, item := range data.NgoamLoopDetectionDisabledVlans {
+			var rngoamDisabled gjson.Result
+			rngoamLoopDetection.Get("ngoamLoopDetection.children").ForEach(
+				func(_, v gjson.Result) bool {
+					if v.Get("ngoamDisabled.attributes.vlanId").String() == key {
+						rngoamDisabled = v
+						return false
+					}
+					return true
+				},
+			)
+			if !rngoamDisabled.Exists() {
+				delete(data.NgoamLoopDetectionDisabledVlans, key)
+				continue
+			}
+			if !item.Port.IsNull() {
+				item.Port = types.StringValue(rngoamDisabled.Get("ngoamDisabled.attributes.portId").String())
+			} else {
+				item.Port = types.StringNull()
+			}
+			data.NgoamLoopDetectionDisabledVlans[key] = item
+		}
 	}
 	var rmplsEntity gjson.Result
 	res.Get(data.getClassName() + ".children").ForEach(
@@ -11687,7 +11760,7 @@ func (data System) toDeleteBody() nxos.Body {
 		if !(data.NgoamInstallAcl.IsNull()) {
 			hasNestedChildren = true
 		}
-		if !(data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull()) {
+		if !(data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull() && len(data.NgoamLoopDetectionDisabledVlans) == 0) {
 			hasNestedChildren = true
 		}
 		if childBody != "" || hasNestedChildren {
@@ -11705,7 +11778,7 @@ func (data System) toDeleteBody() nxos.Body {
 				deleteBody, _ = sjson.Set(deleteBody, "ngoamInstallAcl.attributes.status", "deleted")
 				body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1", deleteBody)
 			}
-			if !(data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull()) {
+			if !(data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull() && len(data.NgoamLoopDetectionDisabledVlans) == 0) {
 				deleteBody := ""
 				deleteBody, _ = sjson.Set(deleteBody, "ngoamLoopDetection.attributes.rn", "loopdetection")
 				deleteBody, _ = sjson.Set(deleteBody, "ngoamLoopDetection.attributes.status", "deleted")
@@ -12295,16 +12368,20 @@ func (data System) managedDns() map[string]bool {
 			}
 		}
 	}
-	if !((data.NgoamInstallAcl.IsNull()) && (data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull())) {
+	if !((data.NgoamInstallAcl.IsNull()) && (data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull() && len(data.NgoamLoopDetectionDisabledVlans) == 0)) {
 		ngoamEntityDn := dn + "/" + "ngoam"
 		dns[ngoamEntityDn] = true
 		if !(data.NgoamInstallAcl.IsNull()) {
 			ngoamInstallAclDn := ngoamEntityDn + "/" + "installacl"
 			dns[ngoamInstallAclDn] = true
 		}
-		if !(data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull()) {
+		if !(data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull() && len(data.NgoamLoopDetectionDisabledVlans) == 0) {
 			ngoamLoopDetectionDn := ngoamEntityDn + "/" + "loopdetection"
 			dns[ngoamLoopDetectionDn] = true
+			for key, child := range data.NgoamLoopDetectionDisabledVlans {
+				ngoamDisabledDn := ngoamLoopDetectionDn + "/" + child.getRn(key)
+				dns[ngoamDisabledDn] = true
+			}
 		}
 	}
 	if !(data.MplsAdminState.IsNull() && len(data.MplsInterfaces) == 0) {
@@ -15013,7 +15090,7 @@ func (data System) toResetBody(preexisting map[string]bool) nxos.Body {
 			}
 		}
 	}
-	if !((data.NgoamInstallAcl.IsNull()) && (data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull())) {
+	if !((data.NgoamInstallAcl.IsNull()) && (data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull() && len(data.NgoamLoopDetectionDisabledVlans) == 0)) {
 		ngoamEntityRn := "ngoam"
 		ngoamEntityDn := dn + "/" + ngoamEntityRn
 		_ = ngoamEntityDn
@@ -15036,7 +15113,7 @@ func (data System) toResetBody(preexisting map[string]bool) nxos.Body {
 					}
 				}
 			}
-			if !(data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull()) {
+			if !(data.NgoamLoopDetection.IsNull() && data.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && data.NgoamLoopDetectionPortRecoveryInterval.IsNull() && len(data.NgoamLoopDetectionDisabledVlans) == 0) {
 				ngoamLoopDetectionRn := "loopdetection"
 				ngoamLoopDetectionDn := ngoamEntityDn + "/" + ngoamLoopDetectionRn
 				_ = ngoamLoopDetectionDn
@@ -15052,6 +15129,22 @@ func (data System) toResetBody(preexisting map[string]bool) nxos.Body {
 					}
 					if !data.NgoamLoopDetectionPortRecoveryInterval.IsNull() {
 						ngoamLoopDetectionBody, _ = sjson.Set(ngoamLoopDetectionBody, "ngoamLoopDetection.attributes.portRecoveryInterval", "DME_UNSET_PROPERTY_MARKER")
+					}
+					for key, child := range data.NgoamLoopDetectionDisabledVlans {
+						_ = child
+						ngoamDisabledRn := child.getRn(key)
+						ngoamDisabledDn := ngoamLoopDetectionDn + "/" + ngoamDisabledRn
+						_ = ngoamDisabledDn
+						if !existed(ngoamDisabledDn) {
+							ngoamLoopDetectionBody, _ = sjson.Set(ngoamLoopDetectionBody, "ngoamLoopDetection.children.-1.ngoamDisabled.attributes", map[string]interface{}{"rn": ngoamDisabledRn, "status": "deleted"})
+							continue
+						}
+						ngoamDisabledBody := ""
+						ngoamDisabledBody, _ = sjson.Set(ngoamDisabledBody, "ngoamDisabled.attributes.rn", ngoamDisabledRn)
+						if !child.Port.IsNull() {
+							ngoamDisabledBody, _ = sjson.Set(ngoamDisabledBody, "ngoamDisabled.attributes.portId", "DME_UNSET_PROPERTY_MARKER")
+						}
+						ngoamLoopDetectionBody, _ = sjson.SetRaw(ngoamLoopDetectionBody, "ngoamLoopDetection.children.-1", ngoamDisabledBody)
 					}
 					if ngoamLoopDetectionBody != "" {
 						ngoamLoopDetectionBody, _ = sjson.Set(ngoamLoopDetectionBody, "ngoamLoopDetection.attributes.rn", ngoamLoopDetectionRn)
@@ -15844,6 +15937,16 @@ func (data System) toBodyWithDeletes(ctx context.Context, state System, config S
 				deleteBody, _ = sjson.Set(deleteBody, "ngmvpnDom.attributes.rn", stateChild.getRn(stateKey))
 				deleteBody, _ = sjson.Set(deleteBody, "ngmvpnDom.attributes.status", "deleted")
 				deletePath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "ngmvpnEntity")+".children", "ngmvpnInst") + ".children"
+				body.Str, _ = sjson.SetRaw(body.Str, deletePath+".-1", deleteBody)
+			}
+		}
+		for stateKey := range state.NgoamLoopDetectionDisabledVlans {
+			if _, found := data.NgoamLoopDetectionDisabledVlans[stateKey]; !found {
+				stateChild := state.NgoamLoopDetectionDisabledVlans[stateKey]
+				deleteBody := ""
+				deleteBody, _ = sjson.Set(deleteBody, "ngoamDisabled.attributes.rn", stateChild.getRn(stateKey))
+				deleteBody, _ = sjson.Set(deleteBody, "ngoamDisabled.attributes.status", "deleted")
+				deletePath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "ngoamEntity")+".children", "ngoamLoopDetection") + ".children"
 				body.Str, _ = sjson.SetRaw(body.Str, deletePath+".-1", deleteBody)
 			}
 		}
@@ -18030,7 +18133,7 @@ func (data System) toBodyWithDeletes(ctx context.Context, state System, config S
 				body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"enabled", "DME_UNSET_PROPERTY_MARKER")
 			}
 		}
-		if deleteEmptied != nil && !(state.NgoamLoopDetection.IsNull() && state.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && state.NgoamLoopDetectionPortRecoveryInterval.IsNull()) && (config.NgoamLoopDetection.IsNull() && config.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && config.NgoamLoopDetectionPortRecoveryInterval.IsNull()) && deleteEmptied(data.getDn()+"/ngoam"+"/loopdetection") {
+		if deleteEmptied != nil && !(state.NgoamLoopDetection.IsNull() && state.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && state.NgoamLoopDetectionPortRecoveryInterval.IsNull() && len(state.NgoamLoopDetectionDisabledVlans) == 0) && (config.NgoamLoopDetection.IsNull() && config.NgoamLoopDetectionPeriodicProbeInterval.IsNull() && config.NgoamLoopDetectionPortRecoveryInterval.IsNull() && len(config.NgoamLoopDetectionDisabledVlans) == 0) && deleteEmptied(data.getDn()+"/ngoam"+"/loopdetection") {
 			deletePath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "ngoamEntity")+".children", "ngoamLoopDetection")
 			body.Str, _ = sjson.Delete(body.Str, deletePath+".children")
 			body.Str, _ = sjson.SetRaw(body.Str, deletePath+".attributes", `{"status":"deleted"}`)
@@ -18046,6 +18149,21 @@ func (data System) toBodyWithDeletes(ctx context.Context, state System, config S
 			if !state.NgoamLoopDetectionPortRecoveryInterval.IsNull() && config.NgoamLoopDetectionPortRecoveryInterval.IsNull() {
 				unsetPath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "ngoamEntity")+".children", "ngoamLoopDetection")
 				body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"portRecoveryInterval", "DME_UNSET_PROPERTY_MARKER")
+			}
+			for key := range state.NgoamLoopDetectionDisabledVlans {
+				if configChild, ok := config.NgoamLoopDetectionDisabledVlans[key]; ok {
+					stateChild := state.NgoamLoopDetectionDisabledVlans[key]
+					_ = stateChild
+					_ = configChild
+					for mi, mv := range gjson.Get(body.Str, helpers.FindChildPath(body.Str, helpers.FindChildPath(body.Str, bodyPath, "ngoamEntity")+".children", "ngoamLoopDetection")+".children").Array() {
+						if mv.Get("ngoamDisabled.attributes.vlanId").String() == key {
+							if !stateChild.Port.IsNull() && configChild.Port.IsNull() {
+								body.Str, _ = sjson.Set(body.Str, helpers.FindChildPath(body.Str, helpers.FindChildPath(body.Str, bodyPath, "ngoamEntity")+".children", "ngoamLoopDetection")+".children"+"."+strconv.Itoa(mi)+".ngoamDisabled.attributes."+"portId", "DME_UNSET_PROPERTY_MARKER")
+							}
+							break
+						}
+					}
+				}
 			}
 		}
 		if deleteEmptied != nil && !(state.MplsAdminState.IsNull() && len(state.MplsInterfaces) == 0) && (config.MplsAdminState.IsNull() && len(config.MplsInterfaces) == 0) && deleteEmptied(data.getDn()+"/mpls") {

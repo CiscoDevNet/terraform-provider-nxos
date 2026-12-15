@@ -1,0 +1,1 @@
+- Add NGOAM loop detection disabled VLANs and ports (`ngoam_loop_detection_disabled_vlans`) to `nxos_system` resource and data source

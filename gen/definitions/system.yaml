@@ -4090,6 +4090,26 @@ child_classes:
             max_int: 3600
             example: 900
             exclude_test: true
+        child_classes:
+          - class_name: ngoamDisabled
+            doc_path: Network%20Virtualization/ngoam:Disabled/
+            rn: dis-[%s]
+            type: list
+            tf_name: ngoam_loop_detection_disabled_vlans
+            description: 'List of VLANs (and optionally ports) where NGOAM loop detection is disabled (`disable vlan`).'
+            exclude_test: true
+            attributes:
+              - nxos_name: vlanId
+                tf_name: vlan_id
+                type: String
+                id: true
+                description: 'Range of Vlans to disable the loop detection.'
+                example: '3'
+              - nxos_name: portId
+                tf_name: port
+                type: String
+                description: 'Range of ports to disable the loop detection.'
+                example: 'eth1/10'
   - class_name: mplsEntity
     doc_path: Routing%20and%20Forwarding/mpls:Entity/
     rn: mpls

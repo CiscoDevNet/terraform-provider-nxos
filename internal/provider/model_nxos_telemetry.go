@@ -107,7 +107,7 @@ type TelemetrySensorGroups struct {
 
 type TelemetrySensorGroupsSensorPaths struct {
 	Alias           types.String `tfsdk:"alias"`
-	Depth           types.Int64  `tfsdk:"depth"`
+	Depth           types.String `tfsdk:"depth"`
 	FilterCondition types.String `tfsdk:"filter_condition"`
 	QueryCondition  types.String `tfsdk:"query_condition"`
 }
@@ -465,7 +465,7 @@ func (data Telemetry) toBody(config Telemetry) nxos.Body {
 					attrs, _ = sjson.Set(attrs, "alias", child.Alias.ValueString())
 				}
 				if configChildOk && !child.Depth.IsUnknown() && !child.Depth.IsNull() && !configChild.Depth.IsNull() {
-					attrs, _ = sjson.Set(attrs, "depth", strconv.FormatInt(child.Depth.ValueInt64(), 10))
+					attrs, _ = sjson.Set(attrs, "depth", child.Depth.ValueString())
 				}
 				if configChildOk && !child.FilterCondition.IsUnknown() && !child.FilterCondition.IsNull() && !configChild.FilterCondition.IsNull() {
 					attrs, _ = sjson.Set(attrs, "filterCondition", child.FilterCondition.ValueString())
@@ -804,7 +804,7 @@ func (data *Telemetry) fromBody(res gjson.Result) {
 										if nestedClassname.String() == "telemetrySensorPath" {
 											var nestedChildtelemetrySensorPath TelemetrySensorGroupsSensorPaths
 											nestedChildtelemetrySensorPath.Alias = types.StringValue(nestedValue.Get("attributes.alias").String())
-											nestedChildtelemetrySensorPath.Depth = types.Int64Value(nestedValue.Get("attributes.depth").Int())
+											nestedChildtelemetrySensorPath.Depth = types.StringValue(nestedValue.Get("attributes.depth").String())
 											nestedChildtelemetrySensorPath.FilterCondition = types.StringValue(nestedValue.Get("attributes.filterCondition").String())
 											nestedChildtelemetrySensorPath.QueryCondition = types.StringValue(nestedValue.Get("attributes.queryCondition").String())
 											nestedMapKey := nestedValue.Get("attributes.path").String()
@@ -1344,9 +1344,9 @@ func (data *Telemetry) updateFromBody(res gjson.Result) {
 				ncItem.Alias = types.StringNull()
 			}
 			if !ncItem.Depth.IsNull() {
-				ncItem.Depth = types.Int64Value(rtelemetrySensorPath.Get("telemetrySensorPath.attributes.depth").Int())
+				ncItem.Depth = types.StringValue(rtelemetrySensorPath.Get("telemetrySensorPath.attributes.depth").String())
 			} else {
-				ncItem.Depth = types.Int64Null()
+				ncItem.Depth = types.StringNull()
 			}
 			if !ncItem.FilterCondition.IsNull() {
 				ncItem.FilterCondition = types.StringValue(rtelemetrySensorPath.Get("telemetrySensorPath.attributes.filterCondition").String())

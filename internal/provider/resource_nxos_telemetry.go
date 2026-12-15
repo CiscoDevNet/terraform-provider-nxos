@@ -357,12 +357,9 @@ func (r *TelemetryResource) Schema(ctx context.Context, req resource.SchemaReque
 										MarkdownDescription: helpers.NewAttributeDescription("The alias of the en-coding path.").String,
 										Optional:            true,
 									},
-									"depth": schema.Int64Attribute{
-										MarkdownDescription: helpers.NewAttributeDescription("The number of levels of managed objects retrieved (For path property value == Usability path only level 0 is valid value).").AddIntegerRangeDescription(0, 4294967295).String,
+									"depth": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("The number of levels of managed objects retrieved (For path property value == Usability path only level 0 is valid value). Either `unbounded` or a number between `0` and `4294967294`.").AddStringEnumDescription("unbounded").String,
 										Optional:            true,
-										Validators: []validator.Int64{
-											int64validator.Between(0, 4294967295),
-										},
 									},
 									"filter_condition": schema.StringAttribute{
 										MarkdownDescription: helpers.NewAttributeDescription("The condition(s) for filtering the queried notifications.").String,

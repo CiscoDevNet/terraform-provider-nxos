@@ -460,11 +460,12 @@ child_classes:
             example: 'mypath'
           - nxos_name: depth
             tf_name: depth
-            type: Int64
-            min_int: 0
-            max_int: 4294967295
-            description: 'The number of levels of managed objects retrieved (For path property value == Usability path only level 0 is valid value).'
-            example: 1
+            type: String
+            description: 'The number of levels of managed objects retrieved (For path property value == Usability path only level 0 is valid value). Either `unbounded` or a number between `0` and `4294967294`.'
+            enum_values:
+              - unbounded
+            allow_non_enum_values: true
+            example: unbounded
           - nxos_name: filterCondition
             tf_name: filter_condition
             type: String

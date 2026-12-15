@@ -1,0 +1,1 @@
+- BREAKING CHANGE: Change `depth` attribute of `nxos_telemetry` sensor paths from a number to a string, to support `unbounded` (e.g., `depth = "unbounded"` or `depth = "1"`), which the device returns for `depth unbounded` and which previously caused a permanent diff

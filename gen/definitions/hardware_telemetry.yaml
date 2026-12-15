@@ -3,8 +3,8 @@ name: Hardware Telemetry
 class_name: analyticsHwTelemetry
 dn: sys/hwtelemetry
 no_delete: true
-ds_description: This data source can read the hardware telemetry configuration on NX-OS devices, including sFlow.
-res_description: This resource can manage the hardware telemetry configuration on NX-OS devices, including sFlow.
+ds_description: This data source can read the hardware telemetry configuration on NX-OS devices, including sFlow and NetFlow.
+res_description: This resource can manage the hardware telemetry configuration on NX-OS devices, including sFlow and NetFlow.
 doc_path: System/analytics:HwTelemetry/
 doc_category: Monitoring
 child_classes:
@@ -138,6 +138,569 @@ child_classes:
                 id: true
                 description: 'Must match first field in the output of `show intf brief`. Example: `eth1/1`.'
                 example: eth1/10
+  - class_name: netflowNetflow
+    rn: netflow
+    type: single
+    no_delete: true
+    tf_name: netflow
+    description: 'NetFlow entity.'
+    doc_path: Flow/netflow:Netflow/
+    test_tags: [FEATURE_NETFLOW]
+    attributes:
+      - nxos_name: isRtpIpv4
+        tf_name: netflow_rtp_ipv4
+        type: Bool
+        description: 'RTP IPV4 Config.'
+        example: true
+      - nxos_name: isRtpIpv6
+        tf_name: netflow_rtp_ipv6
+        type: Bool
+        description: 'RTP IPV6 Config.'
+        example: true
+      - nxos_name: rtpHistory
+        tf_name: netflow_rtp_history
+        type: Int64
+        min_int: 0
+        max_int: 5000
+        description: 'RTP Flow History Size.'
+        example: 2000
+      - nxos_name: rtpIpv4Acl
+        tf_name: netflow_rtp_ipv4_acl
+        type: String
+        description: 'RTP IPV4 ACL.'
+        example: 'RTP_ACL_V4'
+      - nxos_name: rtpIpv6Acl
+        tf_name: netflow_rtp_ipv6_acl
+        type: String
+        description: 'RTP IPV6 ACL.'
+        example: 'RTP_ACL_V6'
+      - nxos_name: rtpTimeout
+        tf_name: netflow_rtp_timeout
+        type: Int64
+        min_int: 0
+        max_int: 1440
+        description: 'RTP Flow Timeout.'
+        example: 10
+    child_classes:
+      - class_name: netflowInst
+        rn: inst-%s
+        type: list
+        tf_name: netflow_instances
+        description: 'NetFlow instance configuration.'
+        doc_path: Flow/netflow:Inst/
+        attributes:
+          - nxos_name: mode
+            tf_name: mode
+            type: String
+            id: true
+            description: 'It represents the mode in which netflow is running.'
+            enum_values:
+              - netflow
+            example: netflow
+          - nxos_name: adminSt
+            tf_name: admin_state
+            type: String
+            description: 'The administrative state of the object or policy.'
+            enum_values:
+              - enabled
+              - disabled
+            example: enabled
+          - nxos_name: collectTunnelHeader
+            tf_name: collect_tunnel_header
+            type: Bool
+            description: 'Enable collection of tunnel header data on QP_AR.'
+            example: true
+          - nxos_name: ctrl
+            tf_name: control
+            type: String
+            description: 'The control state.'
+            enum_values:
+              - stateful-ha
+            allow_non_enum_values: true
+            example: stateful-ha
+          - nxos_name: timeOut
+            tf_name: timeout
+            type: Int64
+            min_int: 5
+            max_int: 60
+            description: 'Flow timeout.'
+            example: 60
+        child_classes:
+          - class_name: netflowRecordP
+            rn: recordp-[%s]
+            type: list
+            tf_name: records
+            description: 'NetFlow record configuration.'
+            doc_path: Flow/netflow:RecordP/
+            attributes:
+              - nxos_name: name
+                tf_name: name
+                type: String
+                id: true
+                description: 'Object name.'
+                example: 'RECORD1'
+              - nxos_name: collect
+                tf_name: collect
+                type: String
+                description: 'The collect parameters of the netflow record.'
+                enum_values:
+                  - count-bytes
+                  - count-pkts
+                  - sampler-id
+                  - pkt-disp
+                  - ts-first
+                  - ts-recent
+                  - tcp-flags
+                  - ip-version
+                  - src-intf
+                  - count-bytes-long
+                  - count-pkts-long
+                  - ingress-vrf-id
+                allow_non_enum_values: true
+                example: count-bytes
+              - nxos_name: descr
+                tf_name: description
+                type: String
+                description: 'Description of the specified attribute.'
+                example: 'ipv4flow'
+              - nxos_name: match
+                tf_name: match
+                type: String
+                description: 'The match parameters of the netflow record.'
+                enum_values:
+                  - ethertype
+                  - dst-mac
+                  - src-mac
+                  - vlan
+                  - proto
+                  - tos
+                  - src-ipv4
+                  - dst-ipv4
+                  - src-ipv6
+                  - dst-ipv6
+                  - src-port
+                  - dst-port
+                  - src-ip
+                  - dst-ip
+                  - opt-ipv6
+                  - flow-lbl-ipv6
+                allow_non_enum_values: true
+                example: src-ipv4
+          - class_name: netflowCollector
+            rn: collector-[%s]
+            type: list
+            tf_name: exporters
+            description: 'NetFlow exporter (collector) configuration.'
+            doc_path: Flow/netflow:Collector/
+            attributes:
+              - nxos_name: name
+                tf_name: name
+                type: String
+                id: true
+                description: 'Object name.'
+                example: 'EXPORTER1'
+              - nxos_name: descr
+                tf_name: description
+                type: String
+                description: 'Collector Description.'
+                example: 'exportversion9'
+              - nxos_name: dscp
+                tf_name: dscp
+                type: Int64
+                min_int: 0
+                max_int: 63
+                description: 'DSCP Value of Remote Entity.'
+                example: 46
+              - nxos_name: dstAddr
+                tf_name: destination_address
+                type: String
+                description: 'Remote Entity IP.'
+                example: '10.1.1.1'
+              - nxos_name: dstPort
+                tf_name: destination_port
+                type: Int64
+                min_int: 0
+                max_int: 65535
+                description: 'Remote Entity L4 Port.'
+                example: 5641
+              - nxos_name: interfaceTimeout
+                tf_name: interface_table_timeout
+                type: Int64
+                min_int: 0
+                max_int: 86400
+                description: 'Collector interface table timeout.'
+                example: 600
+              - nxos_name: srcAddr
+                tf_name: source_address
+                type: String
+                description: 'Source IP Address of the sender.'
+                example: '10.1.1.2'
+              - nxos_name: srcIf
+                tf_name: source_interface
+                type: String
+                description: 'Source Interface of the sender.'
+                example: 'lo0'
+              - nxos_name: statsTimeout
+                tf_name: exporter_stats_timeout
+                type: Int64
+                min_int: 0
+                max_int: 86400
+                description: 'Collector stats timeout.'
+                example: 600
+              - nxos_name: templateTimeout
+                tf_name: template_data_timeout
+                type: Int64
+                min_int: 1
+                max_int: 86400
+                description: 'Collector template data timeout.'
+                example: 300
+              - nxos_name: ver
+                tf_name: version
+                type: String
+                description: 'Collector Version Format.'
+                enum_values:
+                  - v5
+                  - v9
+                  - cisco-v1
+                example: v9
+              - nxos_name: vrfName
+                tf_name: vrf_name
+                type: String
+                description: 'Remote Entity VRF.'
+                example: 'management'
+          - class_name: netflowMonitor
+            rn: monitor-[%s]
+            type: list
+            tf_name: monitors
+            description: 'NetFlow monitor configuration.'
+            doc_path: Flow/netflow:Monitor/
+            attributes:
+              - nxos_name: name
+                tf_name: name
+                type: String
+                id: true
+                description: 'Object name.'
+                example: 'MONITOR1'
+              - nxos_name: descr
+                tf_name: description
+                type: String
+                description: 'Description of the specified attribute.'
+                example: 'IPv4Monitor'
+            child_classes:
+              - class_name: netflowRsRecordPAtt
+                rn: rsrecordPAtt
+                type: single
+                tf_name: record
+                description: 'Reference to the NetFlow record.'
+                doc_path: Flow/netflow:RsRecordPAtt/
+                attributes:
+                  - nxos_name: tDn
+                    tf_name: record_target_dn
+                    type: String
+                    description: 'Target record DN. For example: `sys/hwtelemetry/netflow/inst-netflow/recordp-[RECORD1]`.'
+                    example: 'sys/hwtelemetry/netflow/inst-netflow/recordp-[RECORD1]'
+              - class_name: netflowCollectorBucket
+                rn: collectorbucket-%v
+                type: list
+                tf_name: collector_buckets
+                description: 'NetFlow collector bucket configuration.'
+                doc_path: Flow/netflow:CollectorBucket/
+                attributes:
+                  - nxos_name: id
+                    tf_name: id
+                    type: Int64
+                    id: true
+                    min_int: 0
+                    max_int: 255
+                    description: 'Netflow Collector Bucket Id.'
+                    example: 1
+                  - nxos_name: descr
+                    tf_name: description
+                    type: String
+                    description: 'Description of the specified attribute.'
+                    example: 'My bucket'
+                  - nxos_name: hashHi
+                    tf_name: hash_high
+                    type: Int64
+                    min_int: 0
+                    max_int: 4294967295
+                    description: 'Hash High Value for this collector bucket.'
+                    example: 4294967295
+                  - nxos_name: hashLo
+                    tf_name: hash_low
+                    type: Int64
+                    min_int: 0
+                    max_int: 4294967295
+                    description: 'Hash Low Value for this collector bucket.'
+                    example: 0
+                child_classes:
+                  - class_name: netflowRsCollectorAtt
+                    rn: rscollectorAtt-[%s]
+                    type: list
+                    tf_name: exporters
+                    description: 'Reference to the NetFlow exporter (collector).'
+                    doc_path: Flow/netflow:RsCollectorAtt/
+                    attributes:
+                      - nxos_name: tDn
+                        tf_name: target_dn
+                        type: String
+                        id: true
+                        description: 'Target exporter DN. For example: `sys/hwtelemetry/netflow/inst-netflow/collector-[EXPORTER1]`.'
+                        example: 'sys/hwtelemetry/netflow/inst-netflow/collector-[EXPORTER1]'
+          - class_name: netflowProfile
+            rn: prof-[%s]
+            type: list
+            tf_name: profiles
+            description: 'NetFlow profile configuration.'
+            doc_path: Flow/netflow:Profile/
+            attributes:
+              - nxos_name: name
+                tf_name: name
+                type: String
+                id: true
+                description: 'Object name.'
+                example: 'PROFILE1'
+              - nxos_name: burstIntvlShift
+                tf_name: burst_interval_shift
+                type: Int64
+                min_int: 0
+                max_int: 255
+                description: 'Timestamp Shift Value for Burst Interval.'
+                example: 10
+              - nxos_name: collectIntvl
+                tf_name: collect_interval
+                type: Int64
+                min_int: 100
+                max_int: 64000
+                description: 'Collect Interval in Milliseconds.'
+                example: 200
+              - nxos_name: descr
+                tf_name: description
+                type: String
+                description: 'Description of the specified attribute.'
+                example: 'My profile'
+              - nxos_name: ipPktIdShift
+                tf_name: ip_packet_id_shift
+                type: Int64
+                min_int: 0
+                max_int: 255
+                description: 'IP Packet Id Shift.'
+                example: 10
+              - nxos_name: mtu
+                tf_name: mtu
+                type: Int64
+                min_int: 576
+                max_int: 9216
+                description: 'Collector export packet MTU.'
+                example: 9000
+              - nxos_name: seqNumGuessThreshHi
+                tf_name: sequence_number_guess_threshold_high
+                type: Int64
+                min_int: 0
+                max_int: 4294967295
+                description: 'Sequence Number Guess Threshold High.'
+                example: 100
+              - nxos_name: seqNumGuessThreshLo
+                tf_name: sequence_number_guess_threshold_low
+                type: Int64
+                min_int: 0
+                max_int: 4294967295
+                description: 'Sequence Number Guess Threshold Low.'
+                example: 50
+              - nxos_name: srcPort
+                tf_name: source_port
+                type: Int64
+                min_int: 1
+                max_int: 65535
+                description: 'Source L4 Port.'
+                example: 10000
+            child_classes:
+              - class_name: netflowPayloadLenBin
+                rn: payloadlenbin-%v
+                type: list
+                tf_name: payload_length_bins
+                description: 'Payload length bin configuration.'
+                doc_path: Flow/netflow:PayloadLenBin/
+                attributes:
+                  - nxos_name: id
+                    tf_name: id
+                    type: Int64
+                    id: true
+                    min_int: 0
+                    max_int: 10
+                    description: 'Payload Length Bin Id.'
+                    example: 1
+                  - nxos_name: descr
+                    tf_name: description
+                    type: String
+                    description: 'Description of the specified attribute.'
+                    example: 'My payload bin'
+                  - nxos_name: hi
+                    tf_name: high
+                    type: Int64
+                    min_int: 0
+                    max_int: 16383
+                    description: 'Bin High Value for Payload Length.'
+                    example: 200
+                  - nxos_name: lo
+                    tf_name: low
+                    type: Int64
+                    min_int: 0
+                    max_int: 16383
+                    description: 'Bin Low Value for Payload Length.'
+                    example: 100
+              - class_name: netflowRcvWindowSzBin
+                rn: rcvwindowszbin-%v
+                type: list
+                tf_name: receive_window_size_bins
+                description: 'Receive window size bin configuration.'
+                doc_path: Flow/netflow:RcvWindowSzBin/
+                attributes:
+                  - nxos_name: id
+                    tf_name: id
+                    type: Int64
+                    id: true
+                    min_int: 0
+                    max_int: 4
+                    description: 'Receive window size bin ID.'
+                    example: 1
+                  - nxos_name: descr
+                    tf_name: description
+                    type: String
+                    description: 'Description of the specified attribute.'
+                    example: 'My window bin'
+                  - nxos_name: hi
+                    tf_name: high
+                    type: Int64
+                    min_int: 0
+                    max_int: 65535
+                    description: 'Bin High Value of Receive window size.'
+                    example: 2000
+                  - nxos_name: lo
+                    tf_name: low
+                    type: Int64
+                    min_int: 0
+                    max_int: 65535
+                    description: 'Bin Low Value of Receive window size.'
+                    example: 1000
+              - class_name: netflowTcpOptHdrLenBin
+                rn: tcpopthdrlenbin-%v
+                type: list
+                tf_name: tcp_option_header_length_bins
+                description: 'TCP option header length bin configuration.'
+                doc_path: Flow/netflow:TcpOptHdrLenBin/
+                attributes:
+                  - nxos_name: id
+                    tf_name: id
+                    type: Int64
+                    id: true
+                    min_int: 0
+                    max_int: 6
+                    description: 'TCP option header length bin ID.'
+                    example: 1
+                  - nxos_name: descr
+                    tf_name: description
+                    type: String
+                    description: 'Description of the specified attribute.'
+                    example: 'My TCP option bin'
+                  - nxos_name: hi
+                    tf_name: high
+                    type: Int64
+                    min_int: 0
+                    max_int: 15
+                    description: 'Bin High Value of TCP option header length.'
+                    example: 10
+                  - nxos_name: lo
+                    tf_name: low
+                    type: Int64
+                    min_int: 0
+                    max_int: 15
+                    description: 'Bin Low Value of TCP option header length.'
+                    example: 5
+          - class_name: netflowFwdInstTarget
+            rn: fwdinst-%v
+            type: list
+            tf_name: forward_instance_targets
+            description: 'NetFlow forward instance target, attaches flow monitors to an interface (for example `ip flow monitor MONITOR1 input`).'
+            doc_path: Flow/netflow:FwdInstTarget/
+            attributes:
+              - nxos_name: id
+                tf_name: id
+                type: Int64
+                id: true
+                min_int: 0
+                max_int: 4294967295
+                description: 'Identifier to the Forward Instance Target. For an interface attachment this is the interface index, for example `436207616` for `eth1/1`.'
+                example: 436207616
+              - nxos_name: collectorId
+                tf_name: collector_id
+                type: Int64
+                min_int: 0
+                max_int: 65535
+                description: 'Collector identifier provided by the netflow controller.'
+                example: 1
+              - nxos_name: dir
+                tf_name: direction
+                type: String
+                description: 'Traffic direction to monitor.'
+                enum_values:
+                  - in
+                  - out
+                  - both
+                example: in
+              - nxos_name: fltType
+                tf_name: filter_type
+                type: String
+                description: 'Netflow Target IP filter Type.'
+                enum_values:
+                  - ipv4
+                  - ipv6
+                  - ce
+                example: ipv4
+            child_classes:
+              - class_name: netflowRsMonitorAtt
+                rn: rsmonitorAtt-[%s]
+                type: list
+                tf_name: monitors
+                description: 'Flow monitor attachment. `protocol` selects `ip flow monitor` (`ipv4`), `ipv6 flow monitor` (`ipv6`) or `layer2-switched flow monitor` (`ce`).'
+                doc_path: Flow/netflow:RsMonitorAtt/
+                attributes:
+                  - nxos_name: tDn
+                    tf_name: target_dn
+                    type: String
+                    id: true
+                    description: 'Target monitor DN. For example: `sys/hwtelemetry/netflow/inst-netflow/monitor-[MONITOR1]`.'
+                    example: 'sys/hwtelemetry/netflow/inst-netflow/monitor-[MONITOR1]'
+                  - nxos_name: flowDirection
+                    tf_name: flow_direction
+                    type: String
+                    description: 'Flow direction.'
+                    enum_values:
+                      - in
+                      - out
+                      - both
+                    example: in
+                  - nxos_name: protocol
+                    tf_name: protocol
+                    type: String
+                    description: 'The transfer protocol to be used for data export.'
+                    enum_values:
+                      - ipv4
+                      - ipv6
+                      - ce
+                    example: ipv4
+              - class_name: netflowRsProfAtt
+                rn: rsprofAtt
+                type: single
+                tf_name: profile
+                description: 'Reference to the NetFlow profile.'
+                doc_path: Flow/netflow:RsProfAtt/
+                attributes:
+                  - nxos_name: tDn
+                    tf_name: profile_target_dn
+                    type: String
+                    description: 'Target profile DN. For example: `sys/hwtelemetry/netflow/inst-netflow/prof-[PROFILE1]`.'
+                    example: 'sys/hwtelemetry/netflow/inst-netflow/prof-[PROFILE1]'
 test_prerequisites:
   - dn: sys/fm/sflow
     class_name: fmSflow

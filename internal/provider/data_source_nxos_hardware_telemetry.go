@@ -56,7 +56,7 @@ func (d *HardwareTelemetryDataSource) Metadata(_ context.Context, req datasource
 func (d *HardwareTelemetryDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		// This description is used by the documentation generator and the language server.
-		MarkdownDescription: helpers.NewResourceDescription("This data source can read the hardware telemetry configuration on NX-OS devices, including sFlow.").AddApiDocumentation("analyticsHwTelemetry", "System/analytics:HwTelemetry/", []string{"sflowSflow", "sflowInst", "sflowTransport", "sflowReceiver", "sflowSflowFsDataSource"}, []string{"Flow/sflow:Sflow/", "Flow/sflow:Inst/", "Flow/sflow:Transport/", "Flow/sflow:Receiver/", "Flow/sflow:SflowFsDataSource/"}).String,
+		MarkdownDescription: helpers.NewResourceDescription("This data source can read the hardware telemetry configuration on NX-OS devices, including sFlow and NetFlow.").AddApiDocumentation("analyticsHwTelemetry", "System/analytics:HwTelemetry/", []string{"sflowSflow", "sflowInst", "sflowTransport", "sflowReceiver", "sflowSflowFsDataSource", "netflowNetflow", "netflowInst", "netflowRecordP", "netflowCollector", "netflowMonitor", "netflowRsRecordPAtt", "netflowCollectorBucket", "netflowRsCollectorAtt", "netflowProfile", "netflowPayloadLenBin", "netflowRcvWindowSzBin", "netflowTcpOptHdrLenBin", "netflowFwdInstTarget", "netflowRsMonitorAtt", "netflowRsProfAtt"}, []string{"Flow/sflow:Sflow/", "Flow/sflow:Inst/", "Flow/sflow:Transport/", "Flow/sflow:Receiver/", "Flow/sflow:SflowFsDataSource/", "Flow/netflow:Netflow/", "Flow/netflow:Inst/", "Flow/netflow:RecordP/", "Flow/netflow:Collector/", "Flow/netflow:Monitor/", "Flow/netflow:RsRecordPAtt/", "Flow/netflow:CollectorBucket/", "Flow/netflow:RsCollectorAtt/", "Flow/netflow:Profile/", "Flow/netflow:PayloadLenBin/", "Flow/netflow:RcvWindowSzBin/", "Flow/netflow:TcpOptHdrLenBin/", "Flow/netflow:FwdInstTarget/", "Flow/netflow:RsMonitorAtt/", "Flow/netflow:RsProfAtt/"}).String,
 
 		Attributes: map[string]schema.Attribute{
 			"device": schema.StringAttribute{
@@ -124,6 +124,309 @@ func (d *HardwareTelemetryDataSource) Schema(ctx context.Context, req datasource
 				Computed:            true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{},
+				},
+			},
+			"netflow_rtp_ipv4": schema.BoolAttribute{
+				MarkdownDescription: "RTP IPV4 Config.",
+				Computed:            true,
+			},
+			"netflow_rtp_ipv6": schema.BoolAttribute{
+				MarkdownDescription: "RTP IPV6 Config.",
+				Computed:            true,
+			},
+			"netflow_rtp_history": schema.Int64Attribute{
+				MarkdownDescription: "RTP Flow History Size.",
+				Computed:            true,
+			},
+			"netflow_rtp_ipv4_acl": schema.StringAttribute{
+				MarkdownDescription: "RTP IPV4 ACL.",
+				Computed:            true,
+			},
+			"netflow_rtp_ipv6_acl": schema.StringAttribute{
+				MarkdownDescription: "RTP IPV6 ACL.",
+				Computed:            true,
+			},
+			"netflow_rtp_timeout": schema.Int64Attribute{
+				MarkdownDescription: "RTP Flow Timeout.",
+				Computed:            true,
+			},
+			"netflow_instances": schema.MapNestedAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("NetFlow instance configuration.\n  - Map key: `mode` - It represents the mode in which netflow is running.\n  - Key choices: `netflow`").String,
+				Computed:            true,
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"admin_state": schema.StringAttribute{
+							MarkdownDescription: "The administrative state of the object or policy.",
+							Computed:            true,
+						},
+						"collect_tunnel_header": schema.BoolAttribute{
+							MarkdownDescription: "Enable collection of tunnel header data on QP_AR.",
+							Computed:            true,
+						},
+						"control": schema.StringAttribute{
+							MarkdownDescription: "The control state.",
+							Computed:            true,
+						},
+						"timeout": schema.Int64Attribute{
+							MarkdownDescription: "Flow timeout.",
+							Computed:            true,
+						},
+						"records": schema.MapNestedAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("NetFlow record configuration.\n  - Map key: `name` - Object name.").String,
+							Computed:            true,
+							NestedObject: schema.NestedAttributeObject{
+								Attributes: map[string]schema.Attribute{
+									"collect": schema.StringAttribute{
+										MarkdownDescription: "The collect parameters of the netflow record.",
+										Computed:            true,
+									},
+									"description": schema.StringAttribute{
+										MarkdownDescription: "Description of the specified attribute.",
+										Computed:            true,
+									},
+									"match": schema.StringAttribute{
+										MarkdownDescription: "The match parameters of the netflow record.",
+										Computed:            true,
+									},
+								},
+							},
+						},
+						"exporters": schema.MapNestedAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("NetFlow exporter (collector) configuration.\n  - Map key: `name` - Object name.").String,
+							Computed:            true,
+							NestedObject: schema.NestedAttributeObject{
+								Attributes: map[string]schema.Attribute{
+									"description": schema.StringAttribute{
+										MarkdownDescription: "Collector Description.",
+										Computed:            true,
+									},
+									"dscp": schema.Int64Attribute{
+										MarkdownDescription: "DSCP Value of Remote Entity.",
+										Computed:            true,
+									},
+									"destination_address": schema.StringAttribute{
+										MarkdownDescription: "Remote Entity IP.",
+										Computed:            true,
+									},
+									"destination_port": schema.Int64Attribute{
+										MarkdownDescription: "Remote Entity L4 Port.",
+										Computed:            true,
+									},
+									"interface_table_timeout": schema.Int64Attribute{
+										MarkdownDescription: "Collector interface table timeout.",
+										Computed:            true,
+									},
+									"source_address": schema.StringAttribute{
+										MarkdownDescription: "Source IP Address of the sender.",
+										Computed:            true,
+									},
+									"source_interface": schema.StringAttribute{
+										MarkdownDescription: "Source Interface of the sender.",
+										Computed:            true,
+									},
+									"exporter_stats_timeout": schema.Int64Attribute{
+										MarkdownDescription: "Collector stats timeout.",
+										Computed:            true,
+									},
+									"template_data_timeout": schema.Int64Attribute{
+										MarkdownDescription: "Collector template data timeout.",
+										Computed:            true,
+									},
+									"version": schema.StringAttribute{
+										MarkdownDescription: "Collector Version Format.",
+										Computed:            true,
+									},
+									"vrf_name": schema.StringAttribute{
+										MarkdownDescription: "Remote Entity VRF.",
+										Computed:            true,
+									},
+								},
+							},
+						},
+						"monitors": schema.MapNestedAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("NetFlow monitor configuration.\n  - Map key: `name` - Object name.").String,
+							Computed:            true,
+							NestedObject: schema.NestedAttributeObject{
+								Attributes: map[string]schema.Attribute{
+									"description": schema.StringAttribute{
+										MarkdownDescription: "Description of the specified attribute.",
+										Computed:            true,
+									},
+									"record_target_dn": schema.StringAttribute{
+										MarkdownDescription: "Target record DN. For example: `sys/hwtelemetry/netflow/inst-netflow/recordp-[RECORD1]`.",
+										Computed:            true,
+									},
+									"collector_buckets": schema.MapNestedAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("NetFlow collector bucket configuration.\n  - Map key: `id` - Netflow Collector Bucket Id.\n  - Key range: `0`-`255`").String,
+										Computed:            true,
+										NestedObject: schema.NestedAttributeObject{
+											Attributes: map[string]schema.Attribute{
+												"description": schema.StringAttribute{
+													MarkdownDescription: "Description of the specified attribute.",
+													Computed:            true,
+												},
+												"hash_high": schema.Int64Attribute{
+													MarkdownDescription: "Hash High Value for this collector bucket.",
+													Computed:            true,
+												},
+												"hash_low": schema.Int64Attribute{
+													MarkdownDescription: "Hash Low Value for this collector bucket.",
+													Computed:            true,
+												},
+												"exporters": schema.MapNestedAttribute{
+													MarkdownDescription: helpers.NewAttributeDescription("Reference to the NetFlow exporter (collector).\n  - Map key: `target_dn` - Target exporter DN. For example: `sys/hwtelemetry/netflow/inst-netflow/collector-[EXPORTER1]`.").String,
+													Computed:            true,
+													NestedObject: schema.NestedAttributeObject{
+														Attributes: map[string]schema.Attribute{},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						"profiles": schema.MapNestedAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("NetFlow profile configuration.\n  - Map key: `name` - Object name.").String,
+							Computed:            true,
+							NestedObject: schema.NestedAttributeObject{
+								Attributes: map[string]schema.Attribute{
+									"burst_interval_shift": schema.Int64Attribute{
+										MarkdownDescription: "Timestamp Shift Value for Burst Interval.",
+										Computed:            true,
+									},
+									"collect_interval": schema.Int64Attribute{
+										MarkdownDescription: "Collect Interval in Milliseconds.",
+										Computed:            true,
+									},
+									"description": schema.StringAttribute{
+										MarkdownDescription: "Description of the specified attribute.",
+										Computed:            true,
+									},
+									"ip_packet_id_shift": schema.Int64Attribute{
+										MarkdownDescription: "IP Packet Id Shift.",
+										Computed:            true,
+									},
+									"mtu": schema.Int64Attribute{
+										MarkdownDescription: "Collector export packet MTU.",
+										Computed:            true,
+									},
+									"sequence_number_guess_threshold_high": schema.Int64Attribute{
+										MarkdownDescription: "Sequence Number Guess Threshold High.",
+										Computed:            true,
+									},
+									"sequence_number_guess_threshold_low": schema.Int64Attribute{
+										MarkdownDescription: "Sequence Number Guess Threshold Low.",
+										Computed:            true,
+									},
+									"source_port": schema.Int64Attribute{
+										MarkdownDescription: "Source L4 Port.",
+										Computed:            true,
+									},
+									"payload_length_bins": schema.MapNestedAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Payload length bin configuration.\n  - Map key: `id` - Payload Length Bin Id.\n  - Key range: `0`-`10`").String,
+										Computed:            true,
+										NestedObject: schema.NestedAttributeObject{
+											Attributes: map[string]schema.Attribute{
+												"description": schema.StringAttribute{
+													MarkdownDescription: "Description of the specified attribute.",
+													Computed:            true,
+												},
+												"high": schema.Int64Attribute{
+													MarkdownDescription: "Bin High Value for Payload Length.",
+													Computed:            true,
+												},
+												"low": schema.Int64Attribute{
+													MarkdownDescription: "Bin Low Value for Payload Length.",
+													Computed:            true,
+												},
+											},
+										},
+									},
+									"receive_window_size_bins": schema.MapNestedAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Receive window size bin configuration.\n  - Map key: `id` - Receive window size bin ID.\n  - Key range: `0`-`4`").String,
+										Computed:            true,
+										NestedObject: schema.NestedAttributeObject{
+											Attributes: map[string]schema.Attribute{
+												"description": schema.StringAttribute{
+													MarkdownDescription: "Description of the specified attribute.",
+													Computed:            true,
+												},
+												"high": schema.Int64Attribute{
+													MarkdownDescription: "Bin High Value of Receive window size.",
+													Computed:            true,
+												},
+												"low": schema.Int64Attribute{
+													MarkdownDescription: "Bin Low Value of Receive window size.",
+													Computed:            true,
+												},
+											},
+										},
+									},
+									"tcp_option_header_length_bins": schema.MapNestedAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("TCP option header length bin configuration.\n  - Map key: `id` - TCP option header length bin ID.\n  - Key range: `0`-`6`").String,
+										Computed:            true,
+										NestedObject: schema.NestedAttributeObject{
+											Attributes: map[string]schema.Attribute{
+												"description": schema.StringAttribute{
+													MarkdownDescription: "Description of the specified attribute.",
+													Computed:            true,
+												},
+												"high": schema.Int64Attribute{
+													MarkdownDescription: "Bin High Value of TCP option header length.",
+													Computed:            true,
+												},
+												"low": schema.Int64Attribute{
+													MarkdownDescription: "Bin Low Value of TCP option header length.",
+													Computed:            true,
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						"forward_instance_targets": schema.MapNestedAttribute{
+							MarkdownDescription: helpers.NewAttributeDescription("NetFlow forward instance target, attaches flow monitors to an interface (for example `ip flow monitor MONITOR1 input`).\n  - Map key: `id` - Identifier to the Forward Instance Target. For an interface attachment this is the interface index, for example `436207616` for `eth1/1`.\n  - Key range: `0`-`4294967295`").String,
+							Computed:            true,
+							NestedObject: schema.NestedAttributeObject{
+								Attributes: map[string]schema.Attribute{
+									"collector_id": schema.Int64Attribute{
+										MarkdownDescription: "Collector identifier provided by the netflow controller.",
+										Computed:            true,
+									},
+									"direction": schema.StringAttribute{
+										MarkdownDescription: "Traffic direction to monitor.",
+										Computed:            true,
+									},
+									"filter_type": schema.StringAttribute{
+										MarkdownDescription: "Netflow Target IP filter Type.",
+										Computed:            true,
+									},
+									"monitors": schema.MapNestedAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Flow monitor attachment. `protocol` selects `ip flow monitor` (`ipv4`), `ipv6 flow monitor` (`ipv6`) or `layer2-switched flow monitor` (`ce`).\n  - Map key: `target_dn` - Target monitor DN. For example: `sys/hwtelemetry/netflow/inst-netflow/monitor-[MONITOR1]`.").String,
+										Computed:            true,
+										NestedObject: schema.NestedAttributeObject{
+											Attributes: map[string]schema.Attribute{
+												"flow_direction": schema.StringAttribute{
+													MarkdownDescription: "Flow direction.",
+													Computed:            true,
+												},
+												"protocol": schema.StringAttribute{
+													MarkdownDescription: "The transfer protocol to be used for data export.",
+													Computed:            true,
+												},
+											},
+										},
+									},
+									"profile_target_dn": schema.StringAttribute{
+										MarkdownDescription: "Target profile DN. For example: `sys/hwtelemetry/netflow/inst-netflow/prof-[PROFILE1]`.",
+										Computed:            true,
+									},
+								},
+							},
+						},
+					},
 				},
 			},
 		},

@@ -39,20 +39,27 @@ import (
 // Section below is generated&owned by "gen/generator.go". //template:begin types
 
 type HardwareTelemetry struct {
-	Device                       types.String                            `tfsdk:"device"`
-	Dn                           types.String                            `tfsdk:"id"`
-	SflowAdminState              types.String                            `tfsdk:"sflow_admin_state"`
-	SflowAgentAddress            types.String                            `tfsdk:"sflow_agent_address"`
-	SflowCounterPollInterval     types.Int64                             `tfsdk:"sflow_counter_poll_interval"`
-	SflowControl                 types.String                            `tfsdk:"sflow_control"`
-	SflowExtendedBgp             types.Bool                              `tfsdk:"sflow_extended_bgp"`
-	SflowExtendedSwitch          types.Bool                              `tfsdk:"sflow_extended_switch"`
-	SflowMaxHeaderSize           types.Int64                             `tfsdk:"sflow_max_header_size"`
-	SflowPacketSamplingRate      types.Int64                             `tfsdk:"sflow_packet_sampling_rate"`
-	SflowReceiverMaxDatagramSize types.Int64                             `tfsdk:"sflow_receiver_max_datagram_size"`
-	SflowReceiverPort            types.Int64                             `tfsdk:"sflow_receiver_port"`
-	Receivers                    map[string]HardwareTelemetryReceivers   `tfsdk:"receivers"`
-	DataSources                  map[string]HardwareTelemetryDataSources `tfsdk:"data_sources"`
+	Device                       types.String                                 `tfsdk:"device"`
+	Dn                           types.String                                 `tfsdk:"id"`
+	SflowAdminState              types.String                                 `tfsdk:"sflow_admin_state"`
+	SflowAgentAddress            types.String                                 `tfsdk:"sflow_agent_address"`
+	SflowCounterPollInterval     types.Int64                                  `tfsdk:"sflow_counter_poll_interval"`
+	SflowControl                 types.String                                 `tfsdk:"sflow_control"`
+	SflowExtendedBgp             types.Bool                                   `tfsdk:"sflow_extended_bgp"`
+	SflowExtendedSwitch          types.Bool                                   `tfsdk:"sflow_extended_switch"`
+	SflowMaxHeaderSize           types.Int64                                  `tfsdk:"sflow_max_header_size"`
+	SflowPacketSamplingRate      types.Int64                                  `tfsdk:"sflow_packet_sampling_rate"`
+	SflowReceiverMaxDatagramSize types.Int64                                  `tfsdk:"sflow_receiver_max_datagram_size"`
+	SflowReceiverPort            types.Int64                                  `tfsdk:"sflow_receiver_port"`
+	Receivers                    map[string]HardwareTelemetryReceivers        `tfsdk:"receivers"`
+	DataSources                  map[string]HardwareTelemetryDataSources      `tfsdk:"data_sources"`
+	NetflowRtpIpv4               types.Bool                                   `tfsdk:"netflow_rtp_ipv4"`
+	NetflowRtpIpv6               types.Bool                                   `tfsdk:"netflow_rtp_ipv6"`
+	NetflowRtpHistory            types.Int64                                  `tfsdk:"netflow_rtp_history"`
+	NetflowRtpIpv4Acl            types.String                                 `tfsdk:"netflow_rtp_ipv4_acl"`
+	NetflowRtpIpv6Acl            types.String                                 `tfsdk:"netflow_rtp_ipv6_acl"`
+	NetflowRtpTimeout            types.Int64                                  `tfsdk:"netflow_rtp_timeout"`
+	NetflowInstances             map[string]HardwareTelemetryNetflowInstances `tfsdk:"netflow_instances"`
 }
 
 type HardwareTelemetryReceivers struct {
@@ -60,6 +67,99 @@ type HardwareTelemetryReceivers struct {
 }
 
 type HardwareTelemetryDataSources struct {
+}
+
+type HardwareTelemetryNetflowInstances struct {
+	AdminState             types.String                                                       `tfsdk:"admin_state"`
+	CollectTunnelHeader    types.Bool                                                         `tfsdk:"collect_tunnel_header"`
+	Control                types.String                                                       `tfsdk:"control"`
+	Timeout                types.Int64                                                        `tfsdk:"timeout"`
+	Records                map[string]HardwareTelemetryNetflowInstancesRecords                `tfsdk:"records"`
+	Exporters              map[string]HardwareTelemetryNetflowInstancesExporters              `tfsdk:"exporters"`
+	Monitors               map[string]HardwareTelemetryNetflowInstancesMonitors               `tfsdk:"monitors"`
+	Profiles               map[string]HardwareTelemetryNetflowInstancesProfiles               `tfsdk:"profiles"`
+	ForwardInstanceTargets map[string]HardwareTelemetryNetflowInstancesForwardInstanceTargets `tfsdk:"forward_instance_targets"`
+}
+
+type HardwareTelemetryNetflowInstancesRecords struct {
+	Collect     types.String `tfsdk:"collect"`
+	Description types.String `tfsdk:"description"`
+	Match       types.String `tfsdk:"match"`
+}
+
+type HardwareTelemetryNetflowInstancesExporters struct {
+	Description           types.String `tfsdk:"description"`
+	Dscp                  types.Int64  `tfsdk:"dscp"`
+	DestinationAddress    types.String `tfsdk:"destination_address"`
+	DestinationPort       types.Int64  `tfsdk:"destination_port"`
+	InterfaceTableTimeout types.Int64  `tfsdk:"interface_table_timeout"`
+	SourceAddress         types.String `tfsdk:"source_address"`
+	SourceInterface       types.String `tfsdk:"source_interface"`
+	ExporterStatsTimeout  types.Int64  `tfsdk:"exporter_stats_timeout"`
+	TemplateDataTimeout   types.Int64  `tfsdk:"template_data_timeout"`
+	Version               types.String `tfsdk:"version"`
+	VrfName               types.String `tfsdk:"vrf_name"`
+}
+
+type HardwareTelemetryNetflowInstancesMonitors struct {
+	Description      types.String                                                         `tfsdk:"description"`
+	RecordTargetDn   types.String                                                         `tfsdk:"record_target_dn"`
+	CollectorBuckets map[string]HardwareTelemetryNetflowInstancesMonitorsCollectorBuckets `tfsdk:"collector_buckets"`
+}
+
+type HardwareTelemetryNetflowInstancesMonitorsCollectorBuckets struct {
+	Description types.String                                                                  `tfsdk:"description"`
+	HashHigh    types.Int64                                                                   `tfsdk:"hash_high"`
+	HashLow     types.Int64                                                                   `tfsdk:"hash_low"`
+	Exporters   map[string]HardwareTelemetryNetflowInstancesMonitorsCollectorBucketsExporters `tfsdk:"exporters"`
+}
+
+type HardwareTelemetryNetflowInstancesMonitorsCollectorBucketsExporters struct {
+}
+
+type HardwareTelemetryNetflowInstancesProfiles struct {
+	BurstIntervalShift               types.Int64                                                                   `tfsdk:"burst_interval_shift"`
+	CollectInterval                  types.Int64                                                                   `tfsdk:"collect_interval"`
+	Description                      types.String                                                                  `tfsdk:"description"`
+	IpPacketIdShift                  types.Int64                                                                   `tfsdk:"ip_packet_id_shift"`
+	Mtu                              types.Int64                                                                   `tfsdk:"mtu"`
+	SequenceNumberGuessThresholdHigh types.Int64                                                                   `tfsdk:"sequence_number_guess_threshold_high"`
+	SequenceNumberGuessThresholdLow  types.Int64                                                                   `tfsdk:"sequence_number_guess_threshold_low"`
+	SourcePort                       types.Int64                                                                   `tfsdk:"source_port"`
+	PayloadLengthBins                map[string]HardwareTelemetryNetflowInstancesProfilesPayloadLengthBins         `tfsdk:"payload_length_bins"`
+	ReceiveWindowSizeBins            map[string]HardwareTelemetryNetflowInstancesProfilesReceiveWindowSizeBins     `tfsdk:"receive_window_size_bins"`
+	TcpOptionHeaderLengthBins        map[string]HardwareTelemetryNetflowInstancesProfilesTcpOptionHeaderLengthBins `tfsdk:"tcp_option_header_length_bins"`
+}
+
+type HardwareTelemetryNetflowInstancesProfilesPayloadLengthBins struct {
+	Description types.String `tfsdk:"description"`
+	High        types.Int64  `tfsdk:"high"`
+	Low         types.Int64  `tfsdk:"low"`
+}
+
+type HardwareTelemetryNetflowInstancesProfilesReceiveWindowSizeBins struct {
+	Description types.String `tfsdk:"description"`
+	High        types.Int64  `tfsdk:"high"`
+	Low         types.Int64  `tfsdk:"low"`
+}
+
+type HardwareTelemetryNetflowInstancesProfilesTcpOptionHeaderLengthBins struct {
+	Description types.String `tfsdk:"description"`
+	High        types.Int64  `tfsdk:"high"`
+	Low         types.Int64  `tfsdk:"low"`
+}
+
+type HardwareTelemetryNetflowInstancesForwardInstanceTargets struct {
+	CollectorId     types.Int64                                                                `tfsdk:"collector_id"`
+	Direction       types.String                                                               `tfsdk:"direction"`
+	FilterType      types.String                                                               `tfsdk:"filter_type"`
+	Monitors        map[string]HardwareTelemetryNetflowInstancesForwardInstanceTargetsMonitors `tfsdk:"monitors"`
+	ProfileTargetDn types.String                                                               `tfsdk:"profile_target_dn"`
+}
+
+type HardwareTelemetryNetflowInstancesForwardInstanceTargetsMonitors struct {
+	FlowDirection types.String `tfsdk:"flow_direction"`
+	Protocol      types.String `tfsdk:"protocol"`
 }
 
 type HardwareTelemetryIdentity struct {
@@ -89,11 +189,11 @@ var HardwareTelemetrySubtreeClassMinVersions = map[string]string{}
 var HardwareTelemetryMinVersions = map[string]helpers.MinVersion{}
 
 // HardwareTelemetryListClasses holds the list child classes of the resource.
-var HardwareTelemetryListClasses = map[string]bool{"sflowReceiver": true, "sflowSflowFsDataSource": true}
+var HardwareTelemetryListClasses = map[string]bool{"sflowReceiver": true, "sflowSflowFsDataSource": true, "netflowInst": true, "netflowRecordP": true, "netflowCollector": true, "netflowMonitor": true, "netflowCollectorBucket": true, "netflowRsCollectorAtt": true, "netflowProfile": true, "netflowPayloadLenBin": true, "netflowRcvWindowSzBin": true, "netflowTcpOptHdrLenBin": true, "netflowFwdInstTarget": true, "netflowRsMonitorAtt": true}
 
 // getHardwareTelemetryTree reads the object together with the subtree of all classes managed by the resource and the data source.
 func getHardwareTelemetryTree(ctx context.Context, device *NxosProviderDataDevice, dn string) (nxos.Res, error) {
-	return device.GetSubtree(ctx, dn, []string{"sflowSflow", "sflowInst", "sflowTransport", "sflowReceiver", "sflowSflowFsDataSource"}, HardwareTelemetrySubtreeClassMinVersions)
+	return device.GetSubtree(ctx, dn, []string{"sflowSflow", "sflowInst", "sflowTransport", "sflowReceiver", "sflowSflowFsDataSource", "netflowNetflow", "netflowInst", "netflowRecordP", "netflowCollector", "netflowMonitor", "netflowRsRecordPAtt", "netflowCollectorBucket", "netflowRsCollectorAtt", "netflowProfile", "netflowPayloadLenBin", "netflowRcvWindowSzBin", "netflowTcpOptHdrLenBin", "netflowFwdInstTarget", "netflowRsMonitorAtt", "netflowRsProfAtt"}, HardwareTelemetrySubtreeClassMinVersions)
 }
 
 // End of section. //template:end types
@@ -111,6 +211,54 @@ func (data HardwareTelemetryReceivers) getRn(key string) string {
 
 func (data HardwareTelemetryDataSources) getRn(key string) string {
 	return fmt.Sprintf("datasource-[%s]", key)
+}
+
+func (data HardwareTelemetryNetflowInstances) getRn(key string) string {
+	return fmt.Sprintf("inst-%s", key)
+}
+
+func (data HardwareTelemetryNetflowInstancesRecords) getRn(key string) string {
+	return fmt.Sprintf("recordp-[%s]", key)
+}
+
+func (data HardwareTelemetryNetflowInstancesExporters) getRn(key string) string {
+	return fmt.Sprintf("collector-[%s]", key)
+}
+
+func (data HardwareTelemetryNetflowInstancesMonitors) getRn(key string) string {
+	return fmt.Sprintf("monitor-[%s]", key)
+}
+
+func (data HardwareTelemetryNetflowInstancesMonitorsCollectorBuckets) getRn(key string) string {
+	return fmt.Sprintf("collectorbucket-%v", helpers.Must(strconv.ParseInt(key, 10, 64)))
+}
+
+func (data HardwareTelemetryNetflowInstancesMonitorsCollectorBucketsExporters) getRn(key string) string {
+	return fmt.Sprintf("rscollectorAtt-[%s]", key)
+}
+
+func (data HardwareTelemetryNetflowInstancesProfiles) getRn(key string) string {
+	return fmt.Sprintf("prof-[%s]", key)
+}
+
+func (data HardwareTelemetryNetflowInstancesProfilesPayloadLengthBins) getRn(key string) string {
+	return fmt.Sprintf("payloadlenbin-%v", helpers.Must(strconv.ParseInt(key, 10, 64)))
+}
+
+func (data HardwareTelemetryNetflowInstancesProfilesReceiveWindowSizeBins) getRn(key string) string {
+	return fmt.Sprintf("rcvwindowszbin-%v", helpers.Must(strconv.ParseInt(key, 10, 64)))
+}
+
+func (data HardwareTelemetryNetflowInstancesProfilesTcpOptionHeaderLengthBins) getRn(key string) string {
+	return fmt.Sprintf("tcpopthdrlenbin-%v", helpers.Must(strconv.ParseInt(key, 10, 64)))
+}
+
+func (data HardwareTelemetryNetflowInstancesForwardInstanceTargets) getRn(key string) string {
+	return fmt.Sprintf("fwdinst-%v", helpers.Must(strconv.ParseInt(key, 10, 64)))
+}
+
+func (data HardwareTelemetryNetflowInstancesForwardInstanceTargetsMonitors) getRn(key string) string {
+	return fmt.Sprintf("rsmonitorAtt-[%s]", key)
 }
 
 func (data HardwareTelemetry) getClassName() string {
@@ -225,6 +373,307 @@ func (data HardwareTelemetry) toBody(config HardwareTelemetry) nxos.Body {
 			body, _ = sjson.SetRaw(body, parentPath+".-1", childBody)
 		}
 	}
+	{
+		attrs = "{}"
+		if !data.NetflowRtpIpv4.IsUnknown() && !data.NetflowRtpIpv4.IsNull() && !config.NetflowRtpIpv4.IsNull() {
+			attrs, _ = sjson.Set(attrs, "isRtpIpv4", strconv.FormatBool(data.NetflowRtpIpv4.ValueBool()))
+		}
+		if !data.NetflowRtpIpv6.IsUnknown() && !data.NetflowRtpIpv6.IsNull() && !config.NetflowRtpIpv6.IsNull() {
+			attrs, _ = sjson.Set(attrs, "isRtpIpv6", strconv.FormatBool(data.NetflowRtpIpv6.ValueBool()))
+		}
+		if !data.NetflowRtpHistory.IsUnknown() && !data.NetflowRtpHistory.IsNull() && !config.NetflowRtpHistory.IsNull() {
+			attrs, _ = sjson.Set(attrs, "rtpHistory", strconv.FormatInt(data.NetflowRtpHistory.ValueInt64(), 10))
+		}
+		if !data.NetflowRtpIpv4Acl.IsUnknown() && !data.NetflowRtpIpv4Acl.IsNull() && !config.NetflowRtpIpv4Acl.IsNull() {
+			attrs, _ = sjson.Set(attrs, "rtpIpv4Acl", data.NetflowRtpIpv4Acl.ValueString())
+		}
+		if !data.NetflowRtpIpv6Acl.IsUnknown() && !data.NetflowRtpIpv6Acl.IsNull() && !config.NetflowRtpIpv6Acl.IsNull() {
+			attrs, _ = sjson.Set(attrs, "rtpIpv6Acl", data.NetflowRtpIpv6Acl.ValueString())
+		}
+		if !data.NetflowRtpTimeout.IsUnknown() && !data.NetflowRtpTimeout.IsNull() && !config.NetflowRtpTimeout.IsNull() {
+			attrs, _ = sjson.Set(attrs, "rtpTimeout", strconv.FormatInt(data.NetflowRtpTimeout.ValueInt64(), 10))
+		}
+		childBody := ""
+		childBody, _ = sjson.SetRaw(childBody, "netflowNetflow.attributes", attrs)
+		parentAttrs := attrs
+		parentPath := childrenPath
+		nestedChildrenPath := "netflowNetflow.children"
+		_ = nestedChildrenPath
+		prevBody := body
+		body = childBody
+		for key, child := range data.NetflowInstances {
+			configChild, configChildOk := config.NetflowInstances[key]
+			_ = configChild
+			_ = configChildOk
+			attrs = "{}"
+			attrs, _ = sjson.Set(attrs, "mode", key)
+			if configChildOk && !child.AdminState.IsUnknown() && !child.AdminState.IsNull() && !configChild.AdminState.IsNull() {
+				attrs, _ = sjson.Set(attrs, "adminSt", child.AdminState.ValueString())
+			}
+			if configChildOk && !child.CollectTunnelHeader.IsUnknown() && !child.CollectTunnelHeader.IsNull() && !configChild.CollectTunnelHeader.IsNull() {
+				attrs, _ = sjson.Set(attrs, "collectTunnelHeader", strconv.FormatBool(child.CollectTunnelHeader.ValueBool()))
+			}
+			if configChildOk && !child.Control.IsUnknown() && !child.Control.IsNull() && !configChild.Control.IsNull() {
+				attrs, _ = sjson.Set(attrs, "ctrl", child.Control.ValueString())
+			}
+			if configChildOk && !child.Timeout.IsUnknown() && !child.Timeout.IsNull() && !configChild.Timeout.IsNull() {
+				attrs, _ = sjson.Set(attrs, "timeOut", strconv.FormatInt(child.Timeout.ValueInt64(), 10))
+			}
+			body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowInst.attributes", attrs)
+			{
+				nestedIndex := len(gjson.Get(body, nestedChildrenPath).Array()) - 1
+				nestedChildrenPath := nestedChildrenPath + "." + strconv.Itoa(nestedIndex) + ".netflowInst.children"
+				_ = nestedChildrenPath
+				for key, child := range child.Records {
+					configChild, configChildOk := configChild.Records[key]
+					_ = configChild
+					_ = configChildOk
+					attrs = "{}"
+					attrs, _ = sjson.Set(attrs, "name", key)
+					if configChildOk && !child.Collect.IsUnknown() && !child.Collect.IsNull() && !configChild.Collect.IsNull() {
+						attrs, _ = sjson.Set(attrs, "collect", child.Collect.ValueString())
+					}
+					if configChildOk && !child.Description.IsUnknown() && !child.Description.IsNull() && !configChild.Description.IsNull() {
+						attrs, _ = sjson.Set(attrs, "descr", child.Description.ValueString())
+					}
+					if configChildOk && !child.Match.IsUnknown() && !child.Match.IsNull() && !configChild.Match.IsNull() {
+						attrs, _ = sjson.Set(attrs, "match", child.Match.ValueString())
+					}
+					body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowRecordP.attributes", attrs)
+				}
+				for key, child := range child.Exporters {
+					configChild, configChildOk := configChild.Exporters[key]
+					_ = configChild
+					_ = configChildOk
+					attrs = "{}"
+					attrs, _ = sjson.Set(attrs, "name", key)
+					if configChildOk && !child.Description.IsUnknown() && !child.Description.IsNull() && !configChild.Description.IsNull() {
+						attrs, _ = sjson.Set(attrs, "descr", child.Description.ValueString())
+					}
+					if configChildOk && !child.Dscp.IsUnknown() && !child.Dscp.IsNull() && !configChild.Dscp.IsNull() {
+						attrs, _ = sjson.Set(attrs, "dscp", strconv.FormatInt(child.Dscp.ValueInt64(), 10))
+					}
+					if configChildOk && !child.DestinationAddress.IsUnknown() && !child.DestinationAddress.IsNull() && !configChild.DestinationAddress.IsNull() {
+						attrs, _ = sjson.Set(attrs, "dstAddr", child.DestinationAddress.ValueString())
+					}
+					if configChildOk && !child.DestinationPort.IsUnknown() && !child.DestinationPort.IsNull() && !configChild.DestinationPort.IsNull() {
+						attrs, _ = sjson.Set(attrs, "dstPort", strconv.FormatInt(child.DestinationPort.ValueInt64(), 10))
+					}
+					if configChildOk && !child.InterfaceTableTimeout.IsUnknown() && !child.InterfaceTableTimeout.IsNull() && !configChild.InterfaceTableTimeout.IsNull() {
+						attrs, _ = sjson.Set(attrs, "interfaceTimeout", strconv.FormatInt(child.InterfaceTableTimeout.ValueInt64(), 10))
+					}
+					if configChildOk && !child.SourceAddress.IsUnknown() && !child.SourceAddress.IsNull() && !configChild.SourceAddress.IsNull() {
+						attrs, _ = sjson.Set(attrs, "srcAddr", child.SourceAddress.ValueString())
+					}
+					if configChildOk && !child.SourceInterface.IsUnknown() && !child.SourceInterface.IsNull() && !configChild.SourceInterface.IsNull() {
+						attrs, _ = sjson.Set(attrs, "srcIf", child.SourceInterface.ValueString())
+					}
+					if configChildOk && !child.ExporterStatsTimeout.IsUnknown() && !child.ExporterStatsTimeout.IsNull() && !configChild.ExporterStatsTimeout.IsNull() {
+						attrs, _ = sjson.Set(attrs, "statsTimeout", strconv.FormatInt(child.ExporterStatsTimeout.ValueInt64(), 10))
+					}
+					if configChildOk && !child.TemplateDataTimeout.IsUnknown() && !child.TemplateDataTimeout.IsNull() && !configChild.TemplateDataTimeout.IsNull() {
+						attrs, _ = sjson.Set(attrs, "templateTimeout", strconv.FormatInt(child.TemplateDataTimeout.ValueInt64(), 10))
+					}
+					if configChildOk && !child.Version.IsUnknown() && !child.Version.IsNull() && !configChild.Version.IsNull() {
+						attrs, _ = sjson.Set(attrs, "ver", child.Version.ValueString())
+					}
+					if configChildOk && !child.VrfName.IsUnknown() && !child.VrfName.IsNull() && !configChild.VrfName.IsNull() {
+						attrs, _ = sjson.Set(attrs, "vrfName", child.VrfName.ValueString())
+					}
+					body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowCollector.attributes", attrs)
+				}
+				for key, child := range child.Monitors {
+					configChild, configChildOk := configChild.Monitors[key]
+					_ = configChild
+					_ = configChildOk
+					attrs = "{}"
+					attrs, _ = sjson.Set(attrs, "name", key)
+					if configChildOk && !child.Description.IsUnknown() && !child.Description.IsNull() && !configChild.Description.IsNull() {
+						attrs, _ = sjson.Set(attrs, "descr", child.Description.ValueString())
+					}
+					body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowMonitor.attributes", attrs)
+					{
+						nestedIndex := len(gjson.Get(body, nestedChildrenPath).Array()) - 1
+						nestedChildrenPath := nestedChildrenPath + "." + strconv.Itoa(nestedIndex) + ".netflowMonitor.children"
+						_ = nestedChildrenPath
+						attrs = "{}"
+						if !child.RecordTargetDn.IsUnknown() && !child.RecordTargetDn.IsNull() && !configChild.RecordTargetDn.IsNull() {
+							attrs, _ = sjson.Set(attrs, "tDn", child.RecordTargetDn.ValueString())
+						}
+						if attrs != "{}" {
+							body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowRsRecordPAtt.attributes", attrs)
+						}
+						for key, child := range child.CollectorBuckets {
+							configChild, configChildOk := configChild.CollectorBuckets[key]
+							_ = configChild
+							_ = configChildOk
+							attrs = "{}"
+							attrs, _ = sjson.Set(attrs, "id", key)
+							if configChildOk && !child.Description.IsUnknown() && !child.Description.IsNull() && !configChild.Description.IsNull() {
+								attrs, _ = sjson.Set(attrs, "descr", child.Description.ValueString())
+							}
+							if configChildOk && !child.HashHigh.IsUnknown() && !child.HashHigh.IsNull() && !configChild.HashHigh.IsNull() {
+								attrs, _ = sjson.Set(attrs, "hashHi", strconv.FormatInt(child.HashHigh.ValueInt64(), 10))
+							}
+							if configChildOk && !child.HashLow.IsUnknown() && !child.HashLow.IsNull() && !configChild.HashLow.IsNull() {
+								attrs, _ = sjson.Set(attrs, "hashLo", strconv.FormatInt(child.HashLow.ValueInt64(), 10))
+							}
+							body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowCollectorBucket.attributes", attrs)
+							{
+								nestedIndex := len(gjson.Get(body, nestedChildrenPath).Array()) - 1
+								nestedChildrenPath := nestedChildrenPath + "." + strconv.Itoa(nestedIndex) + ".netflowCollectorBucket.children"
+								_ = nestedChildrenPath
+								for key := range child.Exporters {
+									configChild, configChildOk := configChild.Exporters[key]
+									_ = configChild
+									_ = configChildOk
+									attrs = "{}"
+									attrs, _ = sjson.Set(attrs, "tDn", key)
+									body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowRsCollectorAtt.attributes", attrs)
+								}
+							}
+						}
+					}
+				}
+				for key, child := range child.Profiles {
+					configChild, configChildOk := configChild.Profiles[key]
+					_ = configChild
+					_ = configChildOk
+					attrs = "{}"
+					attrs, _ = sjson.Set(attrs, "name", key)
+					if configChildOk && !child.BurstIntervalShift.IsUnknown() && !child.BurstIntervalShift.IsNull() && !configChild.BurstIntervalShift.IsNull() {
+						attrs, _ = sjson.Set(attrs, "burstIntvlShift", strconv.FormatInt(child.BurstIntervalShift.ValueInt64(), 10))
+					}
+					if configChildOk && !child.CollectInterval.IsUnknown() && !child.CollectInterval.IsNull() && !configChild.CollectInterval.IsNull() {
+						attrs, _ = sjson.Set(attrs, "collectIntvl", strconv.FormatInt(child.CollectInterval.ValueInt64(), 10))
+					}
+					if configChildOk && !child.Description.IsUnknown() && !child.Description.IsNull() && !configChild.Description.IsNull() {
+						attrs, _ = sjson.Set(attrs, "descr", child.Description.ValueString())
+					}
+					if configChildOk && !child.IpPacketIdShift.IsUnknown() && !child.IpPacketIdShift.IsNull() && !configChild.IpPacketIdShift.IsNull() {
+						attrs, _ = sjson.Set(attrs, "ipPktIdShift", strconv.FormatInt(child.IpPacketIdShift.ValueInt64(), 10))
+					}
+					if configChildOk && !child.Mtu.IsUnknown() && !child.Mtu.IsNull() && !configChild.Mtu.IsNull() {
+						attrs, _ = sjson.Set(attrs, "mtu", strconv.FormatInt(child.Mtu.ValueInt64(), 10))
+					}
+					if configChildOk && !child.SequenceNumberGuessThresholdHigh.IsUnknown() && !child.SequenceNumberGuessThresholdHigh.IsNull() && !configChild.SequenceNumberGuessThresholdHigh.IsNull() {
+						attrs, _ = sjson.Set(attrs, "seqNumGuessThreshHi", strconv.FormatInt(child.SequenceNumberGuessThresholdHigh.ValueInt64(), 10))
+					}
+					if configChildOk && !child.SequenceNumberGuessThresholdLow.IsUnknown() && !child.SequenceNumberGuessThresholdLow.IsNull() && !configChild.SequenceNumberGuessThresholdLow.IsNull() {
+						attrs, _ = sjson.Set(attrs, "seqNumGuessThreshLo", strconv.FormatInt(child.SequenceNumberGuessThresholdLow.ValueInt64(), 10))
+					}
+					if configChildOk && !child.SourcePort.IsUnknown() && !child.SourcePort.IsNull() && !configChild.SourcePort.IsNull() {
+						attrs, _ = sjson.Set(attrs, "srcPort", strconv.FormatInt(child.SourcePort.ValueInt64(), 10))
+					}
+					body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowProfile.attributes", attrs)
+					{
+						nestedIndex := len(gjson.Get(body, nestedChildrenPath).Array()) - 1
+						nestedChildrenPath := nestedChildrenPath + "." + strconv.Itoa(nestedIndex) + ".netflowProfile.children"
+						_ = nestedChildrenPath
+						for key, child := range child.PayloadLengthBins {
+							configChild, configChildOk := configChild.PayloadLengthBins[key]
+							_ = configChild
+							_ = configChildOk
+							attrs = "{}"
+							attrs, _ = sjson.Set(attrs, "id", key)
+							if configChildOk && !child.Description.IsUnknown() && !child.Description.IsNull() && !configChild.Description.IsNull() {
+								attrs, _ = sjson.Set(attrs, "descr", child.Description.ValueString())
+							}
+							if configChildOk && !child.High.IsUnknown() && !child.High.IsNull() && !configChild.High.IsNull() {
+								attrs, _ = sjson.Set(attrs, "hi", strconv.FormatInt(child.High.ValueInt64(), 10))
+							}
+							if configChildOk && !child.Low.IsUnknown() && !child.Low.IsNull() && !configChild.Low.IsNull() {
+								attrs, _ = sjson.Set(attrs, "lo", strconv.FormatInt(child.Low.ValueInt64(), 10))
+							}
+							body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowPayloadLenBin.attributes", attrs)
+						}
+						for key, child := range child.ReceiveWindowSizeBins {
+							configChild, configChildOk := configChild.ReceiveWindowSizeBins[key]
+							_ = configChild
+							_ = configChildOk
+							attrs = "{}"
+							attrs, _ = sjson.Set(attrs, "id", key)
+							if configChildOk && !child.Description.IsUnknown() && !child.Description.IsNull() && !configChild.Description.IsNull() {
+								attrs, _ = sjson.Set(attrs, "descr", child.Description.ValueString())
+							}
+							if configChildOk && !child.High.IsUnknown() && !child.High.IsNull() && !configChild.High.IsNull() {
+								attrs, _ = sjson.Set(attrs, "hi", strconv.FormatInt(child.High.ValueInt64(), 10))
+							}
+							if configChildOk && !child.Low.IsUnknown() && !child.Low.IsNull() && !configChild.Low.IsNull() {
+								attrs, _ = sjson.Set(attrs, "lo", strconv.FormatInt(child.Low.ValueInt64(), 10))
+							}
+							body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowRcvWindowSzBin.attributes", attrs)
+						}
+						for key, child := range child.TcpOptionHeaderLengthBins {
+							configChild, configChildOk := configChild.TcpOptionHeaderLengthBins[key]
+							_ = configChild
+							_ = configChildOk
+							attrs = "{}"
+							attrs, _ = sjson.Set(attrs, "id", key)
+							if configChildOk && !child.Description.IsUnknown() && !child.Description.IsNull() && !configChild.Description.IsNull() {
+								attrs, _ = sjson.Set(attrs, "descr", child.Description.ValueString())
+							}
+							if configChildOk && !child.High.IsUnknown() && !child.High.IsNull() && !configChild.High.IsNull() {
+								attrs, _ = sjson.Set(attrs, "hi", strconv.FormatInt(child.High.ValueInt64(), 10))
+							}
+							if configChildOk && !child.Low.IsUnknown() && !child.Low.IsNull() && !configChild.Low.IsNull() {
+								attrs, _ = sjson.Set(attrs, "lo", strconv.FormatInt(child.Low.ValueInt64(), 10))
+							}
+							body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowTcpOptHdrLenBin.attributes", attrs)
+						}
+					}
+				}
+				for key, child := range child.ForwardInstanceTargets {
+					configChild, configChildOk := configChild.ForwardInstanceTargets[key]
+					_ = configChild
+					_ = configChildOk
+					attrs = "{}"
+					attrs, _ = sjson.Set(attrs, "id", key)
+					if configChildOk && !child.CollectorId.IsUnknown() && !child.CollectorId.IsNull() && !configChild.CollectorId.IsNull() {
+						attrs, _ = sjson.Set(attrs, "collectorId", strconv.FormatInt(child.CollectorId.ValueInt64(), 10))
+					}
+					if configChildOk && !child.Direction.IsUnknown() && !child.Direction.IsNull() && !configChild.Direction.IsNull() {
+						attrs, _ = sjson.Set(attrs, "dir", child.Direction.ValueString())
+					}
+					if configChildOk && !child.FilterType.IsUnknown() && !child.FilterType.IsNull() && !configChild.FilterType.IsNull() {
+						attrs, _ = sjson.Set(attrs, "fltType", child.FilterType.ValueString())
+					}
+					body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowFwdInstTarget.attributes", attrs)
+					{
+						nestedIndex := len(gjson.Get(body, nestedChildrenPath).Array()) - 1
+						nestedChildrenPath := nestedChildrenPath + "." + strconv.Itoa(nestedIndex) + ".netflowFwdInstTarget.children"
+						_ = nestedChildrenPath
+						for key, child := range child.Monitors {
+							configChild, configChildOk := configChild.Monitors[key]
+							_ = configChild
+							_ = configChildOk
+							attrs = "{}"
+							attrs, _ = sjson.Set(attrs, "tDn", key)
+							if configChildOk && !child.FlowDirection.IsUnknown() && !child.FlowDirection.IsNull() && !configChild.FlowDirection.IsNull() {
+								attrs, _ = sjson.Set(attrs, "flowDirection", child.FlowDirection.ValueString())
+							}
+							if configChildOk && !child.Protocol.IsUnknown() && !child.Protocol.IsNull() && !configChild.Protocol.IsNull() {
+								attrs, _ = sjson.Set(attrs, "protocol", child.Protocol.ValueString())
+							}
+							body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowRsMonitorAtt.attributes", attrs)
+						}
+						attrs = "{}"
+						if !child.ProfileTargetDn.IsUnknown() && !child.ProfileTargetDn.IsNull() && !configChild.ProfileTargetDn.IsNull() {
+							attrs, _ = sjson.Set(attrs, "tDn", child.ProfileTargetDn.ValueString())
+						}
+						if attrs != "{}" {
+							body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.netflowRsProfAtt.attributes", attrs)
+						}
+					}
+				}
+			}
+		}
+		childBody = body
+		body = prevBody
+		if parentAttrs != "{}" || gjson.Get(childBody, "netflowNetflow.children").Exists() {
+			body, _ = sjson.SetRaw(body, parentPath+".-1", childBody)
+		}
+	}
 
 	return nxos.Body{Str: body}
 }
@@ -319,6 +768,313 @@ func (data *HardwareTelemetry) fromBody(res gjson.Result) {
 				},
 			)
 		}
+	}
+	{
+		var rnetflowNetflow gjson.Result
+		res.Get(data.getClassName() + ".children").ForEach(
+			func(_, v gjson.Result) bool {
+				rnValue := v.Get("netflowNetflow.attributes.rn").String()
+				if rnValue == "netflow" {
+					rnetflowNetflow = v
+					return false
+				}
+				return true
+			},
+		)
+		data.NetflowRtpIpv4 = types.BoolValue(helpers.ParseNxosBoolean(rnetflowNetflow.Get("netflowNetflow.attributes.isRtpIpv4").String()))
+		data.NetflowRtpIpv6 = types.BoolValue(helpers.ParseNxosBoolean(rnetflowNetflow.Get("netflowNetflow.attributes.isRtpIpv6").String()))
+		data.NetflowRtpHistory = types.Int64Value(rnetflowNetflow.Get("netflowNetflow.attributes.rtpHistory").Int())
+		data.NetflowRtpIpv4Acl = types.StringValue(rnetflowNetflow.Get("netflowNetflow.attributes.rtpIpv4Acl").String())
+		data.NetflowRtpIpv6Acl = types.StringValue(rnetflowNetflow.Get("netflowNetflow.attributes.rtpIpv6Acl").String())
+		data.NetflowRtpTimeout = types.Int64Value(rnetflowNetflow.Get("netflowNetflow.attributes.rtpTimeout").Int())
+		rnetflowNetflow.Get("netflowNetflow.children").ForEach(
+			func(_, v gjson.Result) bool {
+				v.ForEach(
+					func(classname, value gjson.Result) bool {
+						if classname.String() == "netflowInst" {
+							var child HardwareTelemetryNetflowInstances
+							child.AdminState = types.StringValue(value.Get("attributes.adminSt").String())
+							child.CollectTunnelHeader = types.BoolValue(helpers.ParseNxosBoolean(value.Get("attributes.collectTunnelHeader").String()))
+							child.Control = types.StringValue(value.Get("attributes.ctrl").String())
+							child.Timeout = types.Int64Value(value.Get("attributes.timeOut").Int())
+							mapKey := value.Get("attributes.mode").String()
+							value.Get("children").ForEach(
+								func(_, nestedV gjson.Result) bool {
+									nestedV.ForEach(
+										func(nestedClassname, nestedValue gjson.Result) bool {
+											if nestedClassname.String() == "netflowRecordP" {
+												var nestedChildnetflowRecordP HardwareTelemetryNetflowInstancesRecords
+												nestedChildnetflowRecordP.Collect = types.StringValue(nestedValue.Get("attributes.collect").String())
+												nestedChildnetflowRecordP.Description = types.StringValue(nestedValue.Get("attributes.descr").String())
+												nestedChildnetflowRecordP.Match = types.StringValue(nestedValue.Get("attributes.match").String())
+												nestedMapKey := nestedValue.Get("attributes.name").String()
+												if child.Records == nil {
+													child.Records = make(map[string]HardwareTelemetryNetflowInstancesRecords)
+												}
+												child.Records[nestedMapKey] = nestedChildnetflowRecordP
+											}
+											return true
+										},
+									)
+									return true
+								},
+							)
+							value.Get("children").ForEach(
+								func(_, nestedV gjson.Result) bool {
+									nestedV.ForEach(
+										func(nestedClassname, nestedValue gjson.Result) bool {
+											if nestedClassname.String() == "netflowCollector" {
+												var nestedChildnetflowCollector HardwareTelemetryNetflowInstancesExporters
+												nestedChildnetflowCollector.Description = types.StringValue(nestedValue.Get("attributes.descr").String())
+												nestedChildnetflowCollector.Dscp = types.Int64Value(nestedValue.Get("attributes.dscp").Int())
+												nestedChildnetflowCollector.DestinationAddress = types.StringValue(nestedValue.Get("attributes.dstAddr").String())
+												nestedChildnetflowCollector.DestinationPort = types.Int64Value(nestedValue.Get("attributes.dstPort").Int())
+												nestedChildnetflowCollector.InterfaceTableTimeout = types.Int64Value(nestedValue.Get("attributes.interfaceTimeout").Int())
+												nestedChildnetflowCollector.SourceAddress = types.StringValue(nestedValue.Get("attributes.srcAddr").String())
+												nestedChildnetflowCollector.SourceInterface = types.StringValue(nestedValue.Get("attributes.srcIf").String())
+												nestedChildnetflowCollector.ExporterStatsTimeout = types.Int64Value(nestedValue.Get("attributes.statsTimeout").Int())
+												nestedChildnetflowCollector.TemplateDataTimeout = types.Int64Value(nestedValue.Get("attributes.templateTimeout").Int())
+												nestedChildnetflowCollector.Version = types.StringValue(nestedValue.Get("attributes.ver").String())
+												nestedChildnetflowCollector.VrfName = types.StringValue(nestedValue.Get("attributes.vrfName").String())
+												nestedMapKey := nestedValue.Get("attributes.name").String()
+												if child.Exporters == nil {
+													child.Exporters = make(map[string]HardwareTelemetryNetflowInstancesExporters)
+												}
+												child.Exporters[nestedMapKey] = nestedChildnetflowCollector
+											}
+											return true
+										},
+									)
+									return true
+								},
+							)
+							value.Get("children").ForEach(
+								func(_, nestedV gjson.Result) bool {
+									nestedV.ForEach(
+										func(nestedClassname, nestedValue gjson.Result) bool {
+											if nestedClassname.String() == "netflowMonitor" {
+												var nestedChildnetflowMonitor HardwareTelemetryNetflowInstancesMonitors
+												nestedChildnetflowMonitor.Description = types.StringValue(nestedValue.Get("attributes.descr").String())
+												nestedMapKey := nestedValue.Get("attributes.name").String()
+												{
+													var rnetflowRsRecordPAtt gjson.Result
+													nestedValue.Get("children").ForEach(
+														func(_, nestedV gjson.Result) bool {
+															rnValue := nestedV.Get("netflowRsRecordPAtt.attributes.rn").String()
+															if rnValue == "rsrecordPAtt" {
+																rnetflowRsRecordPAtt = nestedV
+																return false
+															}
+															return true
+														},
+													)
+													nestedChildnetflowMonitor.RecordTargetDn = types.StringValue(rnetflowRsRecordPAtt.Get("netflowRsRecordPAtt.attributes.tDn").String())
+												}
+												nestedValue.Get("children").ForEach(
+													func(_, nestedV gjson.Result) bool {
+														nestedV.ForEach(
+															func(nestedClassname, nestedValue gjson.Result) bool {
+																if nestedClassname.String() == "netflowCollectorBucket" {
+																	var nestedChildnetflowCollectorBucket HardwareTelemetryNetflowInstancesMonitorsCollectorBuckets
+																	nestedChildnetflowCollectorBucket.Description = types.StringValue(nestedValue.Get("attributes.descr").String())
+																	nestedChildnetflowCollectorBucket.HashHigh = types.Int64Value(nestedValue.Get("attributes.hashHi").Int())
+																	nestedChildnetflowCollectorBucket.HashLow = types.Int64Value(nestedValue.Get("attributes.hashLo").Int())
+																	nestedMapKey := nestedValue.Get("attributes.id").String()
+																	nestedValue.Get("children").ForEach(
+																		func(_, nestedV gjson.Result) bool {
+																			nestedV.ForEach(
+																				func(nestedClassname, nestedValue gjson.Result) bool {
+																					if nestedClassname.String() == "netflowRsCollectorAtt" {
+																						var nestedChildnetflowRsCollectorAtt HardwareTelemetryNetflowInstancesMonitorsCollectorBucketsExporters
+																						nestedMapKey := nestedValue.Get("attributes.tDn").String()
+																						if nestedChildnetflowCollectorBucket.Exporters == nil {
+																							nestedChildnetflowCollectorBucket.Exporters = make(map[string]HardwareTelemetryNetflowInstancesMonitorsCollectorBucketsExporters)
+																						}
+																						nestedChildnetflowCollectorBucket.Exporters[nestedMapKey] = nestedChildnetflowRsCollectorAtt
+																					}
+																					return true
+																				},
+																			)
+																			return true
+																		},
+																	)
+																	if nestedChildnetflowMonitor.CollectorBuckets == nil {
+																		nestedChildnetflowMonitor.CollectorBuckets = make(map[string]HardwareTelemetryNetflowInstancesMonitorsCollectorBuckets)
+																	}
+																	nestedChildnetflowMonitor.CollectorBuckets[nestedMapKey] = nestedChildnetflowCollectorBucket
+																}
+																return true
+															},
+														)
+														return true
+													},
+												)
+												if child.Monitors == nil {
+													child.Monitors = make(map[string]HardwareTelemetryNetflowInstancesMonitors)
+												}
+												child.Monitors[nestedMapKey] = nestedChildnetflowMonitor
+											}
+											return true
+										},
+									)
+									return true
+								},
+							)
+							value.Get("children").ForEach(
+								func(_, nestedV gjson.Result) bool {
+									nestedV.ForEach(
+										func(nestedClassname, nestedValue gjson.Result) bool {
+											if nestedClassname.String() == "netflowProfile" {
+												var nestedChildnetflowProfile HardwareTelemetryNetflowInstancesProfiles
+												nestedChildnetflowProfile.BurstIntervalShift = types.Int64Value(nestedValue.Get("attributes.burstIntvlShift").Int())
+												nestedChildnetflowProfile.CollectInterval = types.Int64Value(nestedValue.Get("attributes.collectIntvl").Int())
+												nestedChildnetflowProfile.Description = types.StringValue(nestedValue.Get("attributes.descr").String())
+												nestedChildnetflowProfile.IpPacketIdShift = types.Int64Value(nestedValue.Get("attributes.ipPktIdShift").Int())
+												nestedChildnetflowProfile.Mtu = types.Int64Value(nestedValue.Get("attributes.mtu").Int())
+												nestedChildnetflowProfile.SequenceNumberGuessThresholdHigh = types.Int64Value(nestedValue.Get("attributes.seqNumGuessThreshHi").Int())
+												nestedChildnetflowProfile.SequenceNumberGuessThresholdLow = types.Int64Value(nestedValue.Get("attributes.seqNumGuessThreshLo").Int())
+												nestedChildnetflowProfile.SourcePort = types.Int64Value(nestedValue.Get("attributes.srcPort").Int())
+												nestedMapKey := nestedValue.Get("attributes.name").String()
+												nestedValue.Get("children").ForEach(
+													func(_, nestedV gjson.Result) bool {
+														nestedV.ForEach(
+															func(nestedClassname, nestedValue gjson.Result) bool {
+																if nestedClassname.String() == "netflowPayloadLenBin" {
+																	var nestedChildnetflowPayloadLenBin HardwareTelemetryNetflowInstancesProfilesPayloadLengthBins
+																	nestedChildnetflowPayloadLenBin.Description = types.StringValue(nestedValue.Get("attributes.descr").String())
+																	nestedChildnetflowPayloadLenBin.High = types.Int64Value(nestedValue.Get("attributes.hi").Int())
+																	nestedChildnetflowPayloadLenBin.Low = types.Int64Value(nestedValue.Get("attributes.lo").Int())
+																	nestedMapKey := nestedValue.Get("attributes.id").String()
+																	if nestedChildnetflowProfile.PayloadLengthBins == nil {
+																		nestedChildnetflowProfile.PayloadLengthBins = make(map[string]HardwareTelemetryNetflowInstancesProfilesPayloadLengthBins)
+																	}
+																	nestedChildnetflowProfile.PayloadLengthBins[nestedMapKey] = nestedChildnetflowPayloadLenBin
+																}
+																return true
+															},
+														)
+														return true
+													},
+												)
+												nestedValue.Get("children").ForEach(
+													func(_, nestedV gjson.Result) bool {
+														nestedV.ForEach(
+															func(nestedClassname, nestedValue gjson.Result) bool {
+																if nestedClassname.String() == "netflowRcvWindowSzBin" {
+																	var nestedChildnetflowRcvWindowSzBin HardwareTelemetryNetflowInstancesProfilesReceiveWindowSizeBins
+																	nestedChildnetflowRcvWindowSzBin.Description = types.StringValue(nestedValue.Get("attributes.descr").String())
+																	nestedChildnetflowRcvWindowSzBin.High = types.Int64Value(nestedValue.Get("attributes.hi").Int())
+																	nestedChildnetflowRcvWindowSzBin.Low = types.Int64Value(nestedValue.Get("attributes.lo").Int())
+																	nestedMapKey := nestedValue.Get("attributes.id").String()
+																	if nestedChildnetflowProfile.ReceiveWindowSizeBins == nil {
+																		nestedChildnetflowProfile.ReceiveWindowSizeBins = make(map[string]HardwareTelemetryNetflowInstancesProfilesReceiveWindowSizeBins)
+																	}
+																	nestedChildnetflowProfile.ReceiveWindowSizeBins[nestedMapKey] = nestedChildnetflowRcvWindowSzBin
+																}
+																return true
+															},
+														)
+														return true
+													},
+												)
+												nestedValue.Get("children").ForEach(
+													func(_, nestedV gjson.Result) bool {
+														nestedV.ForEach(
+															func(nestedClassname, nestedValue gjson.Result) bool {
+																if nestedClassname.String() == "netflowTcpOptHdrLenBin" {
+																	var nestedChildnetflowTcpOptHdrLenBin HardwareTelemetryNetflowInstancesProfilesTcpOptionHeaderLengthBins
+																	nestedChildnetflowTcpOptHdrLenBin.Description = types.StringValue(nestedValue.Get("attributes.descr").String())
+																	nestedChildnetflowTcpOptHdrLenBin.High = types.Int64Value(nestedValue.Get("attributes.hi").Int())
+																	nestedChildnetflowTcpOptHdrLenBin.Low = types.Int64Value(nestedValue.Get("attributes.lo").Int())
+																	nestedMapKey := nestedValue.Get("attributes.id").String()
+																	if nestedChildnetflowProfile.TcpOptionHeaderLengthBins == nil {
+																		nestedChildnetflowProfile.TcpOptionHeaderLengthBins = make(map[string]HardwareTelemetryNetflowInstancesProfilesTcpOptionHeaderLengthBins)
+																	}
+																	nestedChildnetflowProfile.TcpOptionHeaderLengthBins[nestedMapKey] = nestedChildnetflowTcpOptHdrLenBin
+																}
+																return true
+															},
+														)
+														return true
+													},
+												)
+												if child.Profiles == nil {
+													child.Profiles = make(map[string]HardwareTelemetryNetflowInstancesProfiles)
+												}
+												child.Profiles[nestedMapKey] = nestedChildnetflowProfile
+											}
+											return true
+										},
+									)
+									return true
+								},
+							)
+							value.Get("children").ForEach(
+								func(_, nestedV gjson.Result) bool {
+									nestedV.ForEach(
+										func(nestedClassname, nestedValue gjson.Result) bool {
+											if nestedClassname.String() == "netflowFwdInstTarget" {
+												var nestedChildnetflowFwdInstTarget HardwareTelemetryNetflowInstancesForwardInstanceTargets
+												nestedChildnetflowFwdInstTarget.CollectorId = types.Int64Value(nestedValue.Get("attributes.collectorId").Int())
+												nestedChildnetflowFwdInstTarget.Direction = types.StringValue(nestedValue.Get("attributes.dir").String())
+												nestedChildnetflowFwdInstTarget.FilterType = types.StringValue(nestedValue.Get("attributes.fltType").String())
+												nestedMapKey := nestedValue.Get("attributes.id").String()
+												nestedValue.Get("children").ForEach(
+													func(_, nestedV gjson.Result) bool {
+														nestedV.ForEach(
+															func(nestedClassname, nestedValue gjson.Result) bool {
+																if nestedClassname.String() == "netflowRsMonitorAtt" {
+																	var nestedChildnetflowRsMonitorAtt HardwareTelemetryNetflowInstancesForwardInstanceTargetsMonitors
+																	nestedChildnetflowRsMonitorAtt.FlowDirection = types.StringValue(nestedValue.Get("attributes.flowDirection").String())
+																	nestedChildnetflowRsMonitorAtt.Protocol = types.StringValue(nestedValue.Get("attributes.protocol").String())
+																	nestedMapKey := nestedValue.Get("attributes.tDn").String()
+																	if nestedChildnetflowFwdInstTarget.Monitors == nil {
+																		nestedChildnetflowFwdInstTarget.Monitors = make(map[string]HardwareTelemetryNetflowInstancesForwardInstanceTargetsMonitors)
+																	}
+																	nestedChildnetflowFwdInstTarget.Monitors[nestedMapKey] = nestedChildnetflowRsMonitorAtt
+																}
+																return true
+															},
+														)
+														return true
+													},
+												)
+												{
+													var rnetflowRsProfAtt gjson.Result
+													nestedValue.Get("children").ForEach(
+														func(_, nestedV gjson.Result) bool {
+															rnValue := nestedV.Get("netflowRsProfAtt.attributes.rn").String()
+															if rnValue == "rsprofAtt" {
+																rnetflowRsProfAtt = nestedV
+																return false
+															}
+															return true
+														},
+													)
+													nestedChildnetflowFwdInstTarget.ProfileTargetDn = types.StringValue(rnetflowRsProfAtt.Get("netflowRsProfAtt.attributes.tDn").String())
+												}
+												if child.ForwardInstanceTargets == nil {
+													child.ForwardInstanceTargets = make(map[string]HardwareTelemetryNetflowInstancesForwardInstanceTargets)
+												}
+												child.ForwardInstanceTargets[nestedMapKey] = nestedChildnetflowFwdInstTarget
+											}
+											return true
+										},
+									)
+									return true
+								},
+							)
+							if data.NetflowInstances == nil {
+								data.NetflowInstances = make(map[string]HardwareTelemetryNetflowInstances)
+							}
+							data.NetflowInstances[mapKey] = child
+						}
+						return true
+					},
+				)
+				return true
+			},
+		)
 	}
 }
 
@@ -455,6 +1211,518 @@ func (data *HardwareTelemetry) updateFromBody(res gjson.Result) {
 			data.DataSources[key] = item
 		}
 	}
+	var rnetflowNetflow gjson.Result
+	res.Get(data.getClassName() + ".children").ForEach(
+		func(_, v gjson.Result) bool {
+			rnValue := v.Get("netflowNetflow.attributes.rn").String()
+			if rnValue == "netflow" {
+				rnetflowNetflow = v
+				return false
+			}
+			return true
+		},
+	)
+	if !data.NetflowRtpIpv4.IsNull() {
+		data.NetflowRtpIpv4 = types.BoolValue(helpers.ParseNxosBoolean(rnetflowNetflow.Get("netflowNetflow.attributes.isRtpIpv4").String()))
+	} else {
+		data.NetflowRtpIpv4 = types.BoolNull()
+	}
+	if !data.NetflowRtpIpv6.IsNull() {
+		data.NetflowRtpIpv6 = types.BoolValue(helpers.ParseNxosBoolean(rnetflowNetflow.Get("netflowNetflow.attributes.isRtpIpv6").String()))
+	} else {
+		data.NetflowRtpIpv6 = types.BoolNull()
+	}
+	if !data.NetflowRtpHistory.IsNull() {
+		data.NetflowRtpHistory = types.Int64Value(rnetflowNetflow.Get("netflowNetflow.attributes.rtpHistory").Int())
+	} else {
+		data.NetflowRtpHistory = types.Int64Null()
+	}
+	if !data.NetflowRtpIpv4Acl.IsNull() {
+		data.NetflowRtpIpv4Acl = types.StringValue(rnetflowNetflow.Get("netflowNetflow.attributes.rtpIpv4Acl").String())
+	} else {
+		data.NetflowRtpIpv4Acl = types.StringNull()
+	}
+	if !data.NetflowRtpIpv6Acl.IsNull() {
+		data.NetflowRtpIpv6Acl = types.StringValue(rnetflowNetflow.Get("netflowNetflow.attributes.rtpIpv6Acl").String())
+	} else {
+		data.NetflowRtpIpv6Acl = types.StringNull()
+	}
+	if !data.NetflowRtpTimeout.IsNull() {
+		data.NetflowRtpTimeout = types.Int64Value(rnetflowNetflow.Get("netflowNetflow.attributes.rtpTimeout").Int())
+	} else {
+		data.NetflowRtpTimeout = types.Int64Null()
+	}
+	for key, item := range data.NetflowInstances {
+		var rnetflowInst gjson.Result
+		rnetflowNetflow.Get("netflowNetflow.children").ForEach(
+			func(_, v gjson.Result) bool {
+				if v.Get("netflowInst.attributes.mode").String() == key {
+					rnetflowInst = v
+					return false
+				}
+				return true
+			},
+		)
+		if !rnetflowInst.Exists() {
+			delete(data.NetflowInstances, key)
+			continue
+		}
+		if !item.AdminState.IsNull() {
+			item.AdminState = types.StringValue(rnetflowInst.Get("netflowInst.attributes.adminSt").String())
+		} else {
+			item.AdminState = types.StringNull()
+		}
+		if !item.CollectTunnelHeader.IsNull() {
+			item.CollectTunnelHeader = types.BoolValue(helpers.ParseNxosBoolean(rnetflowInst.Get("netflowInst.attributes.collectTunnelHeader").String()))
+		} else {
+			item.CollectTunnelHeader = types.BoolNull()
+		}
+		if !item.Control.IsNull() {
+			item.Control = types.StringValue(rnetflowInst.Get("netflowInst.attributes.ctrl").String())
+		} else {
+			item.Control = types.StringNull()
+		}
+		if !item.Timeout.IsNull() {
+			item.Timeout = types.Int64Value(rnetflowInst.Get("netflowInst.attributes.timeOut").Int())
+		} else {
+			item.Timeout = types.Int64Null()
+		}
+		for nc := range item.Records {
+			ncItem := item.Records[nc]
+			var rnetflowRecordP gjson.Result
+			rnetflowInst.Get("netflowInst.children").ForEach(
+				func(_, v gjson.Result) bool {
+					if v.Get("netflowRecordP.attributes.name").String() == nc {
+						rnetflowRecordP = v
+						return false
+					}
+					return true
+				},
+			)
+			if !rnetflowRecordP.Exists() {
+				delete(item.Records, nc)
+				continue
+			}
+			if !ncItem.Collect.IsNull() {
+				ncItem.Collect = types.StringValue(rnetflowRecordP.Get("netflowRecordP.attributes.collect").String())
+			} else {
+				ncItem.Collect = types.StringNull()
+			}
+			if !ncItem.Description.IsNull() {
+				ncItem.Description = types.StringValue(rnetflowRecordP.Get("netflowRecordP.attributes.descr").String())
+			} else {
+				ncItem.Description = types.StringNull()
+			}
+			if !ncItem.Match.IsNull() {
+				ncItem.Match = types.StringValue(rnetflowRecordP.Get("netflowRecordP.attributes.match").String())
+			} else {
+				ncItem.Match = types.StringNull()
+			}
+			item.Records[nc] = ncItem
+		}
+		for nc := range item.Exporters {
+			ncItem := item.Exporters[nc]
+			var rnetflowCollector gjson.Result
+			rnetflowInst.Get("netflowInst.children").ForEach(
+				func(_, v gjson.Result) bool {
+					if v.Get("netflowCollector.attributes.name").String() == nc {
+						rnetflowCollector = v
+						return false
+					}
+					return true
+				},
+			)
+			if !rnetflowCollector.Exists() {
+				delete(item.Exporters, nc)
+				continue
+			}
+			if !ncItem.Description.IsNull() {
+				ncItem.Description = types.StringValue(rnetflowCollector.Get("netflowCollector.attributes.descr").String())
+			} else {
+				ncItem.Description = types.StringNull()
+			}
+			if !ncItem.Dscp.IsNull() {
+				ncItem.Dscp = types.Int64Value(rnetflowCollector.Get("netflowCollector.attributes.dscp").Int())
+			} else {
+				ncItem.Dscp = types.Int64Null()
+			}
+			if !ncItem.DestinationAddress.IsNull() {
+				ncItem.DestinationAddress = types.StringValue(rnetflowCollector.Get("netflowCollector.attributes.dstAddr").String())
+			} else {
+				ncItem.DestinationAddress = types.StringNull()
+			}
+			if !ncItem.DestinationPort.IsNull() {
+				ncItem.DestinationPort = types.Int64Value(rnetflowCollector.Get("netflowCollector.attributes.dstPort").Int())
+			} else {
+				ncItem.DestinationPort = types.Int64Null()
+			}
+			if !ncItem.InterfaceTableTimeout.IsNull() {
+				ncItem.InterfaceTableTimeout = types.Int64Value(rnetflowCollector.Get("netflowCollector.attributes.interfaceTimeout").Int())
+			} else {
+				ncItem.InterfaceTableTimeout = types.Int64Null()
+			}
+			if !ncItem.SourceAddress.IsNull() {
+				ncItem.SourceAddress = types.StringValue(rnetflowCollector.Get("netflowCollector.attributes.srcAddr").String())
+			} else {
+				ncItem.SourceAddress = types.StringNull()
+			}
+			if !ncItem.SourceInterface.IsNull() {
+				ncItem.SourceInterface = types.StringValue(rnetflowCollector.Get("netflowCollector.attributes.srcIf").String())
+			} else {
+				ncItem.SourceInterface = types.StringNull()
+			}
+			if !ncItem.ExporterStatsTimeout.IsNull() {
+				ncItem.ExporterStatsTimeout = types.Int64Value(rnetflowCollector.Get("netflowCollector.attributes.statsTimeout").Int())
+			} else {
+				ncItem.ExporterStatsTimeout = types.Int64Null()
+			}
+			if !ncItem.TemplateDataTimeout.IsNull() {
+				ncItem.TemplateDataTimeout = types.Int64Value(rnetflowCollector.Get("netflowCollector.attributes.templateTimeout").Int())
+			} else {
+				ncItem.TemplateDataTimeout = types.Int64Null()
+			}
+			if !ncItem.Version.IsNull() {
+				ncItem.Version = types.StringValue(rnetflowCollector.Get("netflowCollector.attributes.ver").String())
+			} else {
+				ncItem.Version = types.StringNull()
+			}
+			if !ncItem.VrfName.IsNull() {
+				ncItem.VrfName = types.StringValue(rnetflowCollector.Get("netflowCollector.attributes.vrfName").String())
+			} else {
+				ncItem.VrfName = types.StringNull()
+			}
+			item.Exporters[nc] = ncItem
+		}
+		for nc := range item.Monitors {
+			ncItem := item.Monitors[nc]
+			var rnetflowMonitor gjson.Result
+			rnetflowInst.Get("netflowInst.children").ForEach(
+				func(_, v gjson.Result) bool {
+					if v.Get("netflowMonitor.attributes.name").String() == nc {
+						rnetflowMonitor = v
+						return false
+					}
+					return true
+				},
+			)
+			if !rnetflowMonitor.Exists() {
+				delete(item.Monitors, nc)
+				continue
+			}
+			if !ncItem.Description.IsNull() {
+				ncItem.Description = types.StringValue(rnetflowMonitor.Get("netflowMonitor.attributes.descr").String())
+			} else {
+				ncItem.Description = types.StringNull()
+			}
+			{
+				var rnetflowRsRecordPAtt gjson.Result
+				rnetflowMonitor.Get("netflowMonitor.children").ForEach(
+					func(_, v gjson.Result) bool {
+						rnValue := v.Get("netflowRsRecordPAtt.attributes.rn").String()
+						if rnValue == "rsrecordPAtt" {
+							rnetflowRsRecordPAtt = v
+							return false
+						}
+						return true
+					},
+				)
+				if !ncItem.RecordTargetDn.IsNull() {
+					ncItem.RecordTargetDn = types.StringValue(rnetflowRsRecordPAtt.Get("netflowRsRecordPAtt.attributes.tDn").String())
+				} else {
+					ncItem.RecordTargetDn = types.StringNull()
+				}
+			}
+			for nc_ := range ncItem.CollectorBuckets {
+				nc_Item := ncItem.CollectorBuckets[nc_]
+				var rnetflowCollectorBucket gjson.Result
+				rnetflowMonitor.Get("netflowMonitor.children").ForEach(
+					func(_, v gjson.Result) bool {
+						if v.Get("netflowCollectorBucket.attributes.id").String() == nc_ {
+							rnetflowCollectorBucket = v
+							return false
+						}
+						return true
+					},
+				)
+				if !rnetflowCollectorBucket.Exists() {
+					delete(ncItem.CollectorBuckets, nc_)
+					continue
+				}
+				if !nc_Item.Description.IsNull() {
+					nc_Item.Description = types.StringValue(rnetflowCollectorBucket.Get("netflowCollectorBucket.attributes.descr").String())
+				} else {
+					nc_Item.Description = types.StringNull()
+				}
+				if !nc_Item.HashHigh.IsNull() {
+					nc_Item.HashHigh = types.Int64Value(rnetflowCollectorBucket.Get("netflowCollectorBucket.attributes.hashHi").Int())
+				} else {
+					nc_Item.HashHigh = types.Int64Null()
+				}
+				if !nc_Item.HashLow.IsNull() {
+					nc_Item.HashLow = types.Int64Value(rnetflowCollectorBucket.Get("netflowCollectorBucket.attributes.hashLo").Int())
+				} else {
+					nc_Item.HashLow = types.Int64Null()
+				}
+				for nc__ := range nc_Item.Exporters {
+					nc__Item := nc_Item.Exporters[nc__]
+					var rnetflowRsCollectorAtt gjson.Result
+					rnetflowCollectorBucket.Get("netflowCollectorBucket.children").ForEach(
+						func(_, v gjson.Result) bool {
+							if v.Get("netflowRsCollectorAtt.attributes.tDn").String() == nc__ {
+								rnetflowRsCollectorAtt = v
+								return false
+							}
+							return true
+						},
+					)
+					if !rnetflowRsCollectorAtt.Exists() {
+						delete(nc_Item.Exporters, nc__)
+						continue
+					}
+					nc_Item.Exporters[nc__] = nc__Item
+				}
+				ncItem.CollectorBuckets[nc_] = nc_Item
+			}
+			item.Monitors[nc] = ncItem
+		}
+		for nc := range item.Profiles {
+			ncItem := item.Profiles[nc]
+			var rnetflowProfile gjson.Result
+			rnetflowInst.Get("netflowInst.children").ForEach(
+				func(_, v gjson.Result) bool {
+					if v.Get("netflowProfile.attributes.name").String() == nc {
+						rnetflowProfile = v
+						return false
+					}
+					return true
+				},
+			)
+			if !rnetflowProfile.Exists() {
+				delete(item.Profiles, nc)
+				continue
+			}
+			if !ncItem.BurstIntervalShift.IsNull() {
+				ncItem.BurstIntervalShift = types.Int64Value(rnetflowProfile.Get("netflowProfile.attributes.burstIntvlShift").Int())
+			} else {
+				ncItem.BurstIntervalShift = types.Int64Null()
+			}
+			if !ncItem.CollectInterval.IsNull() {
+				ncItem.CollectInterval = types.Int64Value(rnetflowProfile.Get("netflowProfile.attributes.collectIntvl").Int())
+			} else {
+				ncItem.CollectInterval = types.Int64Null()
+			}
+			if !ncItem.Description.IsNull() {
+				ncItem.Description = types.StringValue(rnetflowProfile.Get("netflowProfile.attributes.descr").String())
+			} else {
+				ncItem.Description = types.StringNull()
+			}
+			if !ncItem.IpPacketIdShift.IsNull() {
+				ncItem.IpPacketIdShift = types.Int64Value(rnetflowProfile.Get("netflowProfile.attributes.ipPktIdShift").Int())
+			} else {
+				ncItem.IpPacketIdShift = types.Int64Null()
+			}
+			if !ncItem.Mtu.IsNull() {
+				ncItem.Mtu = types.Int64Value(rnetflowProfile.Get("netflowProfile.attributes.mtu").Int())
+			} else {
+				ncItem.Mtu = types.Int64Null()
+			}
+			if !ncItem.SequenceNumberGuessThresholdHigh.IsNull() {
+				ncItem.SequenceNumberGuessThresholdHigh = types.Int64Value(rnetflowProfile.Get("netflowProfile.attributes.seqNumGuessThreshHi").Int())
+			} else {
+				ncItem.SequenceNumberGuessThresholdHigh = types.Int64Null()
+			}
+			if !ncItem.SequenceNumberGuessThresholdLow.IsNull() {
+				ncItem.SequenceNumberGuessThresholdLow = types.Int64Value(rnetflowProfile.Get("netflowProfile.attributes.seqNumGuessThreshLo").Int())
+			} else {
+				ncItem.SequenceNumberGuessThresholdLow = types.Int64Null()
+			}
+			if !ncItem.SourcePort.IsNull() {
+				ncItem.SourcePort = types.Int64Value(rnetflowProfile.Get("netflowProfile.attributes.srcPort").Int())
+			} else {
+				ncItem.SourcePort = types.Int64Null()
+			}
+			for nc_ := range ncItem.PayloadLengthBins {
+				nc_Item := ncItem.PayloadLengthBins[nc_]
+				var rnetflowPayloadLenBin gjson.Result
+				rnetflowProfile.Get("netflowProfile.children").ForEach(
+					func(_, v gjson.Result) bool {
+						if v.Get("netflowPayloadLenBin.attributes.id").String() == nc_ {
+							rnetflowPayloadLenBin = v
+							return false
+						}
+						return true
+					},
+				)
+				if !rnetflowPayloadLenBin.Exists() {
+					delete(ncItem.PayloadLengthBins, nc_)
+					continue
+				}
+				if !nc_Item.Description.IsNull() {
+					nc_Item.Description = types.StringValue(rnetflowPayloadLenBin.Get("netflowPayloadLenBin.attributes.descr").String())
+				} else {
+					nc_Item.Description = types.StringNull()
+				}
+				if !nc_Item.High.IsNull() {
+					nc_Item.High = types.Int64Value(rnetflowPayloadLenBin.Get("netflowPayloadLenBin.attributes.hi").Int())
+				} else {
+					nc_Item.High = types.Int64Null()
+				}
+				if !nc_Item.Low.IsNull() {
+					nc_Item.Low = types.Int64Value(rnetflowPayloadLenBin.Get("netflowPayloadLenBin.attributes.lo").Int())
+				} else {
+					nc_Item.Low = types.Int64Null()
+				}
+				ncItem.PayloadLengthBins[nc_] = nc_Item
+			}
+			for nc_ := range ncItem.ReceiveWindowSizeBins {
+				nc_Item := ncItem.ReceiveWindowSizeBins[nc_]
+				var rnetflowRcvWindowSzBin gjson.Result
+				rnetflowProfile.Get("netflowProfile.children").ForEach(
+					func(_, v gjson.Result) bool {
+						if v.Get("netflowRcvWindowSzBin.attributes.id").String() == nc_ {
+							rnetflowRcvWindowSzBin = v
+							return false
+						}
+						return true
+					},
+				)
+				if !rnetflowRcvWindowSzBin.Exists() {
+					delete(ncItem.ReceiveWindowSizeBins, nc_)
+					continue
+				}
+				if !nc_Item.Description.IsNull() {
+					nc_Item.Description = types.StringValue(rnetflowRcvWindowSzBin.Get("netflowRcvWindowSzBin.attributes.descr").String())
+				} else {
+					nc_Item.Description = types.StringNull()
+				}
+				if !nc_Item.High.IsNull() {
+					nc_Item.High = types.Int64Value(rnetflowRcvWindowSzBin.Get("netflowRcvWindowSzBin.attributes.hi").Int())
+				} else {
+					nc_Item.High = types.Int64Null()
+				}
+				if !nc_Item.Low.IsNull() {
+					nc_Item.Low = types.Int64Value(rnetflowRcvWindowSzBin.Get("netflowRcvWindowSzBin.attributes.lo").Int())
+				} else {
+					nc_Item.Low = types.Int64Null()
+				}
+				ncItem.ReceiveWindowSizeBins[nc_] = nc_Item
+			}
+			for nc_ := range ncItem.TcpOptionHeaderLengthBins {
+				nc_Item := ncItem.TcpOptionHeaderLengthBins[nc_]
+				var rnetflowTcpOptHdrLenBin gjson.Result
+				rnetflowProfile.Get("netflowProfile.children").ForEach(
+					func(_, v gjson.Result) bool {
+						if v.Get("netflowTcpOptHdrLenBin.attributes.id").String() == nc_ {
+							rnetflowTcpOptHdrLenBin = v
+							return false
+						}
+						return true
+					},
+				)
+				if !rnetflowTcpOptHdrLenBin.Exists() {
+					delete(ncItem.TcpOptionHeaderLengthBins, nc_)
+					continue
+				}
+				if !nc_Item.Description.IsNull() {
+					nc_Item.Description = types.StringValue(rnetflowTcpOptHdrLenBin.Get("netflowTcpOptHdrLenBin.attributes.descr").String())
+				} else {
+					nc_Item.Description = types.StringNull()
+				}
+				if !nc_Item.High.IsNull() {
+					nc_Item.High = types.Int64Value(rnetflowTcpOptHdrLenBin.Get("netflowTcpOptHdrLenBin.attributes.hi").Int())
+				} else {
+					nc_Item.High = types.Int64Null()
+				}
+				if !nc_Item.Low.IsNull() {
+					nc_Item.Low = types.Int64Value(rnetflowTcpOptHdrLenBin.Get("netflowTcpOptHdrLenBin.attributes.lo").Int())
+				} else {
+					nc_Item.Low = types.Int64Null()
+				}
+				ncItem.TcpOptionHeaderLengthBins[nc_] = nc_Item
+			}
+			item.Profiles[nc] = ncItem
+		}
+		for nc := range item.ForwardInstanceTargets {
+			ncItem := item.ForwardInstanceTargets[nc]
+			var rnetflowFwdInstTarget gjson.Result
+			rnetflowInst.Get("netflowInst.children").ForEach(
+				func(_, v gjson.Result) bool {
+					if v.Get("netflowFwdInstTarget.attributes.id").String() == nc {
+						rnetflowFwdInstTarget = v
+						return false
+					}
+					return true
+				},
+			)
+			if !rnetflowFwdInstTarget.Exists() {
+				delete(item.ForwardInstanceTargets, nc)
+				continue
+			}
+			if !ncItem.CollectorId.IsNull() {
+				ncItem.CollectorId = types.Int64Value(rnetflowFwdInstTarget.Get("netflowFwdInstTarget.attributes.collectorId").Int())
+			} else {
+				ncItem.CollectorId = types.Int64Null()
+			}
+			if !ncItem.Direction.IsNull() {
+				ncItem.Direction = types.StringValue(rnetflowFwdInstTarget.Get("netflowFwdInstTarget.attributes.dir").String())
+			} else {
+				ncItem.Direction = types.StringNull()
+			}
+			if !ncItem.FilterType.IsNull() {
+				ncItem.FilterType = types.StringValue(rnetflowFwdInstTarget.Get("netflowFwdInstTarget.attributes.fltType").String())
+			} else {
+				ncItem.FilterType = types.StringNull()
+			}
+			for nc_ := range ncItem.Monitors {
+				nc_Item := ncItem.Monitors[nc_]
+				var rnetflowRsMonitorAtt gjson.Result
+				rnetflowFwdInstTarget.Get("netflowFwdInstTarget.children").ForEach(
+					func(_, v gjson.Result) bool {
+						if v.Get("netflowRsMonitorAtt.attributes.tDn").String() == nc_ {
+							rnetflowRsMonitorAtt = v
+							return false
+						}
+						return true
+					},
+				)
+				if !rnetflowRsMonitorAtt.Exists() {
+					delete(ncItem.Monitors, nc_)
+					continue
+				}
+				if !nc_Item.FlowDirection.IsNull() {
+					nc_Item.FlowDirection = types.StringValue(rnetflowRsMonitorAtt.Get("netflowRsMonitorAtt.attributes.flowDirection").String())
+				} else {
+					nc_Item.FlowDirection = types.StringNull()
+				}
+				if !nc_Item.Protocol.IsNull() {
+					nc_Item.Protocol = types.StringValue(rnetflowRsMonitorAtt.Get("netflowRsMonitorAtt.attributes.protocol").String())
+				} else {
+					nc_Item.Protocol = types.StringNull()
+				}
+				ncItem.Monitors[nc_] = nc_Item
+			}
+			{
+				var rnetflowRsProfAtt gjson.Result
+				rnetflowFwdInstTarget.Get("netflowFwdInstTarget.children").ForEach(
+					func(_, v gjson.Result) bool {
+						rnValue := v.Get("netflowRsProfAtt.attributes.rn").String()
+						if rnValue == "rsprofAtt" {
+							rnetflowRsProfAtt = v
+							return false
+						}
+						return true
+					},
+				)
+				if !ncItem.ProfileTargetDn.IsNull() {
+					ncItem.ProfileTargetDn = types.StringValue(rnetflowRsProfAtt.Get("netflowRsProfAtt.attributes.tDn").String())
+				} else {
+					ncItem.ProfileTargetDn = types.StringNull()
+				}
+			}
+			item.ForwardInstanceTargets[nc] = ncItem
+		}
+		data.NetflowInstances[key] = item
+	}
 }
 
 // End of section. //template:end updateFromBody
@@ -566,6 +1834,47 @@ func (data HardwareTelemetry) toDeleteBody() nxos.Body {
 			}
 		}
 	}
+	{
+		childBody := ""
+		if !data.NetflowRtpIpv4.IsNull() {
+			childBody, _ = sjson.Set(childBody, "isRtpIpv4", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !data.NetflowRtpIpv6.IsNull() {
+			childBody, _ = sjson.Set(childBody, "isRtpIpv6", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !data.NetflowRtpHistory.IsNull() {
+			childBody, _ = sjson.Set(childBody, "rtpHistory", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !data.NetflowRtpIpv4Acl.IsNull() {
+			childBody, _ = sjson.Set(childBody, "rtpIpv4Acl", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !data.NetflowRtpIpv6Acl.IsNull() {
+			childBody, _ = sjson.Set(childBody, "rtpIpv6Acl", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !data.NetflowRtpTimeout.IsNull() {
+			childBody, _ = sjson.Set(childBody, "rtpTimeout", "DME_UNSET_PROPERTY_MARKER")
+		}
+		hasNestedChildren := false
+		if len(data.NetflowInstances) > 0 {
+			hasNestedChildren = true
+		}
+		if childBody != "" || hasNestedChildren {
+			childIndex := len(gjson.Get(body, childrenPath).Array())
+			childBodyPath := childrenPath + "." + strconv.Itoa(childIndex) + ".netflowNetflow"
+			if childBody == "" {
+				childBody = "{}"
+			}
+			body, _ = sjson.SetRaw(body, childBodyPath+".attributes", childBody)
+			nestedChildrenPath := childBodyPath + ".children"
+			_ = nestedChildrenPath
+			for key, child := range data.NetflowInstances {
+				deleteBody := ""
+				deleteBody, _ = sjson.Set(deleteBody, "netflowInst.attributes.rn", child.getRn(key))
+				deleteBody, _ = sjson.Set(deleteBody, "netflowInst.attributes.status", "deleted")
+				body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1", deleteBody)
+			}
+		}
+	}
 
 	return nxos.Body{Str: body}
 }
@@ -595,6 +1904,66 @@ func (data HardwareTelemetry) managedDns() map[string]bool {
 			for key, child := range data.DataSources {
 				sflowSflowFsDataSourceDn := sflowInstDn + "/" + child.getRn(key)
 				dns[sflowSflowFsDataSourceDn] = true
+			}
+		}
+	}
+	if !(data.NetflowRtpIpv4.IsNull() && data.NetflowRtpIpv6.IsNull() && data.NetflowRtpHistory.IsNull() && data.NetflowRtpIpv4Acl.IsNull() && data.NetflowRtpIpv6Acl.IsNull() && data.NetflowRtpTimeout.IsNull() && len(data.NetflowInstances) == 0) {
+		netflowNetflowDn := dn + "/" + "netflow"
+		dns[netflowNetflowDn] = true
+		for key, child := range data.NetflowInstances {
+			netflowInstDn := netflowNetflowDn + "/" + child.getRn(key)
+			dns[netflowInstDn] = true
+			for key_, child_ := range child.Records {
+				netflowRecordPDn_ := netflowInstDn + "/" + child_.getRn(key_)
+				dns[netflowRecordPDn_] = true
+			}
+			for key_, child_ := range child.Exporters {
+				netflowCollectorDn_ := netflowInstDn + "/" + child_.getRn(key_)
+				dns[netflowCollectorDn_] = true
+			}
+			for key_, child_ := range child.Monitors {
+				netflowMonitorDn_ := netflowInstDn + "/" + child_.getRn(key_)
+				dns[netflowMonitorDn_] = true
+				if !(child_.RecordTargetDn.IsNull()) {
+					netflowRsRecordPAttDn__ := netflowMonitorDn_ + "/" + "rsrecordPAtt"
+					dns[netflowRsRecordPAttDn__] = true
+				}
+				for key__, child__ := range child_.CollectorBuckets {
+					netflowCollectorBucketDn__ := netflowMonitorDn_ + "/" + child__.getRn(key__)
+					dns[netflowCollectorBucketDn__] = true
+					for key___, child___ := range child__.Exporters {
+						netflowRsCollectorAttDn___ := netflowCollectorBucketDn__ + "/" + child___.getRn(key___)
+						dns[netflowRsCollectorAttDn___] = true
+					}
+				}
+			}
+			for key_, child_ := range child.Profiles {
+				netflowProfileDn_ := netflowInstDn + "/" + child_.getRn(key_)
+				dns[netflowProfileDn_] = true
+				for key__, child__ := range child_.PayloadLengthBins {
+					netflowPayloadLenBinDn__ := netflowProfileDn_ + "/" + child__.getRn(key__)
+					dns[netflowPayloadLenBinDn__] = true
+				}
+				for key__, child__ := range child_.ReceiveWindowSizeBins {
+					netflowRcvWindowSzBinDn__ := netflowProfileDn_ + "/" + child__.getRn(key__)
+					dns[netflowRcvWindowSzBinDn__] = true
+				}
+				for key__, child__ := range child_.TcpOptionHeaderLengthBins {
+					netflowTcpOptHdrLenBinDn__ := netflowProfileDn_ + "/" + child__.getRn(key__)
+					dns[netflowTcpOptHdrLenBinDn__] = true
+				}
+			}
+			for key_, child_ := range child.ForwardInstanceTargets {
+				netflowFwdInstTargetDn_ := netflowInstDn + "/" + child_.getRn(key_)
+				dns[netflowFwdInstTargetDn_] = true
+				for key__, child__ := range child_.Monitors {
+					netflowRsMonitorAttDn__ := netflowFwdInstTargetDn_ + "/" + child__.getRn(key__)
+					dns[netflowRsMonitorAttDn__] = true
+				}
+				if !(child_.ProfileTargetDn.IsNull()) {
+					netflowRsProfAttDn__ := netflowFwdInstTargetDn_ + "/" + "rsprofAtt"
+					dns[netflowRsProfAttDn__] = true
+				}
 			}
 		}
 	}
@@ -711,6 +2080,358 @@ func (data HardwareTelemetry) toResetBody(preexisting map[string]bool) nxos.Body
 			}
 		}
 	}
+	if !(data.NetflowRtpIpv4.IsNull() && data.NetflowRtpIpv6.IsNull() && data.NetflowRtpHistory.IsNull() && data.NetflowRtpIpv4Acl.IsNull() && data.NetflowRtpIpv6Acl.IsNull() && data.NetflowRtpTimeout.IsNull() && len(data.NetflowInstances) == 0) {
+		netflowNetflowRn := "netflow"
+		netflowNetflowDn := dn + "/" + netflowNetflowRn
+		_ = netflowNetflowDn
+		{
+			netflowNetflowBody := ""
+			if !data.NetflowRtpIpv4.IsNull() {
+				netflowNetflowBody, _ = sjson.Set(netflowNetflowBody, "netflowNetflow.attributes.isRtpIpv4", "DME_UNSET_PROPERTY_MARKER")
+			}
+			if !data.NetflowRtpIpv6.IsNull() {
+				netflowNetflowBody, _ = sjson.Set(netflowNetflowBody, "netflowNetflow.attributes.isRtpIpv6", "DME_UNSET_PROPERTY_MARKER")
+			}
+			if !data.NetflowRtpHistory.IsNull() {
+				netflowNetflowBody, _ = sjson.Set(netflowNetflowBody, "netflowNetflow.attributes.rtpHistory", "DME_UNSET_PROPERTY_MARKER")
+			}
+			if !data.NetflowRtpIpv4Acl.IsNull() {
+				netflowNetflowBody, _ = sjson.Set(netflowNetflowBody, "netflowNetflow.attributes.rtpIpv4Acl", "DME_UNSET_PROPERTY_MARKER")
+			}
+			if !data.NetflowRtpIpv6Acl.IsNull() {
+				netflowNetflowBody, _ = sjson.Set(netflowNetflowBody, "netflowNetflow.attributes.rtpIpv6Acl", "DME_UNSET_PROPERTY_MARKER")
+			}
+			if !data.NetflowRtpTimeout.IsNull() {
+				netflowNetflowBody, _ = sjson.Set(netflowNetflowBody, "netflowNetflow.attributes.rtpTimeout", "DME_UNSET_PROPERTY_MARKER")
+			}
+			for key, child := range data.NetflowInstances {
+				_ = child
+				netflowInstRn := child.getRn(key)
+				netflowInstDn := netflowNetflowDn + "/" + netflowInstRn
+				_ = netflowInstDn
+				if !existed(netflowInstDn) {
+					netflowNetflowBody, _ = sjson.Set(netflowNetflowBody, "netflowNetflow.children.-1.netflowInst.attributes", map[string]interface{}{"rn": netflowInstRn, "status": "deleted"})
+					continue
+				}
+				netflowInstBody := ""
+				netflowInstBody, _ = sjson.Set(netflowInstBody, "netflowInst.attributes.rn", netflowInstRn)
+				if !child.AdminState.IsNull() {
+					netflowInstBody, _ = sjson.Set(netflowInstBody, "netflowInst.attributes.adminSt", "DME_UNSET_PROPERTY_MARKER")
+				}
+				if !child.CollectTunnelHeader.IsNull() {
+					netflowInstBody, _ = sjson.Set(netflowInstBody, "netflowInst.attributes.collectTunnelHeader", "DME_UNSET_PROPERTY_MARKER")
+				}
+				if !child.Control.IsNull() {
+					netflowInstBody, _ = sjson.Set(netflowInstBody, "netflowInst.attributes.ctrl", "DME_UNSET_PROPERTY_MARKER")
+				}
+				if !child.Timeout.IsNull() {
+					netflowInstBody, _ = sjson.Set(netflowInstBody, "netflowInst.attributes.timeOut", "DME_UNSET_PROPERTY_MARKER")
+				}
+				for key_, child_ := range child.Records {
+					_ = child_
+					netflowRecordPRn_ := child_.getRn(key_)
+					netflowRecordPDn_ := netflowInstDn + "/" + netflowRecordPRn_
+					_ = netflowRecordPDn_
+					if !existed(netflowRecordPDn_) {
+						netflowInstBody, _ = sjson.Set(netflowInstBody, "netflowInst.children.-1.netflowRecordP.attributes", map[string]interface{}{"rn": netflowRecordPRn_, "status": "deleted"})
+						continue
+					}
+					netflowRecordPBody_ := ""
+					netflowRecordPBody_, _ = sjson.Set(netflowRecordPBody_, "netflowRecordP.attributes.rn", netflowRecordPRn_)
+					if !child_.Collect.IsNull() {
+						netflowRecordPBody_, _ = sjson.Set(netflowRecordPBody_, "netflowRecordP.attributes.collect", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.Description.IsNull() {
+						netflowRecordPBody_, _ = sjson.Set(netflowRecordPBody_, "netflowRecordP.attributes.descr", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.Match.IsNull() {
+						netflowRecordPBody_, _ = sjson.Set(netflowRecordPBody_, "netflowRecordP.attributes.match", "DME_UNSET_PROPERTY_MARKER")
+					}
+					netflowInstBody, _ = sjson.SetRaw(netflowInstBody, "netflowInst.children.-1", netflowRecordPBody_)
+				}
+				for key_, child_ := range child.Exporters {
+					_ = child_
+					netflowCollectorRn_ := child_.getRn(key_)
+					netflowCollectorDn_ := netflowInstDn + "/" + netflowCollectorRn_
+					_ = netflowCollectorDn_
+					if !existed(netflowCollectorDn_) {
+						netflowInstBody, _ = sjson.Set(netflowInstBody, "netflowInst.children.-1.netflowCollector.attributes", map[string]interface{}{"rn": netflowCollectorRn_, "status": "deleted"})
+						continue
+					}
+					netflowCollectorBody_ := ""
+					netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.rn", netflowCollectorRn_)
+					if !child_.Description.IsNull() {
+						netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.descr", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.Dscp.IsNull() {
+						netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.dscp", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.DestinationAddress.IsNull() {
+						netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.dstAddr", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.DestinationPort.IsNull() {
+						netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.dstPort", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.InterfaceTableTimeout.IsNull() {
+						netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.interfaceTimeout", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.SourceAddress.IsNull() {
+						netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.srcAddr", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.SourceInterface.IsNull() {
+						netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.srcIf", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.ExporterStatsTimeout.IsNull() {
+						netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.statsTimeout", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.TemplateDataTimeout.IsNull() {
+						netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.templateTimeout", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.Version.IsNull() {
+						netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.ver", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.VrfName.IsNull() {
+						netflowCollectorBody_, _ = sjson.Set(netflowCollectorBody_, "netflowCollector.attributes.vrfName", "DME_UNSET_PROPERTY_MARKER")
+					}
+					netflowInstBody, _ = sjson.SetRaw(netflowInstBody, "netflowInst.children.-1", netflowCollectorBody_)
+				}
+				for key_, child_ := range child.Monitors {
+					_ = child_
+					netflowMonitorRn_ := child_.getRn(key_)
+					netflowMonitorDn_ := netflowInstDn + "/" + netflowMonitorRn_
+					_ = netflowMonitorDn_
+					if !existed(netflowMonitorDn_) {
+						netflowInstBody, _ = sjson.Set(netflowInstBody, "netflowInst.children.-1.netflowMonitor.attributes", map[string]interface{}{"rn": netflowMonitorRn_, "status": "deleted"})
+						continue
+					}
+					netflowMonitorBody_ := ""
+					netflowMonitorBody_, _ = sjson.Set(netflowMonitorBody_, "netflowMonitor.attributes.rn", netflowMonitorRn_)
+					if !child_.Description.IsNull() {
+						netflowMonitorBody_, _ = sjson.Set(netflowMonitorBody_, "netflowMonitor.attributes.descr", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !(child_.RecordTargetDn.IsNull()) {
+						netflowRsRecordPAttRn__ := "rsrecordPAtt"
+						netflowRsRecordPAttDn__ := netflowMonitorDn_ + "/" + netflowRsRecordPAttRn__
+						_ = netflowRsRecordPAttDn__
+						if !existed(netflowRsRecordPAttDn__) {
+							netflowMonitorBody_, _ = sjson.Set(netflowMonitorBody_, "netflowMonitor.children.-1.netflowRsRecordPAtt.attributes", map[string]interface{}{"rn": netflowRsRecordPAttRn__, "status": "deleted"})
+						} else {
+							netflowRsRecordPAttBody__ := ""
+							if !child_.RecordTargetDn.IsNull() {
+								netflowRsRecordPAttBody__, _ = sjson.Set(netflowRsRecordPAttBody__, "netflowRsRecordPAtt.attributes.tDn", "DME_UNSET_PROPERTY_MARKER")
+							}
+							if netflowRsRecordPAttBody__ != "" {
+								netflowRsRecordPAttBody__, _ = sjson.Set(netflowRsRecordPAttBody__, "netflowRsRecordPAtt.attributes.rn", netflowRsRecordPAttRn__)
+								netflowMonitorBody_, _ = sjson.SetRaw(netflowMonitorBody_, "netflowMonitor.children.-1", netflowRsRecordPAttBody__)
+							}
+						}
+					}
+					for key__, child__ := range child_.CollectorBuckets {
+						_ = child__
+						netflowCollectorBucketRn__ := child__.getRn(key__)
+						netflowCollectorBucketDn__ := netflowMonitorDn_ + "/" + netflowCollectorBucketRn__
+						_ = netflowCollectorBucketDn__
+						if !existed(netflowCollectorBucketDn__) {
+							netflowMonitorBody_, _ = sjson.Set(netflowMonitorBody_, "netflowMonitor.children.-1.netflowCollectorBucket.attributes", map[string]interface{}{"rn": netflowCollectorBucketRn__, "status": "deleted"})
+							continue
+						}
+						netflowCollectorBucketBody__ := ""
+						netflowCollectorBucketBody__, _ = sjson.Set(netflowCollectorBucketBody__, "netflowCollectorBucket.attributes.rn", netflowCollectorBucketRn__)
+						if !child__.Description.IsNull() {
+							netflowCollectorBucketBody__, _ = sjson.Set(netflowCollectorBucketBody__, "netflowCollectorBucket.attributes.descr", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !child__.HashHigh.IsNull() {
+							netflowCollectorBucketBody__, _ = sjson.Set(netflowCollectorBucketBody__, "netflowCollectorBucket.attributes.hashHi", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !child__.HashLow.IsNull() {
+							netflowCollectorBucketBody__, _ = sjson.Set(netflowCollectorBucketBody__, "netflowCollectorBucket.attributes.hashLo", "DME_UNSET_PROPERTY_MARKER")
+						}
+						for key___, child___ := range child__.Exporters {
+							_ = child___
+							netflowRsCollectorAttRn___ := child___.getRn(key___)
+							netflowRsCollectorAttDn___ := netflowCollectorBucketDn__ + "/" + netflowRsCollectorAttRn___
+							_ = netflowRsCollectorAttDn___
+							if !existed(netflowRsCollectorAttDn___) {
+								netflowCollectorBucketBody__, _ = sjson.Set(netflowCollectorBucketBody__, "netflowCollectorBucket.children.-1.netflowRsCollectorAtt.attributes", map[string]interface{}{"rn": netflowRsCollectorAttRn___, "status": "deleted"})
+								continue
+							}
+							netflowRsCollectorAttBody___ := ""
+							netflowRsCollectorAttBody___, _ = sjson.Set(netflowRsCollectorAttBody___, "netflowRsCollectorAtt.attributes.rn", netflowRsCollectorAttRn___)
+							netflowCollectorBucketBody__, _ = sjson.SetRaw(netflowCollectorBucketBody__, "netflowCollectorBucket.children.-1", netflowRsCollectorAttBody___)
+						}
+						netflowMonitorBody_, _ = sjson.SetRaw(netflowMonitorBody_, "netflowMonitor.children.-1", netflowCollectorBucketBody__)
+					}
+					netflowInstBody, _ = sjson.SetRaw(netflowInstBody, "netflowInst.children.-1", netflowMonitorBody_)
+				}
+				for key_, child_ := range child.Profiles {
+					_ = child_
+					netflowProfileRn_ := child_.getRn(key_)
+					netflowProfileDn_ := netflowInstDn + "/" + netflowProfileRn_
+					_ = netflowProfileDn_
+					if !existed(netflowProfileDn_) {
+						netflowInstBody, _ = sjson.Set(netflowInstBody, "netflowInst.children.-1.netflowProfile.attributes", map[string]interface{}{"rn": netflowProfileRn_, "status": "deleted"})
+						continue
+					}
+					netflowProfileBody_ := ""
+					netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.attributes.rn", netflowProfileRn_)
+					if !child_.BurstIntervalShift.IsNull() {
+						netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.attributes.burstIntvlShift", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.CollectInterval.IsNull() {
+						netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.attributes.collectIntvl", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.Description.IsNull() {
+						netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.attributes.descr", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.IpPacketIdShift.IsNull() {
+						netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.attributes.ipPktIdShift", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.Mtu.IsNull() {
+						netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.attributes.mtu", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.SequenceNumberGuessThresholdHigh.IsNull() {
+						netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.attributes.seqNumGuessThreshHi", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.SequenceNumberGuessThresholdLow.IsNull() {
+						netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.attributes.seqNumGuessThreshLo", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.SourcePort.IsNull() {
+						netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.attributes.srcPort", "DME_UNSET_PROPERTY_MARKER")
+					}
+					for key__, child__ := range child_.PayloadLengthBins {
+						_ = child__
+						netflowPayloadLenBinRn__ := child__.getRn(key__)
+						netflowPayloadLenBinDn__ := netflowProfileDn_ + "/" + netflowPayloadLenBinRn__
+						_ = netflowPayloadLenBinDn__
+						if !existed(netflowPayloadLenBinDn__) {
+							netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.children.-1.netflowPayloadLenBin.attributes", map[string]interface{}{"rn": netflowPayloadLenBinRn__, "status": "deleted"})
+							continue
+						}
+						netflowPayloadLenBinBody__ := ""
+						netflowPayloadLenBinBody__, _ = sjson.Set(netflowPayloadLenBinBody__, "netflowPayloadLenBin.attributes.rn", netflowPayloadLenBinRn__)
+						if !child__.Description.IsNull() {
+							netflowPayloadLenBinBody__, _ = sjson.Set(netflowPayloadLenBinBody__, "netflowPayloadLenBin.attributes.descr", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !child__.High.IsNull() {
+							netflowPayloadLenBinBody__, _ = sjson.Set(netflowPayloadLenBinBody__, "netflowPayloadLenBin.attributes.hi", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !child__.Low.IsNull() {
+							netflowPayloadLenBinBody__, _ = sjson.Set(netflowPayloadLenBinBody__, "netflowPayloadLenBin.attributes.lo", "DME_UNSET_PROPERTY_MARKER")
+						}
+						netflowProfileBody_, _ = sjson.SetRaw(netflowProfileBody_, "netflowProfile.children.-1", netflowPayloadLenBinBody__)
+					}
+					for key__, child__ := range child_.ReceiveWindowSizeBins {
+						_ = child__
+						netflowRcvWindowSzBinRn__ := child__.getRn(key__)
+						netflowRcvWindowSzBinDn__ := netflowProfileDn_ + "/" + netflowRcvWindowSzBinRn__
+						_ = netflowRcvWindowSzBinDn__
+						if !existed(netflowRcvWindowSzBinDn__) {
+							netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.children.-1.netflowRcvWindowSzBin.attributes", map[string]interface{}{"rn": netflowRcvWindowSzBinRn__, "status": "deleted"})
+							continue
+						}
+						netflowRcvWindowSzBinBody__ := ""
+						netflowRcvWindowSzBinBody__, _ = sjson.Set(netflowRcvWindowSzBinBody__, "netflowRcvWindowSzBin.attributes.rn", netflowRcvWindowSzBinRn__)
+						if !child__.Description.IsNull() {
+							netflowRcvWindowSzBinBody__, _ = sjson.Set(netflowRcvWindowSzBinBody__, "netflowRcvWindowSzBin.attributes.descr", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !child__.High.IsNull() {
+							netflowRcvWindowSzBinBody__, _ = sjson.Set(netflowRcvWindowSzBinBody__, "netflowRcvWindowSzBin.attributes.hi", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !child__.Low.IsNull() {
+							netflowRcvWindowSzBinBody__, _ = sjson.Set(netflowRcvWindowSzBinBody__, "netflowRcvWindowSzBin.attributes.lo", "DME_UNSET_PROPERTY_MARKER")
+						}
+						netflowProfileBody_, _ = sjson.SetRaw(netflowProfileBody_, "netflowProfile.children.-1", netflowRcvWindowSzBinBody__)
+					}
+					for key__, child__ := range child_.TcpOptionHeaderLengthBins {
+						_ = child__
+						netflowTcpOptHdrLenBinRn__ := child__.getRn(key__)
+						netflowTcpOptHdrLenBinDn__ := netflowProfileDn_ + "/" + netflowTcpOptHdrLenBinRn__
+						_ = netflowTcpOptHdrLenBinDn__
+						if !existed(netflowTcpOptHdrLenBinDn__) {
+							netflowProfileBody_, _ = sjson.Set(netflowProfileBody_, "netflowProfile.children.-1.netflowTcpOptHdrLenBin.attributes", map[string]interface{}{"rn": netflowTcpOptHdrLenBinRn__, "status": "deleted"})
+							continue
+						}
+						netflowTcpOptHdrLenBinBody__ := ""
+						netflowTcpOptHdrLenBinBody__, _ = sjson.Set(netflowTcpOptHdrLenBinBody__, "netflowTcpOptHdrLenBin.attributes.rn", netflowTcpOptHdrLenBinRn__)
+						if !child__.Description.IsNull() {
+							netflowTcpOptHdrLenBinBody__, _ = sjson.Set(netflowTcpOptHdrLenBinBody__, "netflowTcpOptHdrLenBin.attributes.descr", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !child__.High.IsNull() {
+							netflowTcpOptHdrLenBinBody__, _ = sjson.Set(netflowTcpOptHdrLenBinBody__, "netflowTcpOptHdrLenBin.attributes.hi", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !child__.Low.IsNull() {
+							netflowTcpOptHdrLenBinBody__, _ = sjson.Set(netflowTcpOptHdrLenBinBody__, "netflowTcpOptHdrLenBin.attributes.lo", "DME_UNSET_PROPERTY_MARKER")
+						}
+						netflowProfileBody_, _ = sjson.SetRaw(netflowProfileBody_, "netflowProfile.children.-1", netflowTcpOptHdrLenBinBody__)
+					}
+					netflowInstBody, _ = sjson.SetRaw(netflowInstBody, "netflowInst.children.-1", netflowProfileBody_)
+				}
+				for key_, child_ := range child.ForwardInstanceTargets {
+					_ = child_
+					netflowFwdInstTargetRn_ := child_.getRn(key_)
+					netflowFwdInstTargetDn_ := netflowInstDn + "/" + netflowFwdInstTargetRn_
+					_ = netflowFwdInstTargetDn_
+					if !existed(netflowFwdInstTargetDn_) {
+						netflowInstBody, _ = sjson.Set(netflowInstBody, "netflowInst.children.-1.netflowFwdInstTarget.attributes", map[string]interface{}{"rn": netflowFwdInstTargetRn_, "status": "deleted"})
+						continue
+					}
+					netflowFwdInstTargetBody_ := ""
+					netflowFwdInstTargetBody_, _ = sjson.Set(netflowFwdInstTargetBody_, "netflowFwdInstTarget.attributes.rn", netflowFwdInstTargetRn_)
+					if !child_.CollectorId.IsNull() {
+						netflowFwdInstTargetBody_, _ = sjson.Set(netflowFwdInstTargetBody_, "netflowFwdInstTarget.attributes.collectorId", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.Direction.IsNull() {
+						netflowFwdInstTargetBody_, _ = sjson.Set(netflowFwdInstTargetBody_, "netflowFwdInstTarget.attributes.dir", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !child_.FilterType.IsNull() {
+						netflowFwdInstTargetBody_, _ = sjson.Set(netflowFwdInstTargetBody_, "netflowFwdInstTarget.attributes.fltType", "DME_UNSET_PROPERTY_MARKER")
+					}
+					for key__, child__ := range child_.Monitors {
+						_ = child__
+						netflowRsMonitorAttRn__ := child__.getRn(key__)
+						netflowRsMonitorAttDn__ := netflowFwdInstTargetDn_ + "/" + netflowRsMonitorAttRn__
+						_ = netflowRsMonitorAttDn__
+						if !existed(netflowRsMonitorAttDn__) {
+							netflowFwdInstTargetBody_, _ = sjson.Set(netflowFwdInstTargetBody_, "netflowFwdInstTarget.children.-1.netflowRsMonitorAtt.attributes", map[string]interface{}{"rn": netflowRsMonitorAttRn__, "status": "deleted"})
+							continue
+						}
+						netflowRsMonitorAttBody__ := ""
+						netflowRsMonitorAttBody__, _ = sjson.Set(netflowRsMonitorAttBody__, "netflowRsMonitorAtt.attributes.rn", netflowRsMonitorAttRn__)
+						if !child__.FlowDirection.IsNull() {
+							netflowRsMonitorAttBody__, _ = sjson.Set(netflowRsMonitorAttBody__, "netflowRsMonitorAtt.attributes.flowDirection", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !child__.Protocol.IsNull() {
+							netflowRsMonitorAttBody__, _ = sjson.Set(netflowRsMonitorAttBody__, "netflowRsMonitorAtt.attributes.protocol", "DME_UNSET_PROPERTY_MARKER")
+						}
+						netflowFwdInstTargetBody_, _ = sjson.SetRaw(netflowFwdInstTargetBody_, "netflowFwdInstTarget.children.-1", netflowRsMonitorAttBody__)
+					}
+					if !(child_.ProfileTargetDn.IsNull()) {
+						netflowRsProfAttRn__ := "rsprofAtt"
+						netflowRsProfAttDn__ := netflowFwdInstTargetDn_ + "/" + netflowRsProfAttRn__
+						_ = netflowRsProfAttDn__
+						if !existed(netflowRsProfAttDn__) {
+							netflowFwdInstTargetBody_, _ = sjson.Set(netflowFwdInstTargetBody_, "netflowFwdInstTarget.children.-1.netflowRsProfAtt.attributes", map[string]interface{}{"rn": netflowRsProfAttRn__, "status": "deleted"})
+						} else {
+							netflowRsProfAttBody__ := ""
+							if !child_.ProfileTargetDn.IsNull() {
+								netflowRsProfAttBody__, _ = sjson.Set(netflowRsProfAttBody__, "netflowRsProfAtt.attributes.tDn", "DME_UNSET_PROPERTY_MARKER")
+							}
+							if netflowRsProfAttBody__ != "" {
+								netflowRsProfAttBody__, _ = sjson.Set(netflowRsProfAttBody__, "netflowRsProfAtt.attributes.rn", netflowRsProfAttRn__)
+								netflowFwdInstTargetBody_, _ = sjson.SetRaw(netflowFwdInstTargetBody_, "netflowFwdInstTarget.children.-1", netflowRsProfAttBody__)
+							}
+						}
+					}
+					netflowInstBody, _ = sjson.SetRaw(netflowInstBody, "netflowInst.children.-1", netflowFwdInstTargetBody_)
+				}
+				netflowNetflowBody, _ = sjson.SetRaw(netflowNetflowBody, "netflowNetflow.children.-1", netflowInstBody)
+			}
+			if netflowNetflowBody != "" {
+				netflowNetflowBody, _ = sjson.Set(netflowNetflowBody, "netflowNetflow.attributes.rn", netflowNetflowRn)
+				body, _ = sjson.SetRaw(body, "analyticsHwTelemetry.children.-1", netflowNetflowBody)
+			}
+		}
+	}
 
 	return nxos.Body{Str: body}
 }
@@ -738,6 +2459,200 @@ func (data HardwareTelemetry) toBodyWithDeletes(ctx context.Context, state Hardw
 				deleteBody, _ = sjson.Set(deleteBody, "sflowSflowFsDataSource.attributes.status", "deleted")
 				deletePath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "sflowSflow")+".children", "sflowInst") + ".children"
 				body.Str, _ = sjson.SetRaw(body.Str, deletePath+".-1", deleteBody)
+			}
+		}
+		for stateKey := range state.NetflowInstances {
+			if _, found := data.NetflowInstances[stateKey]; !found {
+				stateChild := state.NetflowInstances[stateKey]
+				deleteBody := ""
+				deleteBody, _ = sjson.Set(deleteBody, "netflowInst.attributes.rn", stateChild.getRn(stateKey))
+				deleteBody, _ = sjson.Set(deleteBody, "netflowInst.attributes.status", "deleted")
+				deletePath := helpers.EnsureChildPath(&body.Str, bodyPath, "netflowNetflow") + ".children"
+				body.Str, _ = sjson.SetRaw(body.Str, deletePath+".-1", deleteBody)
+			}
+		}
+		for di := range state.NetflowInstances {
+			if _, found := data.NetflowInstances[di]; !found {
+				continue
+			}
+			stateItemdi := state.NetflowInstances[di]
+			planItemdi := data.NetflowInstances[di]
+			matchBodyPathdi := ""
+			for mi, mv := range gjson.Get(body.Str, helpers.FindChildPath(body.Str, bodyPath, "netflowNetflow")+".children").Array() {
+				if mv.Get("netflowInst.attributes.mode").String() == di {
+					matchBodyPathdi = helpers.FindChildPath(body.Str, bodyPath, "netflowNetflow") + ".children" + "." + strconv.Itoa(mi) + ".netflowInst.children"
+					break
+				}
+			}
+			if matchBodyPathdi == "" {
+				continue
+			}
+			for stateChildKey := range stateItemdi.Records {
+				if _, found := planItemdi.Records[stateChildKey]; !found {
+					stateChild := stateItemdi.Records[stateChildKey]
+					deleteBody := ""
+					deleteBody, _ = sjson.Set(deleteBody, "netflowRecordP.attributes.rn", stateChild.getRn(stateChildKey))
+					deleteBody, _ = sjson.Set(deleteBody, "netflowRecordP.attributes.status", "deleted")
+					body.Str, _ = sjson.SetRaw(body.Str, matchBodyPathdi+".-1", deleteBody)
+				}
+			}
+			for stateChildKey := range stateItemdi.Exporters {
+				if _, found := planItemdi.Exporters[stateChildKey]; !found {
+					stateChild := stateItemdi.Exporters[stateChildKey]
+					deleteBody := ""
+					deleteBody, _ = sjson.Set(deleteBody, "netflowCollector.attributes.rn", stateChild.getRn(stateChildKey))
+					deleteBody, _ = sjson.Set(deleteBody, "netflowCollector.attributes.status", "deleted")
+					body.Str, _ = sjson.SetRaw(body.Str, matchBodyPathdi+".-1", deleteBody)
+				}
+			}
+			for stateChildKey := range stateItemdi.Monitors {
+				if _, found := planItemdi.Monitors[stateChildKey]; !found {
+					stateChild := stateItemdi.Monitors[stateChildKey]
+					deleteBody := ""
+					deleteBody, _ = sjson.Set(deleteBody, "netflowMonitor.attributes.rn", stateChild.getRn(stateChildKey))
+					deleteBody, _ = sjson.Set(deleteBody, "netflowMonitor.attributes.status", "deleted")
+					body.Str, _ = sjson.SetRaw(body.Str, matchBodyPathdi+".-1", deleteBody)
+				}
+			}
+			for di_ := range stateItemdi.Monitors {
+				if _, found := planItemdi.Monitors[di_]; !found {
+					continue
+				}
+				stateItemdi_ := stateItemdi.Monitors[di_]
+				planItemdi_ := planItemdi.Monitors[di_]
+				matchBodyPathdi_ := ""
+				for mi, mv := range gjson.Get(body.Str, matchBodyPathdi).Array() {
+					if mv.Get("netflowMonitor.attributes.name").String() == di_ {
+						matchBodyPathdi_ = matchBodyPathdi + "." + strconv.Itoa(mi) + ".netflowMonitor.children"
+						break
+					}
+				}
+				if matchBodyPathdi_ == "" {
+					continue
+				}
+				for stateChildKey := range stateItemdi_.CollectorBuckets {
+					if _, found := planItemdi_.CollectorBuckets[stateChildKey]; !found {
+						stateChild := stateItemdi_.CollectorBuckets[stateChildKey]
+						deleteBody := ""
+						deleteBody, _ = sjson.Set(deleteBody, "netflowCollectorBucket.attributes.rn", stateChild.getRn(stateChildKey))
+						deleteBody, _ = sjson.Set(deleteBody, "netflowCollectorBucket.attributes.status", "deleted")
+						body.Str, _ = sjson.SetRaw(body.Str, matchBodyPathdi_+".-1", deleteBody)
+					}
+				}
+				for di__ := range stateItemdi_.CollectorBuckets {
+					if _, found := planItemdi_.CollectorBuckets[di__]; !found {
+						continue
+					}
+					stateItemdi__ := stateItemdi_.CollectorBuckets[di__]
+					planItemdi__ := planItemdi_.CollectorBuckets[di__]
+					matchBodyPathdi__ := ""
+					for mi, mv := range gjson.Get(body.Str, matchBodyPathdi_).Array() {
+						if mv.Get("netflowCollectorBucket.attributes.id").String() == di__ {
+							matchBodyPathdi__ = matchBodyPathdi_ + "." + strconv.Itoa(mi) + ".netflowCollectorBucket.children"
+							break
+						}
+					}
+					if matchBodyPathdi__ == "" {
+						continue
+					}
+					for stateChildKey := range stateItemdi__.Exporters {
+						if _, found := planItemdi__.Exporters[stateChildKey]; !found {
+							stateChild := stateItemdi__.Exporters[stateChildKey]
+							deleteBody := ""
+							deleteBody, _ = sjson.Set(deleteBody, "netflowRsCollectorAtt.attributes.rn", stateChild.getRn(stateChildKey))
+							deleteBody, _ = sjson.Set(deleteBody, "netflowRsCollectorAtt.attributes.status", "deleted")
+							body.Str, _ = sjson.SetRaw(body.Str, matchBodyPathdi__+".-1", deleteBody)
+						}
+					}
+				}
+			}
+			for stateChildKey := range stateItemdi.Profiles {
+				if _, found := planItemdi.Profiles[stateChildKey]; !found {
+					stateChild := stateItemdi.Profiles[stateChildKey]
+					deleteBody := ""
+					deleteBody, _ = sjson.Set(deleteBody, "netflowProfile.attributes.rn", stateChild.getRn(stateChildKey))
+					deleteBody, _ = sjson.Set(deleteBody, "netflowProfile.attributes.status", "deleted")
+					body.Str, _ = sjson.SetRaw(body.Str, matchBodyPathdi+".-1", deleteBody)
+				}
+			}
+			for di_ := range stateItemdi.Profiles {
+				if _, found := planItemdi.Profiles[di_]; !found {
+					continue
+				}
+				stateItemdi_ := stateItemdi.Profiles[di_]
+				planItemdi_ := planItemdi.Profiles[di_]
+				matchBodyPathdi_ := ""
+				for mi, mv := range gjson.Get(body.Str, matchBodyPathdi).Array() {
+					if mv.Get("netflowProfile.attributes.name").String() == di_ {
+						matchBodyPathdi_ = matchBodyPathdi + "." + strconv.Itoa(mi) + ".netflowProfile.children"
+						break
+					}
+				}
+				if matchBodyPathdi_ == "" {
+					continue
+				}
+				for stateChildKey := range stateItemdi_.PayloadLengthBins {
+					if _, found := planItemdi_.PayloadLengthBins[stateChildKey]; !found {
+						stateChild := stateItemdi_.PayloadLengthBins[stateChildKey]
+						deleteBody := ""
+						deleteBody, _ = sjson.Set(deleteBody, "netflowPayloadLenBin.attributes.rn", stateChild.getRn(stateChildKey))
+						deleteBody, _ = sjson.Set(deleteBody, "netflowPayloadLenBin.attributes.status", "deleted")
+						body.Str, _ = sjson.SetRaw(body.Str, matchBodyPathdi_+".-1", deleteBody)
+					}
+				}
+				for stateChildKey := range stateItemdi_.ReceiveWindowSizeBins {
+					if _, found := planItemdi_.ReceiveWindowSizeBins[stateChildKey]; !found {
+						stateChild := stateItemdi_.ReceiveWindowSizeBins[stateChildKey]
+						deleteBody := ""
+						deleteBody, _ = sjson.Set(deleteBody, "netflowRcvWindowSzBin.attributes.rn", stateChild.getRn(stateChildKey))
+						deleteBody, _ = sjson.Set(deleteBody, "netflowRcvWindowSzBin.attributes.status", "deleted")
+						body.Str, _ = sjson.SetRaw(body.Str, matchBodyPathdi_+".-1", deleteBody)
+					}
+				}
+				for stateChildKey := range stateItemdi_.TcpOptionHeaderLengthBins {
+					if _, found := planItemdi_.TcpOptionHeaderLengthBins[stateChildKey]; !found {
+						stateChild := stateItemdi_.TcpOptionHeaderLengthBins[stateChildKey]
+						deleteBody := ""
+						deleteBody, _ = sjson.Set(deleteBody, "netflowTcpOptHdrLenBin.attributes.rn", stateChild.getRn(stateChildKey))
+						deleteBody, _ = sjson.Set(deleteBody, "netflowTcpOptHdrLenBin.attributes.status", "deleted")
+						body.Str, _ = sjson.SetRaw(body.Str, matchBodyPathdi_+".-1", deleteBody)
+					}
+				}
+			}
+			for stateChildKey := range stateItemdi.ForwardInstanceTargets {
+				if _, found := planItemdi.ForwardInstanceTargets[stateChildKey]; !found {
+					stateChild := stateItemdi.ForwardInstanceTargets[stateChildKey]
+					deleteBody := ""
+					deleteBody, _ = sjson.Set(deleteBody, "netflowFwdInstTarget.attributes.rn", stateChild.getRn(stateChildKey))
+					deleteBody, _ = sjson.Set(deleteBody, "netflowFwdInstTarget.attributes.status", "deleted")
+					body.Str, _ = sjson.SetRaw(body.Str, matchBodyPathdi+".-1", deleteBody)
+				}
+			}
+			for di_ := range stateItemdi.ForwardInstanceTargets {
+				if _, found := planItemdi.ForwardInstanceTargets[di_]; !found {
+					continue
+				}
+				stateItemdi_ := stateItemdi.ForwardInstanceTargets[di_]
+				planItemdi_ := planItemdi.ForwardInstanceTargets[di_]
+				matchBodyPathdi_ := ""
+				for mi, mv := range gjson.Get(body.Str, matchBodyPathdi).Array() {
+					if mv.Get("netflowFwdInstTarget.attributes.id").String() == di_ {
+						matchBodyPathdi_ = matchBodyPathdi + "." + strconv.Itoa(mi) + ".netflowFwdInstTarget.children"
+						break
+					}
+				}
+				if matchBodyPathdi_ == "" {
+					continue
+				}
+				for stateChildKey := range stateItemdi_.Monitors {
+					if _, found := planItemdi_.Monitors[stateChildKey]; !found {
+						stateChild := stateItemdi_.Monitors[stateChildKey]
+						deleteBody := ""
+						deleteBody, _ = sjson.Set(deleteBody, "netflowRsMonitorAtt.attributes.rn", stateChild.getRn(stateChildKey))
+						deleteBody, _ = sjson.Set(deleteBody, "netflowRsMonitorAtt.attributes.status", "deleted")
+						body.Str, _ = sjson.SetRaw(body.Str, matchBodyPathdi_+".-1", deleteBody)
+					}
+				}
 			}
 		}
 	}
@@ -807,6 +2722,386 @@ func (data HardwareTelemetry) toBodyWithDeletes(ctx context.Context, state Hardw
 				stateChild := state.DataSources[key]
 				_ = stateChild
 				_ = configChild
+			}
+		}
+		if !state.NetflowRtpIpv4.IsNull() && config.NetflowRtpIpv4.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, bodyPath, "netflowNetflow")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"isRtpIpv4", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.NetflowRtpIpv6.IsNull() && config.NetflowRtpIpv6.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, bodyPath, "netflowNetflow")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"isRtpIpv6", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.NetflowRtpHistory.IsNull() && config.NetflowRtpHistory.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, bodyPath, "netflowNetflow")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"rtpHistory", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.NetflowRtpIpv4Acl.IsNull() && config.NetflowRtpIpv4Acl.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, bodyPath, "netflowNetflow")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"rtpIpv4Acl", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.NetflowRtpIpv6Acl.IsNull() && config.NetflowRtpIpv6Acl.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, bodyPath, "netflowNetflow")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"rtpIpv6Acl", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.NetflowRtpTimeout.IsNull() && config.NetflowRtpTimeout.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, bodyPath, "netflowNetflow")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"rtpTimeout", "DME_UNSET_PROPERTY_MARKER")
+		}
+		for key := range state.NetflowInstances {
+			if configChild, ok := config.NetflowInstances[key]; ok {
+				stateChild := state.NetflowInstances[key]
+				_ = stateChild
+				_ = configChild
+				listChildDn := data.getDn() + "/netflow" + "/" + stateChild.getRn(key)
+				_ = listChildDn
+				for mi, mv := range gjson.Get(body.Str, helpers.FindChildPath(body.Str, bodyPath, "netflowNetflow")+".children").Array() {
+					if mv.Get("netflowInst.attributes.mode").String() == key {
+						if !stateChild.AdminState.IsNull() && configChild.AdminState.IsNull() {
+							body.Str, _ = sjson.Set(body.Str, helpers.FindChildPath(body.Str, bodyPath, "netflowNetflow")+".children"+"."+strconv.Itoa(mi)+".netflowInst.attributes."+"adminSt", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !stateChild.CollectTunnelHeader.IsNull() && configChild.CollectTunnelHeader.IsNull() {
+							body.Str, _ = sjson.Set(body.Str, helpers.FindChildPath(body.Str, bodyPath, "netflowNetflow")+".children"+"."+strconv.Itoa(mi)+".netflowInst.attributes."+"collectTunnelHeader", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !stateChild.Control.IsNull() && configChild.Control.IsNull() {
+							body.Str, _ = sjson.Set(body.Str, helpers.FindChildPath(body.Str, bodyPath, "netflowNetflow")+".children"+"."+strconv.Itoa(mi)+".netflowInst.attributes."+"ctrl", "DME_UNSET_PROPERTY_MARKER")
+						}
+						if !stateChild.Timeout.IsNull() && configChild.Timeout.IsNull() {
+							body.Str, _ = sjson.Set(body.Str, helpers.FindChildPath(body.Str, bodyPath, "netflowNetflow")+".children"+"."+strconv.Itoa(mi)+".netflowInst.attributes."+"timeOut", "DME_UNSET_PROPERTY_MARKER")
+						}
+						break
+					}
+				}
+				{
+					listChildPath := ""
+					for mi, mv := range gjson.Get(body.Str, helpers.FindChildPath(body.Str, bodyPath, "netflowNetflow")+".children").Array() {
+						if mv.Get("netflowInst.attributes.mode").String() == key {
+							listChildPath = helpers.FindChildPath(body.Str, bodyPath, "netflowNetflow") + ".children" + "." + strconv.Itoa(mi) + ".netflowInst.children"
+							break
+						}
+					}
+					if listChildPath != "" {
+						for key := range stateChild.Records {
+							if configChild, ok := configChild.Records[key]; ok {
+								stateChild := stateChild.Records[key]
+								_ = stateChild
+								_ = configChild
+								for mi, mv := range gjson.Get(body.Str, listChildPath).Array() {
+									if mv.Get("netflowRecordP.attributes.name").String() == key {
+										if !stateChild.Collect.IsNull() && configChild.Collect.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowRecordP.attributes."+"collect", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.Description.IsNull() && configChild.Description.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowRecordP.attributes."+"descr", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.Match.IsNull() && configChild.Match.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowRecordP.attributes."+"match", "DME_UNSET_PROPERTY_MARKER")
+										}
+										break
+									}
+								}
+							}
+						}
+						for key := range stateChild.Exporters {
+							if configChild, ok := configChild.Exporters[key]; ok {
+								stateChild := stateChild.Exporters[key]
+								_ = stateChild
+								_ = configChild
+								for mi, mv := range gjson.Get(body.Str, listChildPath).Array() {
+									if mv.Get("netflowCollector.attributes.name").String() == key {
+										if !stateChild.Description.IsNull() && configChild.Description.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowCollector.attributes."+"descr", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.Dscp.IsNull() && configChild.Dscp.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowCollector.attributes."+"dscp", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.DestinationAddress.IsNull() && configChild.DestinationAddress.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowCollector.attributes."+"dstAddr", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.DestinationPort.IsNull() && configChild.DestinationPort.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowCollector.attributes."+"dstPort", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.InterfaceTableTimeout.IsNull() && configChild.InterfaceTableTimeout.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowCollector.attributes."+"interfaceTimeout", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.SourceAddress.IsNull() && configChild.SourceAddress.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowCollector.attributes."+"srcAddr", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.SourceInterface.IsNull() && configChild.SourceInterface.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowCollector.attributes."+"srcIf", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.ExporterStatsTimeout.IsNull() && configChild.ExporterStatsTimeout.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowCollector.attributes."+"statsTimeout", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.TemplateDataTimeout.IsNull() && configChild.TemplateDataTimeout.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowCollector.attributes."+"templateTimeout", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.Version.IsNull() && configChild.Version.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowCollector.attributes."+"ver", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.VrfName.IsNull() && configChild.VrfName.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowCollector.attributes."+"vrfName", "DME_UNSET_PROPERTY_MARKER")
+										}
+										break
+									}
+								}
+							}
+						}
+						for key := range stateChild.Monitors {
+							if configChild, ok := configChild.Monitors[key]; ok {
+								stateChild := stateChild.Monitors[key]
+								_ = stateChild
+								_ = configChild
+								listChildDn_ := listChildDn + "/" + stateChild.getRn(key)
+								_ = listChildDn_
+								for mi, mv := range gjson.Get(body.Str, listChildPath).Array() {
+									if mv.Get("netflowMonitor.attributes.name").String() == key {
+										if !stateChild.Description.IsNull() && configChild.Description.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowMonitor.attributes."+"descr", "DME_UNSET_PROPERTY_MARKER")
+										}
+										break
+									}
+								}
+								{
+									listChildPath_ := ""
+									for mi, mv := range gjson.Get(body.Str, listChildPath).Array() {
+										if mv.Get("netflowMonitor.attributes.name").String() == key {
+											listChildPath_ = listChildPath + "." + strconv.Itoa(mi) + ".netflowMonitor.children"
+											break
+										}
+									}
+									if listChildPath_ != "" {
+										if deleteEmptied != nil && !(stateChild.RecordTargetDn.IsNull()) && (configChild.RecordTargetDn.IsNull()) && deleteEmptied(listChildDn_+"/rsrecordPAtt") {
+											deletePath := helpers.EnsureChildPath(&body.Str, listChildPath_, "netflowRsRecordPAtt")
+											body.Str, _ = sjson.Delete(body.Str, deletePath+".children")
+											body.Str, _ = sjson.SetRaw(body.Str, deletePath+".attributes", `{"status":"deleted"}`)
+										} else {
+											if !stateChild.RecordTargetDn.IsNull() && configChild.RecordTargetDn.IsNull() {
+												unsetPath := helpers.EnsureChildPath(&body.Str, listChildPath_, "netflowRsRecordPAtt")
+												body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"tDn", "DME_UNSET_PROPERTY_MARKER")
+											}
+										}
+										for key := range stateChild.CollectorBuckets {
+											if configChild, ok := configChild.CollectorBuckets[key]; ok {
+												stateChild := stateChild.CollectorBuckets[key]
+												_ = stateChild
+												_ = configChild
+												listChildDn__ := listChildDn_ + "/" + stateChild.getRn(key)
+												_ = listChildDn__
+												for mi, mv := range gjson.Get(body.Str, listChildPath_).Array() {
+													if mv.Get("netflowCollectorBucket.attributes.id").String() == key {
+														if !stateChild.Description.IsNull() && configChild.Description.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowCollectorBucket.attributes."+"descr", "DME_UNSET_PROPERTY_MARKER")
+														}
+														if !stateChild.HashHigh.IsNull() && configChild.HashHigh.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowCollectorBucket.attributes."+"hashHi", "DME_UNSET_PROPERTY_MARKER")
+														}
+														if !stateChild.HashLow.IsNull() && configChild.HashLow.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowCollectorBucket.attributes."+"hashLo", "DME_UNSET_PROPERTY_MARKER")
+														}
+														break
+													}
+												}
+												{
+													listChildPath__ := ""
+													for mi, mv := range gjson.Get(body.Str, listChildPath_).Array() {
+														if mv.Get("netflowCollectorBucket.attributes.id").String() == key {
+															listChildPath__ = listChildPath_ + "." + strconv.Itoa(mi) + ".netflowCollectorBucket.children"
+															break
+														}
+													}
+													if listChildPath__ != "" {
+														for key := range stateChild.Exporters {
+															if configChild, ok := configChild.Exporters[key]; ok {
+																stateChild := stateChild.Exporters[key]
+																_ = stateChild
+																_ = configChild
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+						for key := range stateChild.Profiles {
+							if configChild, ok := configChild.Profiles[key]; ok {
+								stateChild := stateChild.Profiles[key]
+								_ = stateChild
+								_ = configChild
+								listChildDn_ := listChildDn + "/" + stateChild.getRn(key)
+								_ = listChildDn_
+								for mi, mv := range gjson.Get(body.Str, listChildPath).Array() {
+									if mv.Get("netflowProfile.attributes.name").String() == key {
+										if !stateChild.BurstIntervalShift.IsNull() && configChild.BurstIntervalShift.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowProfile.attributes."+"burstIntvlShift", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.CollectInterval.IsNull() && configChild.CollectInterval.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowProfile.attributes."+"collectIntvl", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.Description.IsNull() && configChild.Description.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowProfile.attributes."+"descr", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.IpPacketIdShift.IsNull() && configChild.IpPacketIdShift.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowProfile.attributes."+"ipPktIdShift", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.Mtu.IsNull() && configChild.Mtu.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowProfile.attributes."+"mtu", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.SequenceNumberGuessThresholdHigh.IsNull() && configChild.SequenceNumberGuessThresholdHigh.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowProfile.attributes."+"seqNumGuessThreshHi", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.SequenceNumberGuessThresholdLow.IsNull() && configChild.SequenceNumberGuessThresholdLow.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowProfile.attributes."+"seqNumGuessThreshLo", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.SourcePort.IsNull() && configChild.SourcePort.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowProfile.attributes."+"srcPort", "DME_UNSET_PROPERTY_MARKER")
+										}
+										break
+									}
+								}
+								{
+									listChildPath_ := ""
+									for mi, mv := range gjson.Get(body.Str, listChildPath).Array() {
+										if mv.Get("netflowProfile.attributes.name").String() == key {
+											listChildPath_ = listChildPath + "." + strconv.Itoa(mi) + ".netflowProfile.children"
+											break
+										}
+									}
+									if listChildPath_ != "" {
+										for key := range stateChild.PayloadLengthBins {
+											if configChild, ok := configChild.PayloadLengthBins[key]; ok {
+												stateChild := stateChild.PayloadLengthBins[key]
+												_ = stateChild
+												_ = configChild
+												for mi, mv := range gjson.Get(body.Str, listChildPath_).Array() {
+													if mv.Get("netflowPayloadLenBin.attributes.id").String() == key {
+														if !stateChild.Description.IsNull() && configChild.Description.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowPayloadLenBin.attributes."+"descr", "DME_UNSET_PROPERTY_MARKER")
+														}
+														if !stateChild.High.IsNull() && configChild.High.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowPayloadLenBin.attributes."+"hi", "DME_UNSET_PROPERTY_MARKER")
+														}
+														if !stateChild.Low.IsNull() && configChild.Low.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowPayloadLenBin.attributes."+"lo", "DME_UNSET_PROPERTY_MARKER")
+														}
+														break
+													}
+												}
+											}
+										}
+										for key := range stateChild.ReceiveWindowSizeBins {
+											if configChild, ok := configChild.ReceiveWindowSizeBins[key]; ok {
+												stateChild := stateChild.ReceiveWindowSizeBins[key]
+												_ = stateChild
+												_ = configChild
+												for mi, mv := range gjson.Get(body.Str, listChildPath_).Array() {
+													if mv.Get("netflowRcvWindowSzBin.attributes.id").String() == key {
+														if !stateChild.Description.IsNull() && configChild.Description.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowRcvWindowSzBin.attributes."+"descr", "DME_UNSET_PROPERTY_MARKER")
+														}
+														if !stateChild.High.IsNull() && configChild.High.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowRcvWindowSzBin.attributes."+"hi", "DME_UNSET_PROPERTY_MARKER")
+														}
+														if !stateChild.Low.IsNull() && configChild.Low.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowRcvWindowSzBin.attributes."+"lo", "DME_UNSET_PROPERTY_MARKER")
+														}
+														break
+													}
+												}
+											}
+										}
+										for key := range stateChild.TcpOptionHeaderLengthBins {
+											if configChild, ok := configChild.TcpOptionHeaderLengthBins[key]; ok {
+												stateChild := stateChild.TcpOptionHeaderLengthBins[key]
+												_ = stateChild
+												_ = configChild
+												for mi, mv := range gjson.Get(body.Str, listChildPath_).Array() {
+													if mv.Get("netflowTcpOptHdrLenBin.attributes.id").String() == key {
+														if !stateChild.Description.IsNull() && configChild.Description.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowTcpOptHdrLenBin.attributes."+"descr", "DME_UNSET_PROPERTY_MARKER")
+														}
+														if !stateChild.High.IsNull() && configChild.High.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowTcpOptHdrLenBin.attributes."+"hi", "DME_UNSET_PROPERTY_MARKER")
+														}
+														if !stateChild.Low.IsNull() && configChild.Low.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowTcpOptHdrLenBin.attributes."+"lo", "DME_UNSET_PROPERTY_MARKER")
+														}
+														break
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+						for key := range stateChild.ForwardInstanceTargets {
+							if configChild, ok := configChild.ForwardInstanceTargets[key]; ok {
+								stateChild := stateChild.ForwardInstanceTargets[key]
+								_ = stateChild
+								_ = configChild
+								listChildDn_ := listChildDn + "/" + stateChild.getRn(key)
+								_ = listChildDn_
+								for mi, mv := range gjson.Get(body.Str, listChildPath).Array() {
+									if mv.Get("netflowFwdInstTarget.attributes.id").String() == key {
+										if !stateChild.CollectorId.IsNull() && configChild.CollectorId.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowFwdInstTarget.attributes."+"collectorId", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.Direction.IsNull() && configChild.Direction.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowFwdInstTarget.attributes."+"dir", "DME_UNSET_PROPERTY_MARKER")
+										}
+										if !stateChild.FilterType.IsNull() && configChild.FilterType.IsNull() {
+											body.Str, _ = sjson.Set(body.Str, listChildPath+"."+strconv.Itoa(mi)+".netflowFwdInstTarget.attributes."+"fltType", "DME_UNSET_PROPERTY_MARKER")
+										}
+										break
+									}
+								}
+								{
+									listChildPath_ := ""
+									for mi, mv := range gjson.Get(body.Str, listChildPath).Array() {
+										if mv.Get("netflowFwdInstTarget.attributes.id").String() == key {
+											listChildPath_ = listChildPath + "." + strconv.Itoa(mi) + ".netflowFwdInstTarget.children"
+											break
+										}
+									}
+									if listChildPath_ != "" {
+										for key := range stateChild.Monitors {
+											if configChild, ok := configChild.Monitors[key]; ok {
+												stateChild := stateChild.Monitors[key]
+												_ = stateChild
+												_ = configChild
+												for mi, mv := range gjson.Get(body.Str, listChildPath_).Array() {
+													if mv.Get("netflowRsMonitorAtt.attributes.tDn").String() == key {
+														if !stateChild.FlowDirection.IsNull() && configChild.FlowDirection.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowRsMonitorAtt.attributes."+"flowDirection", "DME_UNSET_PROPERTY_MARKER")
+														}
+														if !stateChild.Protocol.IsNull() && configChild.Protocol.IsNull() {
+															body.Str, _ = sjson.Set(body.Str, listChildPath_+"."+strconv.Itoa(mi)+".netflowRsMonitorAtt.attributes."+"protocol", "DME_UNSET_PROPERTY_MARKER")
+														}
+														break
+													}
+												}
+											}
+										}
+										if deleteEmptied != nil && !(stateChild.ProfileTargetDn.IsNull()) && (configChild.ProfileTargetDn.IsNull()) && deleteEmptied(listChildDn_+"/rsprofAtt") {
+											deletePath := helpers.EnsureChildPath(&body.Str, listChildPath_, "netflowRsProfAtt")
+											body.Str, _ = sjson.Delete(body.Str, deletePath+".children")
+											body.Str, _ = sjson.SetRaw(body.Str, deletePath+".attributes", `{"status":"deleted"}`)
+										} else {
+											if !stateChild.ProfileTargetDn.IsNull() && configChild.ProfileTargetDn.IsNull() {
+												unsetPath := helpers.EnsureChildPath(&body.Str, listChildPath_, "netflowRsProfAtt")
+												body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"tDn", "DME_UNSET_PROPERTY_MARKER")
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 	}

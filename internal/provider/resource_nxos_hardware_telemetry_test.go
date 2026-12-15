@@ -22,6 +22,7 @@ package provider
 // Section below is generated&owned by "gen/generator.go". //template:begin imports
 import (
 	"fmt"
+	"os"
 	"testing"
 
 	goversion "github.com/hashicorp/go-version"
@@ -48,6 +49,60 @@ func TestAccHardwareTelemetryResource(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "sflow_receiver_max_datagram_size", "1400"))
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "sflow_receiver_port", "2055"))
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "receivers.management;10.92.198.113.source_address", "10.0.0.1"))
+	if os.Getenv("FEATURE_NETFLOW") != "" {
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_rtp_ipv4", "true"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_rtp_ipv6", "true"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_rtp_history", "2000"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_rtp_ipv4_acl", "RTP_ACL_V4"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_rtp_ipv6_acl", "RTP_ACL_V6"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_rtp_timeout", "10"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.admin_state", "enabled"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.collect_tunnel_header", "true"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.control", "stateful-ha"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.timeout", "60"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.records.RECORD1.collect", "count-bytes"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.records.RECORD1.description", "ipv4flow"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.records.RECORD1.match", "src-ipv4"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.description", "exportversion9"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.dscp", "46"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.destination_address", "10.1.1.1"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.destination_port", "5641"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.interface_table_timeout", "600"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.source_address", "10.1.1.2"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.source_interface", "lo0"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.exporter_stats_timeout", "600"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.template_data_timeout", "300"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.version", "v9"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.vrf_name", "management"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.monitors.MONITOR1.description", "IPv4Monitor"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.monitors.MONITOR1.record_target_dn", "sys/hwtelemetry/netflow/inst-netflow/recordp-[RECORD1]"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.monitors.MONITOR1.collector_buckets.1.description", "My bucket"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.monitors.MONITOR1.collector_buckets.1.hash_high", "4294967295"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.monitors.MONITOR1.collector_buckets.1.hash_low", "0"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.burst_interval_shift", "10"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.collect_interval", "200"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.description", "My profile"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.ip_packet_id_shift", "10"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.mtu", "9000"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.sequence_number_guess_threshold_high", "100"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.sequence_number_guess_threshold_low", "50"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.source_port", "10000"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.payload_length_bins.1.description", "My payload bin"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.payload_length_bins.1.high", "200"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.payload_length_bins.1.low", "100"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.receive_window_size_bins.1.description", "My window bin"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.receive_window_size_bins.1.high", "2000"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.receive_window_size_bins.1.low", "1000"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.tcp_option_header_length_bins.1.description", "My TCP option bin"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.tcp_option_header_length_bins.1.high", "10"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.tcp_option_header_length_bins.1.low", "5"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.collector_id", "1"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.direction", "in"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.filter_type", "ipv4"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.monitors.sys/hwtelemetry/netflow/inst-netflow/monitor-[MONITOR1].flow_direction", "in"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.monitors.sys/hwtelemetry/netflow/inst-netflow/monitor-[MONITOR1].protocol", "ipv4"))
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.profile_target_dn", "sys/hwtelemetry/netflow/inst-netflow/prof-[PROFILE1]"))
+	}
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "sflow_admin_state", "enabled"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "sflow_agent_address", "172.24.141.69"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "sflow_counter_poll_interval", "30"))
@@ -57,6 +112,60 @@ func TestAccHardwareTelemetryResource(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "sflow_receiver_max_datagram_size", "1400"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "sflow_receiver_port", "2055"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "receivers.management;10.92.198.113.source_address", "10.0.0.1"))
+	if os.Getenv("FEATURE_NETFLOW") != "" {
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_rtp_ipv4", "true"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_rtp_ipv6", "true"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_rtp_history", "2000"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_rtp_ipv4_acl", "RTP_ACL_V4"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_rtp_ipv6_acl", "RTP_ACL_V6"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_rtp_timeout", "10"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.admin_state", "enabled"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.collect_tunnel_header", "true"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.control", "stateful-ha"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.timeout", "60"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.records.RECORD1.collect", "count-bytes"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.records.RECORD1.description", "ipv4flow"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.records.RECORD1.match", "src-ipv4"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.description", "exportversion9"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.dscp", "46"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.destination_address", "10.1.1.1"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.destination_port", "5641"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.interface_table_timeout", "600"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.source_address", "10.1.1.2"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.source_interface", "lo0"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.exporter_stats_timeout", "600"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.template_data_timeout", "300"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.version", "v9"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.exporters.EXPORTER1.vrf_name", "management"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.monitors.MONITOR1.description", "IPv4Monitor"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.monitors.MONITOR1.record_target_dn", "sys/hwtelemetry/netflow/inst-netflow/recordp-[RECORD1]"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.monitors.MONITOR1.collector_buckets.1.description", "My bucket"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.monitors.MONITOR1.collector_buckets.1.hash_high", "4294967295"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.monitors.MONITOR1.collector_buckets.1.hash_low", "0"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.burst_interval_shift", "10"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.collect_interval", "200"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.description", "My profile"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.ip_packet_id_shift", "10"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.mtu", "9000"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.sequence_number_guess_threshold_high", "100"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.sequence_number_guess_threshold_low", "50"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.source_port", "10000"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.payload_length_bins.1.description", "My payload bin"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.payload_length_bins.1.high", "200"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.payload_length_bins.1.low", "100"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.receive_window_size_bins.1.description", "My window bin"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.receive_window_size_bins.1.high", "2000"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.receive_window_size_bins.1.low", "1000"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.tcp_option_header_length_bins.1.description", "My TCP option bin"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.tcp_option_header_length_bins.1.high", "10"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.profiles.PROFILE1.tcp_option_header_length_bins.1.low", "5"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.collector_id", "1"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.direction", "in"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.filter_type", "ipv4"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.monitors.sys/hwtelemetry/netflow/inst-netflow/monitor-[MONITOR1].flow_direction", "in"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.monitors.sys/hwtelemetry/netflow/inst-netflow/monitor-[MONITOR1].protocol", "ipv4"))
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_hardware_telemetry.test", "netflow_instances.netflow.forward_instance_targets.436207616.profile_target_dn", "sys/hwtelemetry/netflow/inst-netflow/prof-[PROFILE1]"))
+	}
 	var tfVersion *goversion.Version
 	steps := []resource.TestStep{
 		{
@@ -166,6 +275,108 @@ func testAccHardwareTelemetryResourceConfig_all() string {
 	config += `		"eth1/10" = {` + "\n"
 	config += `		}` + "\n"
 	config += `	}` + "\n"
+	if os.Getenv("FEATURE_NETFLOW") != "" {
+		config += `	netflow_rtp_ipv4 = true` + "\n"
+		config += `	netflow_rtp_ipv6 = true` + "\n"
+		config += `	netflow_rtp_history = 2000` + "\n"
+		config += `	netflow_rtp_ipv4_acl = "RTP_ACL_V4"` + "\n"
+		config += `	netflow_rtp_ipv6_acl = "RTP_ACL_V6"` + "\n"
+		config += `	netflow_rtp_timeout = 10` + "\n"
+		config += `	netflow_instances = {` + "\n"
+		config += `		"netflow" = {` + "\n"
+		config += `			admin_state = "enabled"` + "\n"
+		config += `			collect_tunnel_header = true` + "\n"
+		config += `			control = "stateful-ha"` + "\n"
+		config += `			timeout = 60` + "\n"
+		config += `			records = {` + "\n"
+		config += `				"RECORD1" = {` + "\n"
+		config += `					collect = "count-bytes"` + "\n"
+		config += `					description = "ipv4flow"` + "\n"
+		config += `					match = "src-ipv4"` + "\n"
+		config += `				}` + "\n"
+		config += `			}` + "\n"
+		config += `			exporters = {` + "\n"
+		config += `				"EXPORTER1" = {` + "\n"
+		config += `					description = "exportversion9"` + "\n"
+		config += `					dscp = 46` + "\n"
+		config += `					destination_address = "10.1.1.1"` + "\n"
+		config += `					destination_port = 5641` + "\n"
+		config += `					interface_table_timeout = 600` + "\n"
+		config += `					source_address = "10.1.1.2"` + "\n"
+		config += `					source_interface = "lo0"` + "\n"
+		config += `					exporter_stats_timeout = 600` + "\n"
+		config += `					template_data_timeout = 300` + "\n"
+		config += `					version = "v9"` + "\n"
+		config += `					vrf_name = "management"` + "\n"
+		config += `				}` + "\n"
+		config += `			}` + "\n"
+		config += `			monitors = {` + "\n"
+		config += `				"MONITOR1" = {` + "\n"
+		config += `					description = "IPv4Monitor"` + "\n"
+		config += `					record_target_dn = "sys/hwtelemetry/netflow/inst-netflow/recordp-[RECORD1]"` + "\n"
+		config += `					collector_buckets = {` + "\n"
+		config += `						"1" = {` + "\n"
+		config += `							description = "My bucket"` + "\n"
+		config += `							hash_high = 4294967295` + "\n"
+		config += `							hash_low = 0` + "\n"
+		config += `							exporters = {` + "\n"
+		config += `								"sys/hwtelemetry/netflow/inst-netflow/collector-[EXPORTER1]" = {` + "\n"
+		config += `								}` + "\n"
+		config += `							}` + "\n"
+		config += `						}` + "\n"
+		config += `					}` + "\n"
+		config += `				}` + "\n"
+		config += `			}` + "\n"
+		config += `			profiles = {` + "\n"
+		config += `				"PROFILE1" = {` + "\n"
+		config += `					burst_interval_shift = 10` + "\n"
+		config += `					collect_interval = 200` + "\n"
+		config += `					description = "My profile"` + "\n"
+		config += `					ip_packet_id_shift = 10` + "\n"
+		config += `					mtu = 9000` + "\n"
+		config += `					sequence_number_guess_threshold_high = 100` + "\n"
+		config += `					sequence_number_guess_threshold_low = 50` + "\n"
+		config += `					source_port = 10000` + "\n"
+		config += `					payload_length_bins = {` + "\n"
+		config += `						"1" = {` + "\n"
+		config += `							description = "My payload bin"` + "\n"
+		config += `							high = 200` + "\n"
+		config += `							low = 100` + "\n"
+		config += `						}` + "\n"
+		config += `					}` + "\n"
+		config += `					receive_window_size_bins = {` + "\n"
+		config += `						"1" = {` + "\n"
+		config += `							description = "My window bin"` + "\n"
+		config += `							high = 2000` + "\n"
+		config += `							low = 1000` + "\n"
+		config += `						}` + "\n"
+		config += `					}` + "\n"
+		config += `					tcp_option_header_length_bins = {` + "\n"
+		config += `						"1" = {` + "\n"
+		config += `							description = "My TCP option bin"` + "\n"
+		config += `							high = 10` + "\n"
+		config += `							low = 5` + "\n"
+		config += `						}` + "\n"
+		config += `					}` + "\n"
+		config += `				}` + "\n"
+		config += `			}` + "\n"
+		config += `			forward_instance_targets = {` + "\n"
+		config += `				"436207616" = {` + "\n"
+		config += `					collector_id = 1` + "\n"
+		config += `					direction = "in"` + "\n"
+		config += `					filter_type = "ipv4"` + "\n"
+		config += `					monitors = {` + "\n"
+		config += `						"sys/hwtelemetry/netflow/inst-netflow/monitor-[MONITOR1]" = {` + "\n"
+		config += `							flow_direction = "in"` + "\n"
+		config += `							protocol = "ipv4"` + "\n"
+		config += `						}` + "\n"
+		config += `					}` + "\n"
+		config += `					profile_target_dn = "sys/hwtelemetry/netflow/inst-netflow/prof-[PROFILE1]"` + "\n"
+		config += `				}` + "\n"
+		config += `			}` + "\n"
+		config += `		}` + "\n"
+		config += `	}` + "\n"
+	}
 	config += `	depends_on = [nxos_dme.PreReq0, ]` + "\n"
 	config += `}` + "\n"
 	return config

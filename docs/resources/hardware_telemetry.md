@@ -3,12 +3,12 @@
 page_title: "nxos_hardware_telemetry (Resource)"
 subcategory: "Monitoring"
 description: |-
-  This resource can manage the hardware telemetry configuration on NX-OS devices, including sFlow.
+  This resource can manage the hardware telemetry configuration on NX-OS devices, including sFlow and NetFlow.
 ---
 
 # nxos_hardware_telemetry (Resource)
 
-This resource can manage the hardware telemetry configuration on NX-OS devices, including sFlow.
+This resource can manage the hardware telemetry configuration on NX-OS devices, including sFlow and NetFlow.
 
 ### API Documentation
 
@@ -18,6 +18,21 @@ This resource can manage the hardware telemetry configuration on NX-OS devices, 
 - [sflowTransport](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/sflow:Transport/)
 - [sflowReceiver](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/sflow:Receiver/)
 - [sflowSflowFsDataSource](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/sflow:SflowFsDataSource/)
+- [netflowNetflow](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:Netflow/)
+- [netflowInst](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:Inst/)
+- [netflowRecordP](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:RecordP/)
+- [netflowCollector](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:Collector/)
+- [netflowMonitor](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:Monitor/)
+- [netflowRsRecordPAtt](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:RsRecordPAtt/)
+- [netflowCollectorBucket](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:CollectorBucket/)
+- [netflowRsCollectorAtt](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:RsCollectorAtt/)
+- [netflowProfile](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:Profile/)
+- [netflowPayloadLenBin](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:PayloadLenBin/)
+- [netflowRcvWindowSzBin](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:RcvWindowSzBin/)
+- [netflowTcpOptHdrLenBin](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:TcpOptHdrLenBin/)
+- [netflowFwdInstTarget](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:FwdInstTarget/)
+- [netflowRsMonitorAtt](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:RsMonitorAtt/)
+- [netflowRsProfAtt](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Flow/netflow:RsProfAtt/)
 
 ## Example Usage
 
@@ -39,6 +54,105 @@ resource "nxos_hardware_telemetry" "example" {
   data_sources = {
     "eth1/10" = {}
   }
+  netflow_rtp_ipv4     = true
+  netflow_rtp_ipv6     = true
+  netflow_rtp_history  = 2000
+  netflow_rtp_ipv4_acl = "RTP_ACL_V4"
+  netflow_rtp_ipv6_acl = "RTP_ACL_V6"
+  netflow_rtp_timeout  = 10
+  netflow_instances = {
+    "netflow" = {
+      admin_state           = "enabled"
+      collect_tunnel_header = true
+      control               = "stateful-ha"
+      timeout               = 60
+      records = {
+        "RECORD1" = {
+          collect     = "count-bytes"
+          description = "ipv4flow"
+          match       = "src-ipv4"
+        }
+      }
+      exporters = {
+        "EXPORTER1" = {
+          description             = "exportversion9"
+          dscp                    = 46
+          destination_address     = "10.1.1.1"
+          destination_port        = 5641
+          interface_table_timeout = 600
+          source_address          = "10.1.1.2"
+          source_interface        = "lo0"
+          exporter_stats_timeout  = 600
+          template_data_timeout   = 300
+          version                 = "v9"
+          vrf_name                = "management"
+        }
+      }
+      monitors = {
+        "MONITOR1" = {
+          description      = "IPv4Monitor"
+          record_target_dn = "sys/hwtelemetry/netflow/inst-netflow/recordp-[RECORD1]"
+          collector_buckets = {
+            "1" = {
+              description = "My bucket"
+              hash_high   = 4294967295
+              hash_low    = 0
+              exporters = {
+                "sys/hwtelemetry/netflow/inst-netflow/collector-[EXPORTER1]" = {}
+              }
+            }
+          }
+        }
+      }
+      profiles = {
+        "PROFILE1" = {
+          burst_interval_shift                 = 10
+          collect_interval                     = 200
+          description                          = "My profile"
+          ip_packet_id_shift                   = 10
+          mtu                                  = 9000
+          sequence_number_guess_threshold_high = 100
+          sequence_number_guess_threshold_low  = 50
+          source_port                          = 10000
+          payload_length_bins = {
+            "1" = {
+              description = "My payload bin"
+              high        = 200
+              low         = 100
+            }
+          }
+          receive_window_size_bins = {
+            "1" = {
+              description = "My window bin"
+              high        = 2000
+              low         = 1000
+            }
+          }
+          tcp_option_header_length_bins = {
+            "1" = {
+              description = "My TCP option bin"
+              high        = 10
+              low         = 5
+            }
+          }
+        }
+      }
+      forward_instance_targets = {
+        "436207616" = {
+          collector_id = 1
+          direction    = "in"
+          filter_type  = "ipv4"
+          monitors = {
+            "sys/hwtelemetry/netflow/inst-netflow/monitor-[MONITOR1]" = {
+              flow_direction = "in"
+              protocol       = "ipv4"
+            }
+          }
+          profile_target_dn = "sys/hwtelemetry/netflow/inst-netflow/prof-[PROFILE1]"
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -52,6 +166,17 @@ resource "nxos_hardware_telemetry" "example" {
 - `deletion_policy` (String) What happens on the device when objects managed by the resource are removed. `delete` deletes the object on destroy, including any configuration not managed by Terraform, and deletes single child objects once none of their attributes are configured anymore, unless the device holds other entries below them. `reset` deletes the objects created by the resource on destroy, resets the managed attributes of the objects that already existed and leaves configuration not managed by Terraform in place. `retain` leaves the device unchanged on destroy and only removes the resource from the state. Overrides the `deletion_policy` of the provider, which defaults to `delete`. See the [Deletion Policy](../guides/deletion_policy) guide for details.
   - Choices: `delete`, `reset`, `retain`
 - `device` (String) A device name from the provider configuration.
+- `netflow_instances` (Attributes Map) NetFlow instance configuration.
+  - Map key: `mode` - It represents the mode in which netflow is running.
+  - Key choices: `netflow` (see [below for nested schema](#nestedatt--netflow_instances))
+- `netflow_rtp_history` (Number) RTP Flow History Size.
+  - Range: `0`-`5000`
+- `netflow_rtp_ipv4` (Boolean) RTP IPV4 Config.
+- `netflow_rtp_ipv4_acl` (String) RTP IPV4 ACL.
+- `netflow_rtp_ipv6` (Boolean) RTP IPV6 Config.
+- `netflow_rtp_ipv6_acl` (String) RTP IPV6 ACL.
+- `netflow_rtp_timeout` (Number) RTP Flow Timeout.
+  - Range: `0`-`1440`
 - `receivers` (Attributes Map) sFlow receiver configuration.
   - Map key format: `<vrf_name>;<address>`
   - Key component `vrf_name`: The collector VRF name.
@@ -80,6 +205,191 @@ resource "nxos_hardware_telemetry" "example" {
 
 <a id="nestedatt--data_sources"></a>
 ### Nested Schema for `data_sources`
+
+
+<a id="nestedatt--netflow_instances"></a>
+### Nested Schema for `netflow_instances`
+
+Optional:
+
+- `admin_state` (String) The administrative state of the object or policy.
+  - Choices: `enabled`, `disabled`
+- `collect_tunnel_header` (Boolean) Enable collection of tunnel header data on QP_AR.
+- `control` (String) The control state.
+  - Choices: `stateful-ha`
+- `exporters` (Attributes Map) NetFlow exporter (collector) configuration.
+  - Map key: `name` - Object name. (see [below for nested schema](#nestedatt--netflow_instances--exporters))
+- `forward_instance_targets` (Attributes Map) NetFlow forward instance target, attaches flow monitors to an interface (for example `ip flow monitor MONITOR1 input`).
+  - Map key: `id` - Identifier to the Forward Instance Target. For an interface attachment this is the interface index, for example `436207616` for `eth1/1`.
+  - Key range: `0`-`4294967295` (see [below for nested schema](#nestedatt--netflow_instances--forward_instance_targets))
+- `monitors` (Attributes Map) NetFlow monitor configuration.
+  - Map key: `name` - Object name. (see [below for nested schema](#nestedatt--netflow_instances--monitors))
+- `profiles` (Attributes Map) NetFlow profile configuration.
+  - Map key: `name` - Object name. (see [below for nested schema](#nestedatt--netflow_instances--profiles))
+- `records` (Attributes Map) NetFlow record configuration.
+  - Map key: `name` - Object name. (see [below for nested schema](#nestedatt--netflow_instances--records))
+- `timeout` (Number) Flow timeout.
+  - Range: `5`-`60`
+
+<a id="nestedatt--netflow_instances--exporters"></a>
+### Nested Schema for `netflow_instances.exporters`
+
+Optional:
+
+- `description` (String) Collector Description.
+- `destination_address` (String) Remote Entity IP.
+- `destination_port` (Number) Remote Entity L4 Port.
+  - Range: `0`-`65535`
+- `dscp` (Number) DSCP Value of Remote Entity.
+  - Range: `0`-`63`
+- `exporter_stats_timeout` (Number) Collector stats timeout.
+  - Range: `0`-`86400`
+- `interface_table_timeout` (Number) Collector interface table timeout.
+  - Range: `0`-`86400`
+- `source_address` (String) Source IP Address of the sender.
+- `source_interface` (String) Source Interface of the sender.
+- `template_data_timeout` (Number) Collector template data timeout.
+  - Range: `1`-`86400`
+- `version` (String) Collector Version Format.
+  - Choices: `v5`, `v9`, `cisco-v1`
+- `vrf_name` (String) Remote Entity VRF.
+
+
+<a id="nestedatt--netflow_instances--forward_instance_targets"></a>
+### Nested Schema for `netflow_instances.forward_instance_targets`
+
+Optional:
+
+- `collector_id` (Number) Collector identifier provided by the netflow controller.
+  - Range: `0`-`65535`
+- `direction` (String) Traffic direction to monitor.
+  - Choices: `in`, `out`, `both`
+- `filter_type` (String) Netflow Target IP filter Type.
+  - Choices: `ipv4`, `ipv6`, `ce`
+- `monitors` (Attributes Map) Flow monitor attachment. `protocol` selects `ip flow monitor` (`ipv4`), `ipv6 flow monitor` (`ipv6`) or `layer2-switched flow monitor` (`ce`).
+  - Map key: `target_dn` - Target monitor DN. For example: `sys/hwtelemetry/netflow/inst-netflow/monitor-[MONITOR1]`. (see [below for nested schema](#nestedatt--netflow_instances--forward_instance_targets--monitors))
+- `profile_target_dn` (String) Target profile DN. For example: `sys/hwtelemetry/netflow/inst-netflow/prof-[PROFILE1]`.
+
+<a id="nestedatt--netflow_instances--forward_instance_targets--monitors"></a>
+### Nested Schema for `netflow_instances.forward_instance_targets.monitors`
+
+Optional:
+
+- `flow_direction` (String) Flow direction.
+  - Choices: `in`, `out`, `both`
+- `protocol` (String) The transfer protocol to be used for data export.
+  - Choices: `ipv4`, `ipv6`, `ce`
+
+
+
+<a id="nestedatt--netflow_instances--monitors"></a>
+### Nested Schema for `netflow_instances.monitors`
+
+Optional:
+
+- `collector_buckets` (Attributes Map) NetFlow collector bucket configuration.
+  - Map key: `id` - Netflow Collector Bucket Id.
+  - Key range: `0`-`255` (see [below for nested schema](#nestedatt--netflow_instances--monitors--collector_buckets))
+- `description` (String) Description of the specified attribute.
+- `record_target_dn` (String) Target record DN. For example: `sys/hwtelemetry/netflow/inst-netflow/recordp-[RECORD1]`.
+
+<a id="nestedatt--netflow_instances--monitors--collector_buckets"></a>
+### Nested Schema for `netflow_instances.monitors.collector_buckets`
+
+Optional:
+
+- `description` (String) Description of the specified attribute.
+- `exporters` (Attributes Map) Reference to the NetFlow exporter (collector).
+  - Map key: `target_dn` - Target exporter DN. For example: `sys/hwtelemetry/netflow/inst-netflow/collector-[EXPORTER1]`. (see [below for nested schema](#nestedatt--netflow_instances--monitors--collector_buckets--exporters))
+- `hash_high` (Number) Hash High Value for this collector bucket.
+  - Range: `0`-`4294967295`
+- `hash_low` (Number) Hash Low Value for this collector bucket.
+  - Range: `0`-`4294967295`
+
+<a id="nestedatt--netflow_instances--monitors--collector_buckets--exporters"></a>
+### Nested Schema for `netflow_instances.monitors.collector_buckets.exporters`
+
+
+
+
+<a id="nestedatt--netflow_instances--profiles"></a>
+### Nested Schema for `netflow_instances.profiles`
+
+Optional:
+
+- `burst_interval_shift` (Number) Timestamp Shift Value for Burst Interval.
+  - Range: `0`-`255`
+- `collect_interval` (Number) Collect Interval in Milliseconds.
+  - Range: `100`-`64000`
+- `description` (String) Description of the specified attribute.
+- `ip_packet_id_shift` (Number) IP Packet Id Shift.
+  - Range: `0`-`255`
+- `mtu` (Number) Collector export packet MTU.
+  - Range: `576`-`9216`
+- `payload_length_bins` (Attributes Map) Payload length bin configuration.
+  - Map key: `id` - Payload Length Bin Id.
+  - Key range: `0`-`10` (see [below for nested schema](#nestedatt--netflow_instances--profiles--payload_length_bins))
+- `receive_window_size_bins` (Attributes Map) Receive window size bin configuration.
+  - Map key: `id` - Receive window size bin ID.
+  - Key range: `0`-`4` (see [below for nested schema](#nestedatt--netflow_instances--profiles--receive_window_size_bins))
+- `sequence_number_guess_threshold_high` (Number) Sequence Number Guess Threshold High.
+  - Range: `0`-`4294967295`
+- `sequence_number_guess_threshold_low` (Number) Sequence Number Guess Threshold Low.
+  - Range: `0`-`4294967295`
+- `source_port` (Number) Source L4 Port.
+  - Range: `1`-`65535`
+- `tcp_option_header_length_bins` (Attributes Map) TCP option header length bin configuration.
+  - Map key: `id` - TCP option header length bin ID.
+  - Key range: `0`-`6` (see [below for nested schema](#nestedatt--netflow_instances--profiles--tcp_option_header_length_bins))
+
+<a id="nestedatt--netflow_instances--profiles--payload_length_bins"></a>
+### Nested Schema for `netflow_instances.profiles.payload_length_bins`
+
+Optional:
+
+- `description` (String) Description of the specified attribute.
+- `high` (Number) Bin High Value for Payload Length.
+  - Range: `0`-`16383`
+- `low` (Number) Bin Low Value for Payload Length.
+  - Range: `0`-`16383`
+
+
+<a id="nestedatt--netflow_instances--profiles--receive_window_size_bins"></a>
+### Nested Schema for `netflow_instances.profiles.receive_window_size_bins`
+
+Optional:
+
+- `description` (String) Description of the specified attribute.
+- `high` (Number) Bin High Value of Receive window size.
+  - Range: `0`-`65535`
+- `low` (Number) Bin Low Value of Receive window size.
+  - Range: `0`-`65535`
+
+
+<a id="nestedatt--netflow_instances--profiles--tcp_option_header_length_bins"></a>
+### Nested Schema for `netflow_instances.profiles.tcp_option_header_length_bins`
+
+Optional:
+
+- `description` (String) Description of the specified attribute.
+- `high` (Number) Bin High Value of TCP option header length.
+  - Range: `0`-`15`
+- `low` (Number) Bin Low Value of TCP option header length.
+  - Range: `0`-`15`
+
+
+
+<a id="nestedatt--netflow_instances--records"></a>
+### Nested Schema for `netflow_instances.records`
+
+Optional:
+
+- `collect` (String) The collect parameters of the netflow record.
+  - Choices: `count-bytes`, `count-pkts`, `sampler-id`, `pkt-disp`, `ts-first`, `ts-recent`, `tcp-flags`, `ip-version`, `src-intf`, `count-bytes-long`, `count-pkts-long`, `ingress-vrf-id`
+- `description` (String) Description of the specified attribute.
+- `match` (String) The match parameters of the netflow record.
+  - Choices: `ethertype`, `dst-mac`, `src-mac`, `vlan`, `proto`, `tos`, `src-ipv4`, `dst-ipv4`, `src-ipv6`, `dst-ipv6`, `src-port`, `dst-port`, `src-ip`, `dst-ip`, `opt-ipv6`, `flow-lbl-ipv6`
+
 
 
 <a id="nestedatt--receivers"></a>

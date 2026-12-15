@@ -156,6 +156,7 @@ This data source can read the system configuration on NX-OS devices, including t
 - [ngoamEntity](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Network%20Virtualization/ngoam:Entity/)
 - [ngoamInstallAcl](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Network%20Virtualization/ngoam:InstallAcl/)
 - [ngoamLoopDetection](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Network%20Virtualization/ngoam:LoopDetection/)
+- [ngoamDisabled](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Network%20Virtualization/ngoam:Disabled/)
 - [mplsEntity](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/mpls:Entity/)
 - [mplsIf](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/mpls:If/)
 
@@ -393,6 +394,8 @@ data "nxos_system" "example" {
   - Map key: `name` - The name of the object. (see [below for nested schema](#nestedatt--ngmvpn_vrfs))
 - `ngoam_install_acl` (Boolean) install acl enabled.
 - `ngoam_loop_detection` (Boolean) enable/disable loop detection feature.
+- `ngoam_loop_detection_disabled_vlans` (Attributes Map) List of VLANs (and optionally ports) where NGOAM loop detection is disabled (`disable vlan`).
+  - Map key: `vlan_id` - Range of Vlans to disable the loop detection. (see [below for nested schema](#nestedatt--ngoam_loop_detection_disabled_vlans))
 - `ngoam_loop_detection_periodic_probe_interval` (Number) Loop detection periodic probe interval value.
 - `ngoam_loop_detection_port_recovery_interval` (Number) loop detection port recovery interval value.
 - `nxapi_certificate_enable` (Boolean) Certificate status of NX-API.
@@ -855,6 +858,14 @@ Read-Only:
 
 - `mdt_v4_vxlan` (Boolean) L3VNI NGMVPN MDT VXLAN support.
 - `mdt_v6_vxlan` (Boolean) L3VNI NGMVPN MDT VXLAN support.
+
+
+<a id="nestedatt--ngoam_loop_detection_disabled_vlans"></a>
+### Nested Schema for `ngoam_loop_detection_disabled_vlans`
+
+Read-Only:
+
+- `port` (String) Range of ports to disable the loop detection.
 
 
 <a id="nestedatt--pvlan_interfaces"></a>

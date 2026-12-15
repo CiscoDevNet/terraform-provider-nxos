@@ -85,7 +85,7 @@ func TestAccTelemetryResource(t *testing.T) {
 	}
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_telemetry.test", "sensor_groups.1.data_source", "DME"))
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_telemetry.test", "sensor_groups.1.sensor_paths.sys/intf.alias", "mypath"))
-	checks = append(checks, resource.TestCheckResourceAttr("nxos_telemetry.test", "sensor_groups.1.sensor_paths.sys/intf.depth", "1"))
+	checks = append(checks, resource.TestCheckResourceAttr("nxos_telemetry.test", "sensor_groups.1.sensor_paths.sys/intf.depth", "unbounded"))
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_telemetry.test", "sensor_groups.1.sensor_paths.sys/intf.filter_condition", "gt(operBitrate,0)"))
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_telemetry.test", "sensor_groups.1.sensor_paths.sys/intf.query_condition", "query-condition-example"))
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_telemetry.test", "subscriptions.1.sensor_group_relationships.sys/tm/sensor-1.sample_interval", "5000"))
@@ -126,7 +126,7 @@ func TestAccTelemetryResource(t *testing.T) {
 	}
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_telemetry.test", "sensor_groups.1.data_source", "DME"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_telemetry.test", "sensor_groups.1.sensor_paths.sys/intf.alias", "mypath"))
-	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_telemetry.test", "sensor_groups.1.sensor_paths.sys/intf.depth", "1"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_telemetry.test", "sensor_groups.1.sensor_paths.sys/intf.depth", "unbounded"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_telemetry.test", "sensor_groups.1.sensor_paths.sys/intf.filter_condition", "gt(operBitrate,0)"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_telemetry.test", "sensor_groups.1.sensor_paths.sys/intf.query_condition", "query-condition-example"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_telemetry.test", "subscriptions.1.sensor_group_relationships.sys/tm/sensor-1.sample_interval", "5000"))
@@ -294,7 +294,7 @@ func testAccTelemetryResourceConfig_all(includeWriteOnly bool) string {
 	config += `			sensor_paths = {` + "\n"
 	config += `				"sys/intf" = {` + "\n"
 	config += `					alias = "mypath"` + "\n"
-	config += `					depth = 1` + "\n"
+	config += `					depth = "unbounded"` + "\n"
 	config += `					filter_condition = "gt(operBitrate,0)"` + "\n"
 	config += `					query_condition = "query-condition-example"` + "\n"
 	config += `				}` + "\n"

@@ -89,7 +89,7 @@ resource "nxos_telemetry" "example" {
       sensor_paths = {
         "sys/intf" = {
           alias            = "mypath"
-          depth            = 1
+          depth            = "unbounded"
           filter_condition = "gt(operBitrate,0)"
           query_condition  = "query-condition-example"
         }
@@ -239,8 +239,8 @@ Optional:
 Optional:
 
 - `alias` (String) The alias of the en-coding path.
-- `depth` (Number) The number of levels of managed objects retrieved (For path property value == Usability path only level 0 is valid value).
-  - Range: `0`-`4294967295`
+- `depth` (String) The number of levels of managed objects retrieved (For path property value == Usability path only level 0 is valid value). Either `unbounded` or a number between `0` and `4294967294`.
+  - Choices: `unbounded`
 - `filter_condition` (String) The condition(s) for filtering the queried notifications.
 - `query_condition` (String) The condition(s) for retrieving notifications.
 

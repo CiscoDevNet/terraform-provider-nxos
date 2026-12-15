@@ -283,8 +283,8 @@ func (d *TelemetryDataSource) Schema(ctx context.Context, req datasource.SchemaR
 										MarkdownDescription: "The alias of the en-coding path.",
 										Computed:            true,
 									},
-									"depth": schema.Int64Attribute{
-										MarkdownDescription: "The number of levels of managed objects retrieved (For path property value == Usability path only level 0 is valid value).",
+									"depth": schema.StringAttribute{
+										MarkdownDescription: "The number of levels of managed objects retrieved (For path property value == Usability path only level 0 is valid value). Either `unbounded` or a number between `0` and `4294967294`.",
 										Computed:            true,
 									},
 									"filter_condition": schema.StringAttribute{

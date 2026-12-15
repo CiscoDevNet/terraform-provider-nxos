@@ -48,7 +48,7 @@ resource "nxos_telemetry" "example" {
       sensor_paths = {
         "sys/intf" = {
           alias            = "mypath"
-          depth            = 1
+          depth            = "unbounded"
           filter_condition = "gt(operBitrate,0)"
           query_condition  = "query-condition-example"
         }

@@ -1,0 +1,1 @@
+- Add MRIB settings (`mrib_multipath_mode`, `mrib_multipath_mode_admin_state`, `mrib_multipath_resilient`, `mrib_holddown_admin_state`, `mrib_holddown`, `mrib_mfdm_buffer_route_size`, `mrib_mfdm_buffer_route_type`, `mrib_rpf_prefer_pim_neighbor`) to `nxos_system` resource and data source

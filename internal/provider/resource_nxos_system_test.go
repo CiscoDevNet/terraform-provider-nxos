@@ -326,6 +326,16 @@ func TestAccSystemResource(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "ngmvpn_overlay_spt_only", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "ngmvpn_vrfs.VRF1.mdt_v4_vxlan", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "ngmvpn_vrfs.VRF1.mdt_v6_vxlan", "false"))
+	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "mrib_multipath_mode", "s-g-hash-next-hop"))
+	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "mrib_multipath_mode_admin_state", "enabled"))
+	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "mrib_holddown_admin_state", "enabled"))
+	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "mrib_holddown", "300"))
+	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "mrib_mfdm_buffer_route_size", "100"))
+	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "mrib_mfdm_buffer_route_type", "mfdmip"))
+	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "mrib_multipath_resilient", "true"))
+	if testAccDeviceVersionAtLeast("10.6(1)") {
+		checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "mrib_rpf_prefer_pim_neighbor", "true"))
+	}
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "l2rib_duplicate_mac_detection_duration", "300"))
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "l2rib_duplicate_mac_detection_moves", "10"))
 	checks = append(checks, resource.TestCheckResourceAttr("nxos_system.test", "l2rib_duplicate_mac_recovery_retry_count", "5"))
@@ -606,6 +616,16 @@ func TestAccSystemResource(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "ngmvpn_overlay_spt_only", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "ngmvpn_vrfs.VRF1.mdt_v4_vxlan", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "ngmvpn_vrfs.VRF1.mdt_v6_vxlan", "false"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "mrib_multipath_mode", "s-g-hash-next-hop"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "mrib_multipath_mode_admin_state", "enabled"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "mrib_holddown_admin_state", "enabled"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "mrib_holddown", "300"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "mrib_mfdm_buffer_route_size", "100"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "mrib_mfdm_buffer_route_type", "mfdmip"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "mrib_multipath_resilient", "true"))
+	if testAccDeviceVersionAtLeast("10.6(1)") {
+		checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "mrib_rpf_prefer_pim_neighbor", "true"))
+	}
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "l2rib_duplicate_mac_detection_duration", "300"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "l2rib_duplicate_mac_detection_moves", "10"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.nxos_system.test", "l2rib_duplicate_mac_recovery_retry_count", "5"))
@@ -1307,6 +1327,16 @@ func testAccSystemResourceConfig_all(includeWriteOnly bool) string {
 	config += `			mdt_v6_vxlan = false` + "\n"
 	config += `		}` + "\n"
 	config += `	}` + "\n"
+	config += `	mrib_multipath_mode = "s-g-hash-next-hop"` + "\n"
+	config += `	mrib_multipath_mode_admin_state = "enabled"` + "\n"
+	config += `	mrib_holddown_admin_state = "enabled"` + "\n"
+	config += `	mrib_holddown = 300` + "\n"
+	config += `	mrib_mfdm_buffer_route_size = 100` + "\n"
+	config += `	mrib_mfdm_buffer_route_type = "mfdmip"` + "\n"
+	config += `	mrib_multipath_resilient = true` + "\n"
+	if testAccDeviceVersionAtLeast("10.6(1)") {
+		config += `	mrib_rpf_prefer_pim_neighbor = true` + "\n"
+	}
 	config += `	l2rib_duplicate_mac_detection_duration = 300` + "\n"
 	config += `	l2rib_duplicate_mac_detection_moves = 10` + "\n"
 	config += `	l2rib_duplicate_mac_recovery_retry_count = 5` + "\n"

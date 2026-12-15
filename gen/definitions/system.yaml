@@ -3,8 +3,8 @@ name: System
 class_name: topSystem
 dn: sys
 no_delete: true
-ds_description: This data source can read the system configuration on NX-OS devices, including the hostname, system MTU, default admin state settings, UDLD configuration, LACP configuration, MAC address table configuration, DNS configuration (name servers, domain lists, static hosts and per-VRF settings), interface breakout settings, Hypershield (Service Acceleration) settings, global QoS settings (dynamic buffer sharing, QoS statistics), SSH server configuration, gRPC agent and gNMI settings, IP source interface configuration (SSH, FTP), ERSPAN origin IP settings, PTP ttag settings, NGMVPN (Tenant Routed Multicast) settings, L2RIB duplicate MAC detection settings, NGOAM (VXLAN OAM) install ACL and loop detection settings, and MPLS interface forwarding settings.
-res_description: This resource can manage the system configuration on NX-OS devices, including the hostname, system MTU, default admin state settings, UDLD configuration, LACP configuration, MAC address table configuration, DNS configuration (name servers, domain lists, static hosts and per-VRF settings), interface breakout settings, Hypershield (Service Acceleration) settings, global QoS settings (dynamic buffer sharing, QoS statistics), SSH server configuration, gRPC agent and gNMI settings, IP source interface configuration (SSH, FTP), ERSPAN origin IP settings, PTP ttag settings, NGMVPN (Tenant Routed Multicast) settings, L2RIB duplicate MAC detection settings, NGOAM (VXLAN OAM) install ACL and loop detection settings, and MPLS interface forwarding settings.
+ds_description: This data source can read the system configuration on NX-OS devices, including the hostname, system MTU, default admin state settings, UDLD configuration, LACP configuration, MAC address table configuration, DNS configuration (name servers, domain lists, static hosts and per-VRF settings), interface breakout settings, Hypershield (Service Acceleration) settings, global QoS settings (dynamic buffer sharing, QoS statistics), SSH server configuration, gRPC agent and gNMI settings, IP source interface configuration (SSH, FTP), ERSPAN origin IP settings, PTP ttag settings, NGMVPN (Tenant Routed Multicast) settings, MRIB (multicast multipath, route holddown, MFDM buffer) settings, L2RIB duplicate MAC detection settings, NGOAM (VXLAN OAM) install ACL and loop detection settings, and MPLS interface forwarding settings.
+res_description: This resource can manage the system configuration on NX-OS devices, including the hostname, system MTU, default admin state settings, UDLD configuration, LACP configuration, MAC address table configuration, DNS configuration (name servers, domain lists, static hosts and per-VRF settings), interface breakout settings, Hypershield (Service Acceleration) settings, global QoS settings (dynamic buffer sharing, QoS statistics), SSH server configuration, gRPC agent and gNMI settings, IP source interface configuration (SSH, FTP), ERSPAN origin IP settings, PTP ttag settings, NGMVPN (Tenant Routed Multicast) settings, MRIB (multicast multipath, route holddown, MFDM buffer) settings, L2RIB duplicate MAC detection settings, NGOAM (VXLAN OAM) install ACL and loop detection settings, and MPLS interface forwarding settings.
 doc_path: System/top:System/
 doc_category: System
 attributes:
@@ -3901,6 +3901,100 @@ child_classes:
                 type: Bool
                 description: 'L3VNI NGMVPN MDT VXLAN support.'
                 example: false
+  - class_name: mribEntity
+    doc_path: Routing%20and%20Forwarding/mrib:Entity/
+    rn: mrib
+    type: single
+    no_delete: true
+    child_classes:
+      - class_name: mribInst
+        doc_path: Routing%20and%20Forwarding/mrib:Inst/
+        rn: inst
+        type: single
+        no_delete: true
+        child_classes:
+          - class_name: mribDom
+            doc_path: Routing%20and%20Forwarding/mrib:Dom/
+            rn: dom-default
+            type: single
+            no_delete: true
+            attributes:
+              - nxos_name: name
+                tf_name: mrib_vrf_name
+                type: String
+                value: "default"
+            child_classes:
+              - class_name: mribConfig
+                doc_path: Routing%20and%20Forwarding/mrib:Config/
+                rn: config
+                type: single
+                no_delete: true
+                tf_name: mrib_config
+                description: 'MRIB (Multicast Routing Information Base) global configuration, including multicast multipath, route holddown and MFDM buffer settings.'
+                attributes:
+                  - nxos_name: Mode
+                    tf_name: mrib_multipath_mode
+                    type: String
+                    description: 'MRIB Multipath Mode.'
+                    enum_values:
+                      - none
+                      - nbm
+                      - "null"
+                      - s-g-hash
+                      - legacy
+                      - s-g-hash-next-hop
+                      - sg-routerid
+                    example: s-g-hash-next-hop
+                  - nxos_name: ModeEnable
+                    tf_name: mrib_multipath_mode_admin_state
+                    type: String
+                    description: 'Mode Enable.'
+                    enum_values:
+                      - enabled
+                      - disabled
+                    example: enabled
+                  - nxos_name: holdEnable
+                    tf_name: mrib_holddown_admin_state
+                    type: String
+                    description: 'Holddown Enable.'
+                    enum_values:
+                      - enabled
+                      - disabled
+                    example: enabled
+                  - nxos_name: holddown
+                    tf_name: mrib_holddown
+                    type: Int64
+                    description: 'holddown second.'
+                    min_int: 0
+                    max_int: 3600
+                    example: 300
+                  - nxos_name: mfdmSize
+                    tf_name: mrib_mfdm_buffer_route_size
+                    type: Int64
+                    description: 'Mfdm buffer route size.'
+                    min_int: 50
+                    max_int: 10000
+                    example: 100
+                  - nxos_name: mfdmType
+                    tf_name: mrib_mfdm_buffer_route_type
+                    type: String
+                    description: 'Mfdm buffer route type.'
+                    enum_values:
+                      - none
+                      - mfdmip
+                      - mfdmipv4
+                    example: mfdmip
+                  - nxos_name: modeResilient
+                    tf_name: mrib_multipath_resilient
+                    type: Bool
+                    description: 'MRIB Multipath Resilient.'
+                    example: true
+                  - nxos_name: rpfPreferPimNbr
+                    tf_name: mrib_rpf_prefer_pim_neighbor
+                    type: Bool
+                    description: 'Prefer PIM Neighbors as RPF Next-Hops.'
+                    min_version: '10.6(1)'
+                    example: true
   - class_name: l2ribEntity
     doc_path: Routing%20and%20Forwarding/l2rib:Entity/
     rn: l2rib

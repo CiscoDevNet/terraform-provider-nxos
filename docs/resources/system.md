@@ -3,12 +3,12 @@
 page_title: "nxos_system (Resource)"
 subcategory: "System"
 description: |-
-  This resource can manage the system configuration on NX-OS devices, including the hostname, system MTU, default admin state settings, UDLD configuration, LACP configuration, MAC address table configuration, DNS configuration (name servers, domain lists, static hosts and per-VRF settings), interface breakout settings, Hypershield (Service Acceleration) settings, global QoS settings (dynamic buffer sharing, QoS statistics), SSH server configuration, gRPC agent and gNMI settings, IP source interface configuration (SSH, FTP), ERSPAN origin IP settings, PTP ttag settings, NGMVPN (Tenant Routed Multicast) settings, L2RIB duplicate MAC detection settings, NGOAM (VXLAN OAM) install ACL and loop detection settings, and MPLS interface forwarding settings.
+  This resource can manage the system configuration on NX-OS devices, including the hostname, system MTU, default admin state settings, UDLD configuration, LACP configuration, MAC address table configuration, DNS configuration (name servers, domain lists, static hosts and per-VRF settings), interface breakout settings, Hypershield (Service Acceleration) settings, global QoS settings (dynamic buffer sharing, QoS statistics), SSH server configuration, gRPC agent and gNMI settings, IP source interface configuration (SSH, FTP), ERSPAN origin IP settings, PTP ttag settings, NGMVPN (Tenant Routed Multicast) settings, MRIB (multicast multipath, route holddown, MFDM buffer) settings, L2RIB duplicate MAC detection settings, NGOAM (VXLAN OAM) install ACL and loop detection settings, and MPLS interface forwarding settings.
 ---
 
 # nxos_system (Resource)
 
-This resource can manage the system configuration on NX-OS devices, including the hostname, system MTU, default admin state settings, UDLD configuration, LACP configuration, MAC address table configuration, DNS configuration (name servers, domain lists, static hosts and per-VRF settings), interface breakout settings, Hypershield (Service Acceleration) settings, global QoS settings (dynamic buffer sharing, QoS statistics), SSH server configuration, gRPC agent and gNMI settings, IP source interface configuration (SSH, FTP), ERSPAN origin IP settings, PTP ttag settings, NGMVPN (Tenant Routed Multicast) settings, L2RIB duplicate MAC detection settings, NGOAM (VXLAN OAM) install ACL and loop detection settings, and MPLS interface forwarding settings.
+This resource can manage the system configuration on NX-OS devices, including the hostname, system MTU, default admin state settings, UDLD configuration, LACP configuration, MAC address table configuration, DNS configuration (name servers, domain lists, static hosts and per-VRF settings), interface breakout settings, Hypershield (Service Acceleration) settings, global QoS settings (dynamic buffer sharing, QoS statistics), SSH server configuration, gRPC agent and gNMI settings, IP source interface configuration (SSH, FTP), ERSPAN origin IP settings, PTP ttag settings, NGMVPN (Tenant Routed Multicast) settings, MRIB (multicast multipath, route holddown, MFDM buffer) settings, L2RIB duplicate MAC detection settings, NGOAM (VXLAN OAM) install ACL and loop detection settings, and MPLS interface forwarding settings.
 
 ### API Documentation
 
@@ -146,6 +146,10 @@ This resource can manage the system configuration on NX-OS devices, including th
 - [ngmvpnEntity](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/ngmvpn:Entity/)
 - [ngmvpnInst](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/ngmvpn:Inst/)
 - [ngmvpnDom](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/ngmvpn:Dom/)
+- [mribEntity](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/mrib:Entity/)
+- [mribInst](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/mrib:Inst/)
+- [mribDom](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/mrib:Dom/)
+- [mribConfig](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/mrib:Config/)
 - [l2ribEntity](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/l2rib:Entity/)
 - [l2ribInst](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/l2rib:Inst/)
 - [l2ribEvpnMACmob](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/l2rib:EvpnMACmob/)
@@ -601,6 +605,14 @@ resource "nxos_system" "example" {
       mdt_v6_vxlan = false
     }
   }
+  mrib_multipath_mode                      = "s-g-hash-next-hop"
+  mrib_multipath_mode_admin_state          = "enabled"
+  mrib_holddown_admin_state                = "enabled"
+  mrib_holddown                            = 300
+  mrib_mfdm_buffer_route_size              = 100
+  mrib_mfdm_buffer_route_type              = "mfdmip"
+  mrib_multipath_resilient                 = true
+  mrib_rpf_prefer_pim_neighbor             = true
   l2rib_duplicate_mac_detection_duration   = 300
   l2rib_duplicate_mac_detection_moves      = 10
   l2rib_duplicate_mac_recovery_retry_count = 5
@@ -914,6 +926,21 @@ resource "nxos_system" "example" {
   - Choices: `enabled`, `disabled`
 - `mpls_interfaces` (Attributes Map) List of MPLS interface configurations (`mpls ip forwarding`).
   - Map key: `interface_id` - Must match first field in the output of `show intf brief`. Example: `eth1/1`. (see [below for nested schema](#nestedatt--mpls_interfaces))
+- `mrib_holddown` (Number) holddown second.
+  - Range: `0`-`3600`
+- `mrib_holddown_admin_state` (String) Holddown Enable.
+  - Choices: `enabled`, `disabled`
+- `mrib_mfdm_buffer_route_size` (Number) Mfdm buffer route size.
+  - Range: `50`-`10000`
+- `mrib_mfdm_buffer_route_type` (String) Mfdm buffer route type.
+  - Choices: `none`, `mfdmip`, `mfdmipv4`
+- `mrib_multipath_mode` (String) MRIB Multipath Mode.
+  - Choices: `none`, `nbm`, `null`, `s-g-hash`, `legacy`, `s-g-hash-next-hop`, `sg-routerid`
+- `mrib_multipath_mode_admin_state` (String) Mode Enable.
+  - Choices: `enabled`, `disabled`
+- `mrib_multipath_resilient` (Boolean) MRIB Multipath Resilient.
+- `mrib_rpf_prefer_pim_neighbor` (Boolean) Prefer PIM Neighbors as RPF Next-Hops.
+  - Minimum NX-OS version: `10.6(1)`
 - `name` (String) The system name (hostname).
 - `nd_accept_solicit_neighbor_entry` (String) Accept or no-accept entry in Solicit neighbor advertisement.
   - Choices: `none`, `accept`, `no-accept`

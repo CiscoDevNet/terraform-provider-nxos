@@ -441,6 +441,14 @@ resource "nxos_system" "example" {
       mdt_v6_vxlan = false
     }
   }
+  mrib_multipath_mode                      = "s-g-hash-next-hop"
+  mrib_multipath_mode_admin_state          = "enabled"
+  mrib_holddown_admin_state                = "enabled"
+  mrib_holddown                            = 300
+  mrib_mfdm_buffer_route_size              = 100
+  mrib_mfdm_buffer_route_type              = "mfdmip"
+  mrib_multipath_resilient                 = true
+  mrib_rpf_prefer_pim_neighbor             = true
   l2rib_duplicate_mac_detection_duration   = 300
   l2rib_duplicate_mac_detection_moves      = 10
   l2rib_duplicate_mac_recovery_retry_count = 5

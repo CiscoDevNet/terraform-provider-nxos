@@ -274,6 +274,14 @@ type System struct {
 	NgmvpnOverlayDistributedDr                    types.Bool                                    `tfsdk:"ngmvpn_overlay_distributed_dr"`
 	NgmvpnOverlaySptOnly                          types.Bool                                    `tfsdk:"ngmvpn_overlay_spt_only"`
 	NgmvpnVrfs                                    map[string]SystemNgmvpnVrfs                   `tfsdk:"ngmvpn_vrfs"`
+	MribMultipathMode                             types.String                                  `tfsdk:"mrib_multipath_mode"`
+	MribMultipathModeAdminState                   types.String                                  `tfsdk:"mrib_multipath_mode_admin_state"`
+	MribHolddownAdminState                        types.String                                  `tfsdk:"mrib_holddown_admin_state"`
+	MribHolddown                                  types.Int64                                   `tfsdk:"mrib_holddown"`
+	MribMfdmBufferRouteSize                       types.Int64                                   `tfsdk:"mrib_mfdm_buffer_route_size"`
+	MribMfdmBufferRouteType                       types.String                                  `tfsdk:"mrib_mfdm_buffer_route_type"`
+	MribMultipathResilient                        types.Bool                                    `tfsdk:"mrib_multipath_resilient"`
+	MribRpfPreferPimNeighbor                      types.Bool                                    `tfsdk:"mrib_rpf_prefer_pim_neighbor"`
 	L2ribDuplicateMacDetectionDuration            types.Int64                                   `tfsdk:"l2rib_duplicate_mac_detection_duration"`
 	L2ribDuplicateMacDetectionMoves               types.Int64                                   `tfsdk:"l2rib_duplicate_mac_detection_moves"`
 	L2ribDuplicateMacRecoveryRetryCount           types.Int64                                   `tfsdk:"l2rib_duplicate_mac_recovery_retry_count"`
@@ -627,6 +635,7 @@ var SystemSubtreeClassMinVersions = map[string]string{}
 // SystemMinVersions maps classes and attributes ("<class>.<attribute>") to their minimum NX-OS version.
 var SystemMinVersions = map[string]helpers.MinVersion{
 	"arpIf.localProxyArpReachable": {Version: "10.6(1)", Path: "arp_vrfs.interfaces.local_proxy_arp_reachable"},
+	"mribConfig.rpfPreferPimNbr":   {Version: "10.6(1)", Path: "mrib_rpf_prefer_pim_neighbor"},
 }
 
 // SystemListClasses holds the list child classes of the resource.
@@ -634,7 +643,7 @@ var SystemListClasses = map[string]bool{"ethpmEvent": true, "arpDom": true, "arp
 
 // getSystemTree reads the object together with the subtree of all classes managed by the resource and the data source.
 func getSystemTree(ctx context.Context, device *NxosProviderDataDevice, dn string) (nxos.Res, error) {
-	return device.GetSubtree(ctx, dn, []string{"ethpmEntity", "ethpmInst", "ethpmErrDisRecover", "ethpmEvent", "arpEntity", "arpInst", "arpDom", "arpIf", "arpVpc", "arpVpcDom", "ndEntity", "ndInst", "ndDom", "ndIf", "ndVpc", "ndVpcDom", "tcpudpEntity", "tcpudpInst", "datetimeClock", "datetimeTimezone", "datetimeSummerT", "dnsEntity", "dnsProf", "dnsDom", "dnsProvider", "dnsDomExt", "dnsHost", "dnsIpv4Host", "dnsIpv6Host", "dnsVrf", "dnsDom", "dnsProvider", "dnsDomExt", "nwVdc", "resmgrLimRes", "vshdCliAlias", "licensemanagerLicenseManager", "licensemanagerInst", "licensemanagerSmartLicensing", "licensemanagerTransportCsluUrl", "bootBoot", "bootImage", "cfsEntity", "cfsInst", "udldEntity", "udldInst", "udldPhysIf", "lacpEntity", "lacpInst", "lacpIf", "l2Macs", "l2Static", "l2StaticEntry", "lldpEntity", "lldpInst", "lldpIf", "cdpEntity", "cdpInst", "cdpIf", "coppEntity", "coppProfile", "coppClass", "coppAcl", "coppExeOptions", "coppIp", "coppIpv6", "coppRdirect", "coppFcoe", "coppIpIcmp", "coppIpv6Icmp", "coppMulticast", "coppProtocol", "coppMPLSoption", "coppPolicy", "coppClassp", "coppPolicerAction", "coppSetCos", "coppSetDscp", "coppPolicerActionExc", "coppLogging", "coppService", "ipqosEntity", "terminalTerminal", "terminalLine", "terminalConsole", "terminalExecTimeout", "terminalVty", "terminalExecTimeout", "terminalSesLmt", "icamEntity", "icamInst", "icamScale", "nxapiInst", "grpcInst", "grpcGnmi", "imBreakout", "imMod", "imFpP", "sasSas", "sasSvc", "sasSvcInstance", "sasSController", "sasFwSvcPolicy", "sasIpVrf", "sasDom", "commEntity", "commSsh", "commSshKey", "srcintfEntity", "srcintfSsh", "srcintfFtp", "smartcardPasswdEncrypt", "acllogEntity", "acllogInst", "acllogLogCache", "spanErspanOriginIp", "ttagTtagEntity", "ttagTtagIf", "pvlanPrivateVlan", "pvlanVlan", "pvlanIf", "pvlanAccess", "pvlanAccessPromiscuous", "pvlanAccessSecondary", "pvlanTrunk", "pvlanTrunkPromiscuousTable", "pvlanTrunkPromiscuousEntry", "pvlanTrunkSecondaryTable", "pvlanTrunkSecondaryEntry", "pvlanSvi", "ngmvpnEntity", "ngmvpnInst", "ngmvpnDom", "l2ribEntity", "l2ribInst", "l2ribEvpnMACmob", "ngoamEntity", "ngoamInstallAcl", "ngoamLoopDetection", "mplsEntity", "mplsIf"}, SystemSubtreeClassMinVersions)
+	return device.GetSubtree(ctx, dn, []string{"ethpmEntity", "ethpmInst", "ethpmErrDisRecover", "ethpmEvent", "arpEntity", "arpInst", "arpDom", "arpIf", "arpVpc", "arpVpcDom", "ndEntity", "ndInst", "ndDom", "ndIf", "ndVpc", "ndVpcDom", "tcpudpEntity", "tcpudpInst", "datetimeClock", "datetimeTimezone", "datetimeSummerT", "dnsEntity", "dnsProf", "dnsDom", "dnsProvider", "dnsDomExt", "dnsHost", "dnsIpv4Host", "dnsIpv6Host", "dnsVrf", "dnsDom", "dnsProvider", "dnsDomExt", "nwVdc", "resmgrLimRes", "vshdCliAlias", "licensemanagerLicenseManager", "licensemanagerInst", "licensemanagerSmartLicensing", "licensemanagerTransportCsluUrl", "bootBoot", "bootImage", "cfsEntity", "cfsInst", "udldEntity", "udldInst", "udldPhysIf", "lacpEntity", "lacpInst", "lacpIf", "l2Macs", "l2Static", "l2StaticEntry", "lldpEntity", "lldpInst", "lldpIf", "cdpEntity", "cdpInst", "cdpIf", "coppEntity", "coppProfile", "coppClass", "coppAcl", "coppExeOptions", "coppIp", "coppIpv6", "coppRdirect", "coppFcoe", "coppIpIcmp", "coppIpv6Icmp", "coppMulticast", "coppProtocol", "coppMPLSoption", "coppPolicy", "coppClassp", "coppPolicerAction", "coppSetCos", "coppSetDscp", "coppPolicerActionExc", "coppLogging", "coppService", "ipqosEntity", "terminalTerminal", "terminalLine", "terminalConsole", "terminalExecTimeout", "terminalVty", "terminalExecTimeout", "terminalSesLmt", "icamEntity", "icamInst", "icamScale", "nxapiInst", "grpcInst", "grpcGnmi", "imBreakout", "imMod", "imFpP", "sasSas", "sasSvc", "sasSvcInstance", "sasSController", "sasFwSvcPolicy", "sasIpVrf", "sasDom", "commEntity", "commSsh", "commSshKey", "srcintfEntity", "srcintfSsh", "srcintfFtp", "smartcardPasswdEncrypt", "acllogEntity", "acllogInst", "acllogLogCache", "spanErspanOriginIp", "ttagTtagEntity", "ttagTtagIf", "pvlanPrivateVlan", "pvlanVlan", "pvlanIf", "pvlanAccess", "pvlanAccessPromiscuous", "pvlanAccessSecondary", "pvlanTrunk", "pvlanTrunkPromiscuousTable", "pvlanTrunkPromiscuousEntry", "pvlanTrunkSecondaryTable", "pvlanTrunkSecondaryEntry", "pvlanSvi", "ngmvpnEntity", "ngmvpnInst", "ngmvpnDom", "mribEntity", "mribInst", "mribDom", "mribConfig", "l2ribEntity", "l2ribInst", "l2ribEvpnMACmob", "ngoamEntity", "ngoamInstallAcl", "ngoamLoopDetection", "mplsEntity", "mplsIf"}, SystemSubtreeClassMinVersions)
 }
 
 // End of section. //template:end types
@@ -3339,6 +3348,83 @@ func (data System) toBody(config System) nxos.Body {
 	{
 		attrs = "{}"
 		childBody := ""
+		childBody, _ = sjson.SetRaw(childBody, "mribEntity.attributes", attrs)
+		parentAttrs := attrs
+		parentPath := childrenPath
+		nestedChildrenPath := "mribEntity.children"
+		_ = nestedChildrenPath
+		prevBody := body
+		body = childBody
+		{
+			attrs = "{}"
+			childBody := ""
+			childBody, _ = sjson.SetRaw(childBody, "mribInst.attributes", attrs)
+			parentAttrs := attrs
+			parentPath := nestedChildrenPath
+			nestedChildrenPath := "mribInst.children"
+			_ = nestedChildrenPath
+			prevBody := body
+			body = childBody
+			{
+				attrs = "{}"
+				attrs, _ = sjson.Set(attrs, "name", "default")
+				childBody := ""
+				childBody, _ = sjson.SetRaw(childBody, "mribDom.attributes", attrs)
+				parentAttrs := attrs
+				parentPath := nestedChildrenPath
+				nestedChildrenPath := "mribDom.children"
+				_ = nestedChildrenPath
+				prevBody := body
+				body = childBody
+				attrs = "{}"
+				if !data.MribMultipathMode.IsUnknown() && !data.MribMultipathMode.IsNull() && !config.MribMultipathMode.IsNull() {
+					attrs, _ = sjson.Set(attrs, "Mode", data.MribMultipathMode.ValueString())
+				}
+				if !data.MribMultipathModeAdminState.IsUnknown() && !data.MribMultipathModeAdminState.IsNull() && !config.MribMultipathModeAdminState.IsNull() {
+					attrs, _ = sjson.Set(attrs, "ModeEnable", data.MribMultipathModeAdminState.ValueString())
+				}
+				if !data.MribHolddownAdminState.IsUnknown() && !data.MribHolddownAdminState.IsNull() && !config.MribHolddownAdminState.IsNull() {
+					attrs, _ = sjson.Set(attrs, "holdEnable", data.MribHolddownAdminState.ValueString())
+				}
+				if !data.MribHolddown.IsUnknown() && !data.MribHolddown.IsNull() && !config.MribHolddown.IsNull() {
+					attrs, _ = sjson.Set(attrs, "holddown", strconv.FormatInt(data.MribHolddown.ValueInt64(), 10))
+				}
+				if !data.MribMfdmBufferRouteSize.IsUnknown() && !data.MribMfdmBufferRouteSize.IsNull() && !config.MribMfdmBufferRouteSize.IsNull() {
+					attrs, _ = sjson.Set(attrs, "mfdmSize", strconv.FormatInt(data.MribMfdmBufferRouteSize.ValueInt64(), 10))
+				}
+				if !data.MribMfdmBufferRouteType.IsUnknown() && !data.MribMfdmBufferRouteType.IsNull() && !config.MribMfdmBufferRouteType.IsNull() {
+					attrs, _ = sjson.Set(attrs, "mfdmType", data.MribMfdmBufferRouteType.ValueString())
+				}
+				if !data.MribMultipathResilient.IsUnknown() && !data.MribMultipathResilient.IsNull() && !config.MribMultipathResilient.IsNull() {
+					attrs, _ = sjson.Set(attrs, "modeResilient", strconv.FormatBool(data.MribMultipathResilient.ValueBool()))
+				}
+				if !data.MribRpfPreferPimNeighbor.IsUnknown() && !data.MribRpfPreferPimNeighbor.IsNull() && !config.MribRpfPreferPimNeighbor.IsNull() {
+					attrs, _ = sjson.Set(attrs, "rpfPreferPimNbr", strconv.FormatBool(data.MribRpfPreferPimNeighbor.ValueBool()))
+				}
+				if attrs != "{}" {
+					body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.mribConfig.attributes", attrs)
+				}
+				childBody = body
+				body = prevBody
+				if parentAttrs != "{}" || gjson.Get(childBody, "mribDom.children").Exists() {
+					body, _ = sjson.SetRaw(body, parentPath+".-1", childBody)
+				}
+			}
+			childBody = body
+			body = prevBody
+			if parentAttrs != "{}" || gjson.Get(childBody, "mribInst.children").Exists() {
+				body, _ = sjson.SetRaw(body, parentPath+".-1", childBody)
+			}
+		}
+		childBody = body
+		body = prevBody
+		if parentAttrs != "{}" || gjson.Get(childBody, "mribEntity.children").Exists() {
+			body, _ = sjson.SetRaw(body, parentPath+".-1", childBody)
+		}
+	}
+	{
+		attrs = "{}"
+		childBody := ""
 		childBody, _ = sjson.SetRaw(childBody, "l2ribEntity.attributes", attrs)
 		parentAttrs := attrs
 		parentPath := childrenPath
@@ -5776,6 +5862,66 @@ func (data *System) fromBody(res gjson.Result) {
 					return true
 				},
 			)
+		}
+	}
+	{
+		var rmribEntity gjson.Result
+		res.Get(data.getClassName() + ".children").ForEach(
+			func(_, v gjson.Result) bool {
+				rnValue := v.Get("mribEntity.attributes.rn").String()
+				if rnValue == "mrib" {
+					rmribEntity = v
+					return false
+				}
+				return true
+			},
+		)
+		{
+			var rmribInst gjson.Result
+			rmribEntity.Get("mribEntity.children").ForEach(
+				func(_, v gjson.Result) bool {
+					rnValue := v.Get("mribInst.attributes.rn").String()
+					if rnValue == "inst" {
+						rmribInst = v
+						return false
+					}
+					return true
+				},
+			)
+			{
+				var rmribDom gjson.Result
+				rmribInst.Get("mribInst.children").ForEach(
+					func(_, v gjson.Result) bool {
+						rnValue := v.Get("mribDom.attributes.rn").String()
+						if rnValue == "dom-default" {
+							rmribDom = v
+							return false
+						}
+						return true
+					},
+				)
+				{
+					var rmribConfig gjson.Result
+					rmribDom.Get("mribDom.children").ForEach(
+						func(_, v gjson.Result) bool {
+							rnValue := v.Get("mribConfig.attributes.rn").String()
+							if rnValue == "config" {
+								rmribConfig = v
+								return false
+							}
+							return true
+						},
+					)
+					data.MribMultipathMode = types.StringValue(rmribConfig.Get("mribConfig.attributes.Mode").String())
+					data.MribMultipathModeAdminState = types.StringValue(rmribConfig.Get("mribConfig.attributes.ModeEnable").String())
+					data.MribHolddownAdminState = types.StringValue(rmribConfig.Get("mribConfig.attributes.holdEnable").String())
+					data.MribHolddown = types.Int64Value(rmribConfig.Get("mribConfig.attributes.holddown").Int())
+					data.MribMfdmBufferRouteSize = types.Int64Value(rmribConfig.Get("mribConfig.attributes.mfdmSize").Int())
+					data.MribMfdmBufferRouteType = types.StringValue(rmribConfig.Get("mribConfig.attributes.mfdmType").String())
+					data.MribMultipathResilient = types.BoolValue(helpers.ParseNxosBoolean(rmribConfig.Get("mribConfig.attributes.modeResilient").String()))
+					data.MribRpfPreferPimNeighbor = types.BoolValue(helpers.ParseNxosBoolean(rmribConfig.Get("mribConfig.attributes.rpfPreferPimNbr").String()))
+				}
+			}
 		}
 	}
 	{
@@ -9517,6 +9663,96 @@ func (data *System) updateFromBody(res gjson.Result) {
 			data.NgmvpnVrfs[key] = item
 		}
 	}
+	var rmribEntity gjson.Result
+	res.Get(data.getClassName() + ".children").ForEach(
+		func(_, v gjson.Result) bool {
+			rnValue := v.Get("mribEntity.attributes.rn").String()
+			if rnValue == "mrib" {
+				rmribEntity = v
+				return false
+			}
+			return true
+		},
+	)
+	{
+		var rmribInst gjson.Result
+		rmribEntity.Get("mribEntity.children").ForEach(
+			func(_, v gjson.Result) bool {
+				rnValue := v.Get("mribInst.attributes.rn").String()
+				if rnValue == "inst" {
+					rmribInst = v
+					return false
+				}
+				return true
+			},
+		)
+		{
+			var rmribDom gjson.Result
+			rmribInst.Get("mribInst.children").ForEach(
+				func(_, v gjson.Result) bool {
+					rnValue := v.Get("mribDom.attributes.rn").String()
+					if rnValue == "dom-default" {
+						rmribDom = v
+						return false
+					}
+					return true
+				},
+			)
+			{
+				var rmribConfig gjson.Result
+				rmribDom.Get("mribDom.children").ForEach(
+					func(_, v gjson.Result) bool {
+						rnValue := v.Get("mribConfig.attributes.rn").String()
+						if rnValue == "config" {
+							rmribConfig = v
+							return false
+						}
+						return true
+					},
+				)
+				if !data.MribMultipathMode.IsNull() {
+					data.MribMultipathMode = types.StringValue(rmribConfig.Get("mribConfig.attributes.Mode").String())
+				} else {
+					data.MribMultipathMode = types.StringNull()
+				}
+				if !data.MribMultipathModeAdminState.IsNull() {
+					data.MribMultipathModeAdminState = types.StringValue(rmribConfig.Get("mribConfig.attributes.ModeEnable").String())
+				} else {
+					data.MribMultipathModeAdminState = types.StringNull()
+				}
+				if !data.MribHolddownAdminState.IsNull() {
+					data.MribHolddownAdminState = types.StringValue(rmribConfig.Get("mribConfig.attributes.holdEnable").String())
+				} else {
+					data.MribHolddownAdminState = types.StringNull()
+				}
+				if !data.MribHolddown.IsNull() {
+					data.MribHolddown = types.Int64Value(rmribConfig.Get("mribConfig.attributes.holddown").Int())
+				} else {
+					data.MribHolddown = types.Int64Null()
+				}
+				if !data.MribMfdmBufferRouteSize.IsNull() {
+					data.MribMfdmBufferRouteSize = types.Int64Value(rmribConfig.Get("mribConfig.attributes.mfdmSize").Int())
+				} else {
+					data.MribMfdmBufferRouteSize = types.Int64Null()
+				}
+				if !data.MribMfdmBufferRouteType.IsNull() {
+					data.MribMfdmBufferRouteType = types.StringValue(rmribConfig.Get("mribConfig.attributes.mfdmType").String())
+				} else {
+					data.MribMfdmBufferRouteType = types.StringNull()
+				}
+				if !data.MribMultipathResilient.IsNull() {
+					data.MribMultipathResilient = types.BoolValue(helpers.ParseNxosBoolean(rmribConfig.Get("mribConfig.attributes.modeResilient").String()))
+				} else {
+					data.MribMultipathResilient = types.BoolNull()
+				}
+				if !data.MribRpfPreferPimNeighbor.IsNull() {
+					data.MribRpfPreferPimNeighbor = types.BoolValue(helpers.ParseNxosBoolean(rmribConfig.Get("mribConfig.attributes.rpfPreferPimNbr").String()))
+				} else {
+					data.MribRpfPreferPimNeighbor = types.BoolNull()
+				}
+			}
+		}
+	}
 	var rl2ribEntity gjson.Result
 	res.Get(data.getClassName() + ".children").ForEach(
 		func(_, v gjson.Result) bool {
@@ -11299,6 +11535,98 @@ func (data System) toDeleteBody() nxos.Body {
 		siblingsPath := childrenPath
 		childIndex := len(gjson.Get(body, siblingsPath).Array())
 		entryPath := siblingsPath + "." + strconv.Itoa(childIndex)
+		childBodyPath := entryPath + ".mribEntity"
+		if childBody == "" {
+			childBody = "{}"
+		}
+		body, _ = sjson.SetRaw(body, childBodyPath+".attributes", childBody)
+		nestedChildrenPath := childBodyPath + ".children"
+		_ = nestedChildrenPath
+		{
+			childBody := ""
+			hasAttributes := childBody != ""
+			siblingsPath := nestedChildrenPath
+			childIndex := len(gjson.Get(body, siblingsPath).Array())
+			entryPath := siblingsPath + "." + strconv.Itoa(childIndex)
+			childBodyPath := entryPath + ".mribInst"
+			if childBody == "" {
+				childBody = "{}"
+			}
+			body, _ = sjson.SetRaw(body, childBodyPath+".attributes", childBody)
+			nestedChildrenPath := childBodyPath + ".children"
+			_ = nestedChildrenPath
+			{
+				childBody := ""
+				hasAttributes := childBody != ""
+				siblingsPath := nestedChildrenPath
+				childIndex := len(gjson.Get(body, siblingsPath).Array())
+				entryPath := siblingsPath + "." + strconv.Itoa(childIndex)
+				childBodyPath := entryPath + ".mribDom"
+				if childBody == "" {
+					childBody = "{}"
+				}
+				body, _ = sjson.SetRaw(body, childBodyPath+".attributes", childBody)
+				nestedChildrenPath := childBodyPath + ".children"
+				_ = nestedChildrenPath
+				{
+					childBody := ""
+					if !data.MribMultipathMode.IsNull() {
+						childBody, _ = sjson.Set(childBody, "Mode", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !data.MribMultipathModeAdminState.IsNull() {
+						childBody, _ = sjson.Set(childBody, "ModeEnable", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !data.MribHolddownAdminState.IsNull() {
+						childBody, _ = sjson.Set(childBody, "holdEnable", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !data.MribHolddown.IsNull() {
+						childBody, _ = sjson.Set(childBody, "holddown", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !data.MribMfdmBufferRouteSize.IsNull() {
+						childBody, _ = sjson.Set(childBody, "mfdmSize", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !data.MribMfdmBufferRouteType.IsNull() {
+						childBody, _ = sjson.Set(childBody, "mfdmType", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !data.MribMultipathResilient.IsNull() {
+						childBody, _ = sjson.Set(childBody, "modeResilient", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if !data.MribRpfPreferPimNeighbor.IsNull() {
+						childBody, _ = sjson.Set(childBody, "rpfPreferPimNbr", "DME_UNSET_PROPERTY_MARKER")
+					}
+					if childBody != "" {
+						childIndex := len(gjson.Get(body, nestedChildrenPath).Array())
+						childBodyPath := nestedChildrenPath + "." + strconv.Itoa(childIndex) + ".mribConfig"
+						body, _ = sjson.SetRaw(body, childBodyPath+".attributes", childBody)
+					}
+				}
+				if !hasAttributes && len(gjson.Get(body, nestedChildrenPath).Array()) == 0 {
+					body, _ = sjson.Delete(body, entryPath)
+					if len(gjson.Get(body, siblingsPath).Array()) == 0 {
+						body, _ = sjson.Delete(body, siblingsPath)
+					}
+				}
+			}
+			if !hasAttributes && len(gjson.Get(body, nestedChildrenPath).Array()) == 0 {
+				body, _ = sjson.Delete(body, entryPath)
+				if len(gjson.Get(body, siblingsPath).Array()) == 0 {
+					body, _ = sjson.Delete(body, siblingsPath)
+				}
+			}
+		}
+		if !hasAttributes && len(gjson.Get(body, nestedChildrenPath).Array()) == 0 {
+			body, _ = sjson.Delete(body, entryPath)
+			if len(gjson.Get(body, siblingsPath).Array()) == 0 {
+				body, _ = sjson.Delete(body, siblingsPath)
+			}
+		}
+	}
+	{
+		childBody := ""
+		hasAttributes := childBody != ""
+		siblingsPath := childrenPath
+		childIndex := len(gjson.Get(body, siblingsPath).Array())
+		entryPath := siblingsPath + "." + strconv.Itoa(childIndex)
 		childBodyPath := entryPath + ".l2ribEntity"
 		if childBody == "" {
 			childBody = "{}"
@@ -11936,6 +12264,22 @@ func (data System) managedDns() map[string]bool {
 			for key, child := range data.NgmvpnVrfs {
 				ngmvpnDomDn := ngmvpnInstDn + "/" + child.getRn(key)
 				dns[ngmvpnDomDn] = true
+			}
+		}
+	}
+	if !(data.MribMultipathMode.IsNull() && data.MribMultipathModeAdminState.IsNull() && data.MribHolddownAdminState.IsNull() && data.MribHolddown.IsNull() && data.MribMfdmBufferRouteSize.IsNull() && data.MribMfdmBufferRouteType.IsNull() && data.MribMultipathResilient.IsNull() && data.MribRpfPreferPimNeighbor.IsNull()) {
+		mribEntityDn := dn + "/" + "mrib"
+		dns[mribEntityDn] = true
+		if !(data.MribMultipathMode.IsNull() && data.MribMultipathModeAdminState.IsNull() && data.MribHolddownAdminState.IsNull() && data.MribHolddown.IsNull() && data.MribMfdmBufferRouteSize.IsNull() && data.MribMfdmBufferRouteType.IsNull() && data.MribMultipathResilient.IsNull() && data.MribRpfPreferPimNeighbor.IsNull()) {
+			mribInstDn := mribEntityDn + "/" + "inst"
+			dns[mribInstDn] = true
+			if !(data.MribMultipathMode.IsNull() && data.MribMultipathModeAdminState.IsNull() && data.MribHolddownAdminState.IsNull() && data.MribHolddown.IsNull() && data.MribMfdmBufferRouteSize.IsNull() && data.MribMfdmBufferRouteType.IsNull() && data.MribMultipathResilient.IsNull() && data.MribRpfPreferPimNeighbor.IsNull()) {
+				mribDomDn := mribInstDn + "/" + "dom-default"
+				dns[mribDomDn] = true
+				if !(data.MribMultipathMode.IsNull() && data.MribMultipathModeAdminState.IsNull() && data.MribHolddownAdminState.IsNull() && data.MribHolddown.IsNull() && data.MribMfdmBufferRouteSize.IsNull() && data.MribMfdmBufferRouteType.IsNull() && data.MribMultipathResilient.IsNull() && data.MribRpfPreferPimNeighbor.IsNull()) {
+					mribConfigDn := mribDomDn + "/" + "config"
+					dns[mribConfigDn] = true
+				}
 			}
 		}
 	}
@@ -14546,6 +14890,78 @@ func (data System) toResetBody(preexisting map[string]bool) nxos.Body {
 			if ngmvpnEntityBody != "" {
 				ngmvpnEntityBody, _ = sjson.Set(ngmvpnEntityBody, "ngmvpnEntity.attributes.rn", ngmvpnEntityRn)
 				body, _ = sjson.SetRaw(body, "topSystem.children.-1", ngmvpnEntityBody)
+			}
+		}
+	}
+	if !(data.MribMultipathMode.IsNull() && data.MribMultipathModeAdminState.IsNull() && data.MribHolddownAdminState.IsNull() && data.MribHolddown.IsNull() && data.MribMfdmBufferRouteSize.IsNull() && data.MribMfdmBufferRouteType.IsNull() && data.MribMultipathResilient.IsNull() && data.MribRpfPreferPimNeighbor.IsNull()) {
+		mribEntityRn := "mrib"
+		mribEntityDn := dn + "/" + mribEntityRn
+		_ = mribEntityDn
+		{
+			mribEntityBody := ""
+			if !(data.MribMultipathMode.IsNull() && data.MribMultipathModeAdminState.IsNull() && data.MribHolddownAdminState.IsNull() && data.MribHolddown.IsNull() && data.MribMfdmBufferRouteSize.IsNull() && data.MribMfdmBufferRouteType.IsNull() && data.MribMultipathResilient.IsNull() && data.MribRpfPreferPimNeighbor.IsNull()) {
+				mribInstRn := "inst"
+				mribInstDn := mribEntityDn + "/" + mribInstRn
+				_ = mribInstDn
+				{
+					mribInstBody := ""
+					if !(data.MribMultipathMode.IsNull() && data.MribMultipathModeAdminState.IsNull() && data.MribHolddownAdminState.IsNull() && data.MribHolddown.IsNull() && data.MribMfdmBufferRouteSize.IsNull() && data.MribMfdmBufferRouteType.IsNull() && data.MribMultipathResilient.IsNull() && data.MribRpfPreferPimNeighbor.IsNull()) {
+						mribDomRn := "dom-default"
+						mribDomDn := mribInstDn + "/" + mribDomRn
+						_ = mribDomDn
+						{
+							mribDomBody := ""
+							if !(data.MribMultipathMode.IsNull() && data.MribMultipathModeAdminState.IsNull() && data.MribHolddownAdminState.IsNull() && data.MribHolddown.IsNull() && data.MribMfdmBufferRouteSize.IsNull() && data.MribMfdmBufferRouteType.IsNull() && data.MribMultipathResilient.IsNull() && data.MribRpfPreferPimNeighbor.IsNull()) {
+								mribConfigRn := "config"
+								mribConfigDn := mribDomDn + "/" + mribConfigRn
+								_ = mribConfigDn
+								{
+									mribConfigBody := ""
+									if !data.MribMultipathMode.IsNull() {
+										mribConfigBody, _ = sjson.Set(mribConfigBody, "mribConfig.attributes.Mode", "DME_UNSET_PROPERTY_MARKER")
+									}
+									if !data.MribMultipathModeAdminState.IsNull() {
+										mribConfigBody, _ = sjson.Set(mribConfigBody, "mribConfig.attributes.ModeEnable", "DME_UNSET_PROPERTY_MARKER")
+									}
+									if !data.MribHolddownAdminState.IsNull() {
+										mribConfigBody, _ = sjson.Set(mribConfigBody, "mribConfig.attributes.holdEnable", "DME_UNSET_PROPERTY_MARKER")
+									}
+									if !data.MribHolddown.IsNull() {
+										mribConfigBody, _ = sjson.Set(mribConfigBody, "mribConfig.attributes.holddown", "DME_UNSET_PROPERTY_MARKER")
+									}
+									if !data.MribMfdmBufferRouteSize.IsNull() {
+										mribConfigBody, _ = sjson.Set(mribConfigBody, "mribConfig.attributes.mfdmSize", "DME_UNSET_PROPERTY_MARKER")
+									}
+									if !data.MribMfdmBufferRouteType.IsNull() {
+										mribConfigBody, _ = sjson.Set(mribConfigBody, "mribConfig.attributes.mfdmType", "DME_UNSET_PROPERTY_MARKER")
+									}
+									if !data.MribMultipathResilient.IsNull() {
+										mribConfigBody, _ = sjson.Set(mribConfigBody, "mribConfig.attributes.modeResilient", "DME_UNSET_PROPERTY_MARKER")
+									}
+									if !data.MribRpfPreferPimNeighbor.IsNull() {
+										mribConfigBody, _ = sjson.Set(mribConfigBody, "mribConfig.attributes.rpfPreferPimNbr", "DME_UNSET_PROPERTY_MARKER")
+									}
+									if mribConfigBody != "" {
+										mribConfigBody, _ = sjson.Set(mribConfigBody, "mribConfig.attributes.rn", mribConfigRn)
+										mribDomBody, _ = sjson.SetRaw(mribDomBody, "mribDom.children.-1", mribConfigBody)
+									}
+								}
+							}
+							if mribDomBody != "" {
+								mribDomBody, _ = sjson.Set(mribDomBody, "mribDom.attributes.rn", mribDomRn)
+								mribInstBody, _ = sjson.SetRaw(mribInstBody, "mribInst.children.-1", mribDomBody)
+							}
+						}
+					}
+					if mribInstBody != "" {
+						mribInstBody, _ = sjson.Set(mribInstBody, "mribInst.attributes.rn", mribInstRn)
+						mribEntityBody, _ = sjson.SetRaw(mribEntityBody, "mribEntity.children.-1", mribInstBody)
+					}
+				}
+			}
+			if mribEntityBody != "" {
+				mribEntityBody, _ = sjson.Set(mribEntityBody, "mribEntity.attributes.rn", mribEntityRn)
+				body, _ = sjson.SetRaw(body, "topSystem.children.-1", mribEntityBody)
 			}
 		}
 	}
@@ -17555,6 +17971,38 @@ func (data System) toBodyWithDeletes(ctx context.Context, state System, config S
 					}
 				}
 			}
+		}
+		if !state.MribMultipathMode.IsNull() && config.MribMultipathMode.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "mribEntity")+".children", "mribInst")+".children", "mribDom")+".children", "mribConfig")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"Mode", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.MribMultipathModeAdminState.IsNull() && config.MribMultipathModeAdminState.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "mribEntity")+".children", "mribInst")+".children", "mribDom")+".children", "mribConfig")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"ModeEnable", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.MribHolddownAdminState.IsNull() && config.MribHolddownAdminState.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "mribEntity")+".children", "mribInst")+".children", "mribDom")+".children", "mribConfig")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"holdEnable", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.MribHolddown.IsNull() && config.MribHolddown.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "mribEntity")+".children", "mribInst")+".children", "mribDom")+".children", "mribConfig")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"holddown", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.MribMfdmBufferRouteSize.IsNull() && config.MribMfdmBufferRouteSize.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "mribEntity")+".children", "mribInst")+".children", "mribDom")+".children", "mribConfig")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"mfdmSize", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.MribMfdmBufferRouteType.IsNull() && config.MribMfdmBufferRouteType.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "mribEntity")+".children", "mribInst")+".children", "mribDom")+".children", "mribConfig")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"mfdmType", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.MribMultipathResilient.IsNull() && config.MribMultipathResilient.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "mribEntity")+".children", "mribInst")+".children", "mribDom")+".children", "mribConfig")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"modeResilient", "DME_UNSET_PROPERTY_MARKER")
+		}
+		if !state.MribRpfPreferPimNeighbor.IsNull() && config.MribRpfPreferPimNeighbor.IsNull() {
+			unsetPath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "mribEntity")+".children", "mribInst")+".children", "mribDom")+".children", "mribConfig")
+			body.Str, _ = sjson.Set(body.Str, unsetPath+".attributes."+"rpfPreferPimNbr", "DME_UNSET_PROPERTY_MARKER")
 		}
 		if !state.L2ribDuplicateMacDetectionDuration.IsNull() && config.L2ribDuplicateMacDetectionDuration.IsNull() {
 			unsetPath := helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, helpers.EnsureChildPath(&body.Str, bodyPath, "l2ribEntity")+".children", "l2ribInst")+".children", "l2ribEvpnMACmob")

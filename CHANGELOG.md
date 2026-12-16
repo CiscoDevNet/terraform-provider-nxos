@@ -1,3 +1,10 @@
+## 0.24.0
+
+- Add NetFlow configuration (`sys/hwtelemetry/netflow`), including RTP settings (`netflow_rtp_*`) and NetFlow instances (`netflow_instances`) with flow timeout, records, exporters, monitors, profiles and interface attachments (`forward_instance_targets`), to `nxos_hardware_telemetry` resource and data source
+- Add NGOAM loop detection disabled VLANs and ports (`ngoam_loop_detection_disabled_vlans`) to `nxos_system` resource and data source
+- Add MRIB settings (`mrib_multipath_mode`, `mrib_multipath_mode_admin_state`, `mrib_multipath_resilient`, `mrib_holddown_admin_state`, `mrib_holddown`, `mrib_mfdm_buffer_route_size`, `mrib_mfdm_buffer_route_type`, `mrib_rpf_prefer_pim_neighbor`) to `nxos_system` resource and data source
+- BREAKING CHANGE: Change `depth` attribute of `nxos_telemetry` sensor paths from a number to a string, to support `unbounded` (e.g., `depth = "unbounded"` or `depth = "1"`), which the device returns for `depth unbounded` and which previously caused a permanent diff
+
 ## 0.23.1
 
 - The provider no longer fails to configure if `username`, `password` or `url` (or the `NXOS_USERNAME`, `NXOS_PASSWORD` and `NXOS_URL` environment variables) are missing; an error is reported only once a resource, data source or action uses a device without them, e.g. a configuration with `devices = []` or without resource instances needs no credentials

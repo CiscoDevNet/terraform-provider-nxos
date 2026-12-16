@@ -1,1 +1,0 @@
-- Add NetFlow configuration (`sys/hwtelemetry/netflow`), including RTP settings (`netflow_rtp_*`) and NetFlow instances (`netflow_instances`) with flow timeout, records, exporters, monitors, profiles and interface attachments (`forward_instance_targets`), to `nxos_hardware_telemetry` resource and data source

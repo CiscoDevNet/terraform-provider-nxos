@@ -98,6 +98,46 @@ func TestNxos_EnsureChildPath(t *testing.T) {
 	}
 }
 
+func TestNxos_SetStaticValues(t *testing.T) {
+	values := map[string]map[string]string{
+		"e/i/d": {"name": "default"},
+	}
+	cases := []struct {
+		name     string
+		body     string
+		expected string
+	}{
+		{
+			name:     "nested object",
+			body:     `{"r":{"attributes":{},"children":[{"e":{"attributes":{"rn":"e"},"children":[{"i":{"attributes":{"rn":"i"},"children":[{"d":{"attributes":{"rn":"d-default"},"children":[{"c":{"attributes":{"x":"1"}}}]}}]}}]}}]}}`,
+			expected: `{"r":{"attributes":{},"children":[{"e":{"attributes":{"rn":"e"},"children":[{"i":{"attributes":{"rn":"i"},"children":[{"d":{"attributes":{"rn":"d-default","name":"default"},"children":[{"c":{"attributes":{"x":"1"}}}]}}]}}]}}]}}`,
+		},
+		{
+			name:     "deleted object",
+			body:     `{"r":{"attributes":{},"children":[{"e":{"attributes":{},"children":[{"i":{"attributes":{},"children":[{"d":{"attributes":{"status":"deleted"}}}]}}]}}]}}`,
+			expected: `{"r":{"attributes":{},"children":[{"e":{"attributes":{},"children":[{"i":{"attributes":{},"children":[{"d":{"attributes":{"status":"deleted"}}}]}}]}}]}}`,
+		},
+		{
+			name:     "same class at another path",
+			body:     `{"r":{"attributes":{},"children":[{"d":{"attributes":{}}}]}}`,
+			expected: `{"r":{"attributes":{},"children":[{"d":{"attributes":{}}}]}}`,
+		},
+		{
+			name:     "other root class",
+			body:     `{"x":{"attributes":{}}}`,
+			expected: `{"x":{"attributes":{}}}`,
+		},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			out := SetStaticValues(c.body, "r", values)
+			if out != c.expected {
+				t.Fatalf("Error matching output and expected:\n%s\n%s", out, c.expected)
+			}
+		})
+	}
+}
+
 func TestNxos_SplitSeparateRequestBody(t *testing.T) {
 	udf := SeparateRequest{Attributes: map[string]map[string]string{
 		"platformUdf": {"qualifyRacl": "DME_UNSET_PROPERTY_MARKER", "qualifyVacl": "DME_UNSET_PROPERTY_MARKER"},

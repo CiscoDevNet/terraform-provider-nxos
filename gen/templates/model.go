@@ -200,6 +200,17 @@ var {{camelCase .Name}}SeparateRequest = helpers.SeparateRequest{
 // {{camelCase .Name}}ListClasses holds the list child classes of the resource.
 var {{camelCase .Name}}ListClasses = map[string]bool{ {{- range $i, $c := allListClassNames .ChildClasses}}{{if $i}}, {{end}}"{{$c}}": true{{end -}} }
 
+{{if staticValueClasses .ChildClasses -}}
+// {{camelCase .Name}}StaticValues holds the static attribute values of child classes, keyed by the path of class names
+// below the root object. They are set on every object of these classes in a body, as the device rejects requests
+// without some of them (e.g. naming properties), also when they only reset attributes.
+var {{camelCase .Name}}StaticValues = map[string]map[string]string{
+	{{- range staticValueClasses .ChildClasses}}
+	"{{.Path}}": { {{- range $i, $a := .Values}}{{if $i}}, {{end}}"{{$a.NxosName}}": "{{$a.Value}}"{{end -}} },
+	{{- end}}
+}
+
+{{end -}}
 // get{{camelCase .Name}}Tree reads the object together with the subtree of all classes managed by the resource and the data source.
 func get{{camelCase .Name}}Tree(ctx context.Context, device *NxosProviderDataDevice, dn string) (nxos.Res, error) {
 	{{- if .ChildClasses}}
@@ -1233,6 +1244,9 @@ func (data {{camelCase .Name}}) toDeleteBody() nxos.Body {
 	childrenPath := data.getClassName() + ".children"
 	{{- template "toDeleteBodyChildrenTemplate" (makeMap "Children" .ChildClasses "ChildrenPathVar" "childrenPath")}}
 	{{- end}}
+	{{- if staticValueClasses .ChildClasses}}
+	body = helpers.SetStaticValues(body, data.getClassName(), {{camelCase .Name}}StaticValues)
+	{{- end}}
 	{{- end}}
 
 	return nxos.Body{Str: body}
@@ -1427,6 +1441,9 @@ func (data {{camelCase .Name}}) toResetBody(preexisting map[string]bool) nxos.Bo
 	}
 	{{- if .ChildClasses}}
 	{{- template "resetChildrenTemplate" (makeMap "Children" .ChildClasses "DataVar" "data" "ParentDn" "dn" "BodyVar" "body" "ChildrenPath" (printf "%s.children" .ClassName) "RnArgs" (rnFormatArgs "data" .Attributes) "Level" "")}}
+	{{- end}}
+	{{- if staticValueClasses .ChildClasses}}
+	body = helpers.SetStaticValues(body, "{{.ClassName}}", {{camelCase .Name}}StaticValues)
 	{{- end}}
 
 	return nxos.Body{Str: body}
@@ -1789,6 +1806,10 @@ func (data {{camelCase .Name}}) toBodyWithDeletes(ctx context.Context, state {{c
 	if !importing {
 	{{- template "toBodyUnsetChildAttrsTemplate" (makeMap "Children" .ChildClasses "ParentDn" "data.getDn()" "StateVar" "state" "ConfigVar" "config" "BodyPathExpr" "bodyPath" "EnsurePathExpr" "bodyPath" "Level" "")}}
 	}
+	{{- end}}
+
+	{{- if staticValueClasses .ChildClasses}}
+	body.Str = helpers.SetStaticValues(body.Str, data.getClassName(), {{camelCase .Name}}StaticValues)
 	{{- end}}
 
 	{{if hasAutoDeleteOnEmpty .ChildClasses -}}

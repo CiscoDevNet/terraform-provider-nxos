@@ -449,6 +449,40 @@ var functions = template.FuncMap{
 	"testCond":                  TestCond,
 	"testChildClasses":          TestChildClasses,
 	"deleteValue":               DeleteValue,
+	"staticValueClasses":        StaticValueClasses,
+}
+
+// StaticValueClass holds the static attribute values (attributes with a value) of a child class, keyed by
+// the path of class names from the root object to the class, e.g. "mribEntity/mribInst/mribDom".
+type StaticValueClass struct {
+	Path   string
+	Values []YamlConfigAttribute
+}
+
+// StaticValueClasses recursively collects the child classes that have static attribute values.
+func StaticValueClasses(children []YamlConfigChildClass) []StaticValueClass {
+	return staticValueClasses(children, "")
+}
+
+func staticValueClasses(children []YamlConfigChildClass, parentPath string) []StaticValueClass {
+	var classes []StaticValueClass
+	for _, c := range children {
+		path := c.ClassName
+		if parentPath != "" {
+			path = parentPath + "/" + c.ClassName
+		}
+		var values []YamlConfigAttribute
+		for _, a := range c.Attributes {
+			if a.Value != "" && !a.Id {
+				values = append(values, a)
+			}
+		}
+		if len(values) > 0 {
+			classes = append(classes, StaticValueClass{Path: path, Values: values})
+		}
+		classes = append(classes, staticValueClasses(c.ChildClasses, path)...)
+	}
+	return classes
 }
 
 // AllChildClassNames recursively collects all child class names.

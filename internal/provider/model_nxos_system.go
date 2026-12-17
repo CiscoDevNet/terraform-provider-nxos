@@ -646,6 +646,13 @@ var SystemMinVersions = map[string]helpers.MinVersion{
 // SystemListClasses holds the list child classes of the resource.
 var SystemListClasses = map[string]bool{"ethpmEvent": true, "arpDom": true, "arpIf": true, "arpVpcDom": true, "ndDom": true, "ndIf": true, "ndVpcDom": true, "dnsProf": true, "dnsProvider": true, "dnsDomExt": true, "dnsHost": true, "dnsVrf": true, "nwVdc": true, "vshdCliAlias": true, "udldPhysIf": true, "lacpIf": true, "l2StaticEntry": true, "lldpIf": true, "cdpIf": true, "coppClass": true, "coppAcl": true, "coppExeOptions": true, "coppIpIcmp": true, "coppIpv6Icmp": true, "coppMulticast": true, "coppProtocol": true, "coppPolicy": true, "coppClassp": true, "coppPolicerAction": true, "coppSetCos": true, "coppLogging": true, "coppService": true, "imMod": true, "imFpP": true, "sasSvcInstance": true, "sasDom": true, "commSshKey": true, "srcintfSsh": true, "srcintfFtp": true, "ttagTtagIf": true, "pvlanVlan": true, "pvlanIf": true, "pvlanTrunkPromiscuousEntry": true, "pvlanTrunkSecondaryEntry": true, "pvlanSvi": true, "ngmvpnDom": true, "ngoamDisabled": true, "mplsIf": true}
 
+// SystemStaticValues holds the static attribute values of child classes, keyed by the path of class names
+// below the root object. They are set on every object of these classes in a body, as the device rejects requests
+// without some of them (e.g. naming properties), also when they only reset attributes.
+var SystemStaticValues = map[string]map[string]string{
+	"mribEntity/mribInst/mribDom": {"name": "default"},
+}
+
 // getSystemTree reads the object together with the subtree of all classes managed by the resource and the data source.
 func getSystemTree(ctx context.Context, device *NxosProviderDataDevice, dn string) (nxos.Res, error) {
 	return device.GetSubtree(ctx, dn, []string{"ethpmEntity", "ethpmInst", "ethpmErrDisRecover", "ethpmEvent", "arpEntity", "arpInst", "arpDom", "arpIf", "arpVpc", "arpVpcDom", "ndEntity", "ndInst", "ndDom", "ndIf", "ndVpc", "ndVpcDom", "tcpudpEntity", "tcpudpInst", "datetimeClock", "datetimeTimezone", "datetimeSummerT", "dnsEntity", "dnsProf", "dnsDom", "dnsProvider", "dnsDomExt", "dnsHost", "dnsIpv4Host", "dnsIpv6Host", "dnsVrf", "dnsDom", "dnsProvider", "dnsDomExt", "nwVdc", "resmgrLimRes", "vshdCliAlias", "licensemanagerLicenseManager", "licensemanagerInst", "licensemanagerSmartLicensing", "licensemanagerTransportCsluUrl", "bootBoot", "bootImage", "cfsEntity", "cfsInst", "udldEntity", "udldInst", "udldPhysIf", "lacpEntity", "lacpInst", "lacpIf", "l2Macs", "l2Static", "l2StaticEntry", "lldpEntity", "lldpInst", "lldpIf", "cdpEntity", "cdpInst", "cdpIf", "coppEntity", "coppProfile", "coppClass", "coppAcl", "coppExeOptions", "coppIp", "coppIpv6", "coppRdirect", "coppFcoe", "coppIpIcmp", "coppIpv6Icmp", "coppMulticast", "coppProtocol", "coppMPLSoption", "coppPolicy", "coppClassp", "coppPolicerAction", "coppSetCos", "coppSetDscp", "coppPolicerActionExc", "coppLogging", "coppService", "ipqosEntity", "terminalTerminal", "terminalLine", "terminalConsole", "terminalExecTimeout", "terminalVty", "terminalExecTimeout", "terminalSesLmt", "icamEntity", "icamInst", "icamScale", "nxapiInst", "grpcInst", "grpcGnmi", "imBreakout", "imMod", "imFpP", "sasSas", "sasSvc", "sasSvcInstance", "sasSController", "sasFwSvcPolicy", "sasIpVrf", "sasDom", "commEntity", "commSsh", "commSshKey", "srcintfEntity", "srcintfSsh", "srcintfFtp", "smartcardPasswdEncrypt", "acllogEntity", "acllogInst", "acllogLogCache", "spanErspanOriginIp", "ttagTtagEntity", "ttagTtagIf", "pvlanPrivateVlan", "pvlanVlan", "pvlanIf", "pvlanAccess", "pvlanAccessPromiscuous", "pvlanAccessSecondary", "pvlanTrunk", "pvlanTrunkPromiscuousTable", "pvlanTrunkPromiscuousEntry", "pvlanTrunkSecondaryTable", "pvlanTrunkSecondaryEntry", "pvlanSvi", "ngmvpnEntity", "ngmvpnInst", "ngmvpnDom", "mribEntity", "mribInst", "mribDom", "mribConfig", "l2ribEntity", "l2ribInst", "l2ribEvpnMACmob", "ngoamEntity", "ngoamInstallAcl", "ngoamLoopDetection", "ngoamDisabled", "mplsEntity", "mplsIf"}, SystemSubtreeClassMinVersions)
@@ -11792,6 +11799,7 @@ func (data System) toDeleteBody() nxos.Body {
 		deleteBody, _ = sjson.Set(deleteBody, "mplsEntity.attributes.status", "deleted")
 		body, _ = sjson.SetRaw(body, childrenPath+".-1", deleteBody)
 	}
+	body = helpers.SetStaticValues(body, data.getClassName(), SystemStaticValues)
 
 	return nxos.Body{Str: body}
 }
@@ -15197,6 +15205,7 @@ func (data System) toResetBody(preexisting map[string]bool) nxos.Body {
 			}
 		}
 	}
+	body = helpers.SetStaticValues(body, "topSystem", SystemStaticValues)
 
 	return nxos.Body{Str: body}
 }
@@ -18198,6 +18207,7 @@ func (data System) toBodyWithDeletes(ctx context.Context, state System, config S
 			}
 		}
 	}
+	body.Str = helpers.SetStaticValues(body.Str, data.getClassName(), SystemStaticValues)
 
 	return body
 }

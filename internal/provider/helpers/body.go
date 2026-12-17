@@ -54,6 +54,41 @@ func EnsureChildPath(body *string, parentPath, className string) string {
 	return path
 }
 
+// SetStaticValues sets static attribute values on the child objects of the
+// root object of class rootClass in body. values maps the path of class names
+// below the root object (e.g. "mribEntity/mribInst/mribDom") to the attribute
+// values of that class. Bodies that delete or reset attributes only hold the
+// attributes they change, but the device rejects objects without some of their
+// static values, such as a naming property that is not part of the RN. Objects
+// that are deleted are left unchanged.
+func SetStaticValues(body, rootClass string, values map[string]map[string]string) string {
+	if len(values) == 0 || !gjson.Get(body, gjsonEscape(rootClass)).Exists() {
+		return body
+	}
+	return setStaticValues(body, gjsonEscape(rootClass)+".children", "", values)
+}
+
+func setStaticValues(body, childrenPath, parentClassPath string, values map[string]map[string]string) string {
+	for i, child := range gjson.Get(body, childrenPath).Array() {
+		child.ForEach(func(className, node gjson.Result) bool {
+			classPath := className.String()
+			if parentClassPath != "" {
+				classPath = parentClassPath + "/" + classPath
+			}
+			if node.Get("attributes.status").String() == "deleted" {
+				return true
+			}
+			nodePath := childrenPath + "." + strconv.Itoa(i) + "." + gjsonEscape(className.String())
+			for _, name := range sortedKeys(values[classPath]) {
+				body, _ = sjson.Set(body, nodePath+".attributes."+gjsonEscape(name), values[classPath][name])
+			}
+			body = setStaticValues(body, nodePath+".children", classPath, values)
+			return true
+		})
+	}
+	return body
+}
+
 // SeparateRequest describes the parts of a body that the device only accepts
 // once their object already exists.
 type SeparateRequest struct {

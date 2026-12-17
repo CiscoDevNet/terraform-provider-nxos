@@ -381,6 +381,13 @@ var UserManagementMinVersions = map[string]helpers.MinVersion{}
 // UserManagementListClasses holds the list child classes of the resource.
 var UserManagementListClasses = map[string]bool{"aaaUser": true, "aaaUserRole": true, "aaaRoleFeatureGroup": true, "aaaFeatureName": true, "aaaRole": true, "aaaRoleRule": true, "aaaPermitVlan": true, "aaaPermitIntf": true, "aaaPermitVrf": true, "aaaTacacsPlusProvider": true, "aaaTacacsPlusProviderGroup": true, "aaaProviderRef": true, "aaaRadiusProvider": true, "aaaRadiusProviderGroup": true, "aaaDefaultAuthor": true, "pkiKeyRing": true, "pkiTP": true}
 
+// UserManagementStaticValues holds the static attribute values of child classes, keyed by the path of class names
+// below the root object. They are set on every object of these classes in a body, as the device rejects requests
+// without some of them (e.g. naming properties), also when they only reset attributes.
+var UserManagementStaticValues = map[string]map[string]string{
+	"aaaUser/aaaUserDomain": {"name": "all"},
+}
+
 // getUserManagementTree reads the object together with the subtree of all classes managed by the resource and the data source.
 func getUserManagementTree(ctx context.Context, device *NxosProviderDataDevice, dn string) (nxos.Res, error) {
 	return device.GetSubtree(ctx, dn, []string{"aaaPreLoginBanner", "aaaPostLoginBanner", "aaaLoginProtection", "aaaUser", "aaaUserDomain", "aaaUserRole", "aaaSshAuth", "aaaRoleFeatureGroup", "aaaFeatureName", "aaaRole", "aaaRoleRule", "aaaPermitVlan", "aaaPermitIntf", "aaaPermitVrf", "aaaTacacsPlusEp", "aaaTacacsPlusProvider", "aaaTacacsPlusProviderGroup", "aaaProviderRef", "aaaRadiusEp", "aaaRadiusServerMonitor", "aaaRadiusProvider", "aaaRadiusProviderGroup", "aaaProviderRef", "aaaAuthRealm", "aaaDefaultAuth", "aaaConsoleAuth", "aaaDefaultAuthor", "aaaDefaultAcc", "pkiEp", "pkiKeyRing", "pkiTP"}, UserManagementSubtreeClassMinVersions)
@@ -4219,6 +4226,7 @@ func (data UserManagement) toDeleteBody() nxos.Body {
 			}
 		}
 	}
+	body = helpers.SetStaticValues(body, data.getClassName(), UserManagementStaticValues)
 
 	return nxos.Body{Str: body}
 }
@@ -5425,6 +5433,7 @@ func (data UserManagement) toResetBody(preexisting map[string]bool) nxos.Body {
 			}
 		}
 	}
+	body = helpers.SetStaticValues(body, "aaaUserEp", UserManagementStaticValues)
 
 	return nxos.Body{Str: body}
 }
@@ -6689,6 +6698,7 @@ func (data UserManagement) toBodyWithDeletes(ctx context.Context, state UserMana
 			}
 		}
 	}
+	body.Str = helpers.SetStaticValues(body.Str, data.getClassName(), UserManagementStaticValues)
 
 	return body
 }

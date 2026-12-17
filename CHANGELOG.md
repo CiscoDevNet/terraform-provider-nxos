@@ -1,3 +1,7 @@
+## 0.24.1
+
+- Fix destroy and attribute removal of `nxos_system` MRIB settings failing with "naming property ('mribDom.name') is not set", by sending the static values of child objects (also the domain of `nxos_user_management` users) in reset and delete requests
+
 ## 0.24.0
 
 - Add NetFlow configuration (`sys/hwtelemetry/netflow`), including RTP settings (`netflow_rtp_*`) and NetFlow instances (`netflow_instances`) with flow timeout, records, exporters, monitors, profiles and interface attachments (`forward_instance_targets`), to `nxos_hardware_telemetry` resource and data source

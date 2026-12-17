@@ -1,1 +1,0 @@
-- Fix destroy and attribute removal of `nxos_system` MRIB settings failing with "naming property ('mribDom.name') is not set", by sending the static values of child objects (also the domain of `nxos_user_management` users) in reset and delete requests

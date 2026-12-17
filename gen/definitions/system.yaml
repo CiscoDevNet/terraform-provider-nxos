@@ -4109,7 +4109,7 @@ child_classes:
                 tf_name: port
                 type: String
                 description: 'Range of ports to disable the loop detection.'
-                example: 'eth1/10'
+                example: 'ethernet1/10'
   - class_name: mplsEntity
     doc_path: Routing%20and%20Forwarding/mpls:Entity/
     rn: mpls

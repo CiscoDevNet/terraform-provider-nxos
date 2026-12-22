@@ -17,3 +17,12 @@ updates:
       default-days: 3
       exclude:
         - 'github.com/netascode/*'
+    # By default only direct dependencies get version updates; include
+    # indirect ones so modules like golang.org/x/net stay current.
+    allow:
+      - dependency-type: 'all'
+    groups:
+      # The golang.org/x modules are released together; bundle them in one PR.
+      golang-x:
+        patterns:
+          - 'golang.org/x/*'

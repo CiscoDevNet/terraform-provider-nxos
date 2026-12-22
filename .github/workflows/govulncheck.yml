@@ -1,0 +1,44 @@
+# Scans for known vulnerabilities in Go dependencies and the Go standard
+# library/toolchain using govulncheck, and reports findings as GitHub code
+# scanning alerts (Security tab). Dependabot does not cover the standard
+# library or toolchain, so this fills that gap.
+name: Govulncheck
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Daily, to catch vulnerabilities disclosed after a release.
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  govulncheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      # Resolve Go exactly like the release workflow, so the scan reflects the
+      # toolchain that released binaries are built with.
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: 'go.mod'
+          cache: true
+      # govulncheck is pinned in go.mod via tools/tools.go, so Dependabot
+      # keeps it up to date.
+      - name: Run govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck -format sarif ./... > govulncheck.sarif
+      - name: Upload results to code scanning
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: govulncheck.sarif
+          category: govulncheck

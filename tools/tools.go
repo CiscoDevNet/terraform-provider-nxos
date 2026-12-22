@@ -25,4 +25,6 @@ import (
 	// Code generation
 	_ "golang.org/x/tools/cmd/goimports"
 	_ "gopkg.in/yaml.v3"
+	// Vulnerability scanning
+	_ "golang.org/x/vuln/cmd/govulncheck"
 )

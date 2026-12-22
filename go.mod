@@ -1,6 +1,6 @@
 module github.com/CiscoDevNet/terraform-provider-nxos
 
-go 1.26.0
+go 1.26.12
 
 require (
 	github.com/hashicorp/go-version v1.9.0
@@ -14,6 +14,7 @@ require (
 	github.com/tidwall/gjson v1.21.3
 	github.com/tidwall/sjson v1.2.12
 	golang.org/x/tools v0.54.0
+	golang.org/x/vuln v1.11.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 

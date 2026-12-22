@@ -1,1 +1,0 @@
-- Fix attribute values containing `&`, `<` or `>` together with a `"` or `\` (e.g. `query_condition` of `nxos_telemetry`) being stored with literal `\u0026`, `\u003c` or `\u003e` escapes on the device, which caused a permanent diff

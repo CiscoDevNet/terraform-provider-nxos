@@ -7,6 +7,10 @@ description: |-
 
 # Changelog
 
+## 0.24.2
+
+- Fix attribute values containing `&`, `<` or `>` together with a `"` or `\` (e.g. `query_condition` of `nxos_telemetry`) being stored with literal `\u0026`, `\u003c` or `\u003e` escapes on the device, which caused a permanent diff
+
 ## 0.24.1
 
 - Fix destroy and attribute removal of `nxos_system` MRIB settings failing with "naming property ('mribDom.name') is not set", by sending the static values of child objects (also the domain of `nxos_user_management` users) in reset and delete requests

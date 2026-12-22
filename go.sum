@@ -162,8 +162,8 @@ github.com/mitchellh/mapstructure v1.5.0/go.mod h1:bFUtVrKA4DC2yAKiSyO/QUcy7e+RR
 github.com/mitchellh/reflectwalk v1.0.0/go.mod h1:mSTlrgnPZtwu0c4WaC2kGObEpuNDbx0jmZXqmk4esnw=
 github.com/mitchellh/reflectwalk v1.0.2 h1:G2LzWKi524PWgd3mLHV8Y5k7s6XUvT0Gef6zxSIeXaQ=
 github.com/mitchellh/reflectwalk v1.0.2/go.mod h1:mSTlrgnPZtwu0c4WaC2kGObEpuNDbx0jmZXqmk4esnw=
-github.com/netascode/go-nxos v0.6.1 h1:XU62y1leng/weapIyuhzjUMdMOVQn1FXkUzIcPf9JgQ=
-github.com/netascode/go-nxos v0.6.1/go.mod h1:7hfYZT280Npr0kL6RsL4Mbywq1q/jukQlzrJ1SUuojE=
+github.com/netascode/go-nxos v0.6.2 h1:6cI4PVxbOYVOAJ/1+gStKMPNycSNI+mugO6a9kmuLgA=
+github.com/netascode/go-nxos v0.6.2/go.mod h1:mARQl3QMUsBAY7jsVrYHHeNlb/2elPUZys4ztuWO6co=
 github.com/oklog/run v1.2.0 h1:O8x3yXwah4A73hJdlrwo/2X6J62gE5qTMusH0dvz60E=
 github.com/oklog/run v1.2.0/go.mod h1:mgDbKRSwPhJfesJ4PntqFUbKQRZ50NgmZTSPlFA0YFk=
 github.com/pjbgf/sha1cd v0.3.2 h1:a9wb0bp1oC2TGwStyn0Umc/IGKQnEgF0vVaZ8QF8eo4=

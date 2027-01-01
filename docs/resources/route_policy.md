@@ -24,6 +24,7 @@ This resource can manage the route policy configuration on NX-OS devices, includ
 - [rtmapRsRtDstAtt](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/rtmap:RsRtDstAtt/)
 - [rtmapRsRtDstAccAtt](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/rtmap:RsRtDstAccAtt/)
 - [rtmapMatchRtDstV6](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/rtmap:MatchRtDstV6/)
+- [rtmapRsRtDstV6Att](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/rtmap:RsRtDstV6Att/)
 - [rtmapRsRtDstV6AccAtt](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/rtmap:RsRtDstV6AccAtt/)
 - [rtmapSetRegComm](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/rtmap:SetRegComm/)
 - [rtregcomItem](https://pubhub.devnetcloud.com/media/dme-docs-10-6-3/docs/Routing%20and%20Forwarding/rtregcom:Item/)
@@ -603,6 +604,8 @@ Optional:
   - Map key: `access_list_dn` - DN of Access List. For example: `sys/acl/ipv4/name-[ACL1]` or `sys/rpm/accesslist-[1.2.3.4/32]`. (see [below for nested schema](#nestedatt--route_maps--entries--match_route_access_lists))
 - `match_route_ipv6_access_lists` (Attributes Map) List of Match IPv6 Route Access Lists.
   - Map key: `access_list_dn` - DN of IPv6 Access List. For example: `sys/rpm/accesslist-[ACL1]`. (see [below for nested schema](#nestedatt--route_maps--entries--match_route_ipv6_access_lists))
+- `match_route_ipv6_prefix_lists` (Attributes Map) List of Match IPv6 Route Prefix Lists.
+  - Map key: `prefix_list_dn` - DN of IPv6 Prefix List. For example: `sys/rpm/pfxlistv6-[PREFIX_LIST1]`. (see [below for nested schema](#nestedatt--route_maps--entries--match_route_ipv6_prefix_lists))
 - `match_route_prefix_lists` (Attributes Map) List of Match Route Prefix Lists.
   - Map key: `prefix_list_dn` - DN of Prefix List. For example: `sys/rpm/pfxlistv4-[PREFIX_LIST1]` (see [below for nested schema](#nestedatt--route_maps--entries--match_route_prefix_lists))
 - `match_route_types` (Attributes Map) List of Match Route Types.
@@ -765,6 +768,10 @@ Optional:
 
 <a id="nestedatt--route_maps--entries--match_route_ipv6_access_lists"></a>
 ### Nested Schema for `route_maps.entries.match_route_ipv6_access_lists`
+
+
+<a id="nestedatt--route_maps--entries--match_route_ipv6_prefix_lists"></a>
+### Nested Schema for `route_maps.entries.match_route_ipv6_prefix_lists`
 
 
 <a id="nestedatt--route_maps--entries--match_route_prefix_lists"></a>

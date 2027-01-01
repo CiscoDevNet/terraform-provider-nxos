@@ -382,6 +382,19 @@ child_classes:
             description: 'Match IPv6 Route configuration.'
             exclude_test: true
             child_classes:
+              - class_name: rtmapRsRtDstV6Att
+                doc_path: Routing%20and%20Forwarding/rtmap:RsRtDstV6Att/
+                rn: rsrtDstV6Att-[%s]
+                type: list
+                tf_name: match_route_ipv6_prefix_lists
+                description: 'List of Match IPv6 Route Prefix Lists.'
+                attributes:
+                  - nxos_name: tDn
+                    tf_name: prefix_list_dn
+                    type: String
+                    description: 'DN of IPv6 Prefix List. For example: `sys/rpm/pfxlistv6-[PREFIX_LIST1]`.'
+                    example: sys/rpm/pfxlistv6-[PREFIX_LIST1]
+                    id: true
               - class_name: rtmapRsRtDstV6AccAtt
                 doc_path: Routing%20and%20Forwarding/rtmap:RsRtDstV6AccAtt/
                 rn: rsrtDstV6AccAtt-[%s]
@@ -1686,6 +1699,40 @@ test_prerequisites:
             value: line-protocol
     dependencies: [2]
 additional_tests:
+  # route map entry matching an IPv4 prefix list
+  - |-
+    resource "nxos_route_policy" "test" {
+      route_maps = {
+        "PREFIX_LIST_ROUTE_MAP" = {
+          entries = {
+            10 = {
+              action = "permit"
+              match_route_prefix_lists = {
+                "sys/rpm/pfxlistv4-[PREFIX_LIST1]" = {}
+              }
+            }
+          }
+        }
+      }
+      depends_on = [nxos_dme.PreReq0, nxos_dme.PreReq1, nxos_dme.PreReq2, nxos_dme.PreReq3]
+    }
+  # same entry matching an IPv6 prefix list, which the device rejects while the IPv4 match exists
+  - |-
+    resource "nxos_route_policy" "test" {
+      route_maps = {
+        "PREFIX_LIST_ROUTE_MAP" = {
+          entries = {
+            10 = {
+              action = "permit"
+              match_route_ipv6_prefix_lists = {
+                "sys/rpm/pfxlistv6-[PREFIX_LIST1]" = {}
+              }
+            }
+          }
+        }
+      }
+      depends_on = [nxos_dme.PreReq0, nxos_dme.PreReq1, nxos_dme.PreReq2, nxos_dme.PreReq3]
+    }
   # policy based routing route maps applied to an interface
   - |-
     resource "nxos_route_policy" "test" {

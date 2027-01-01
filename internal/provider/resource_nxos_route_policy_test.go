@@ -245,6 +245,12 @@ func TestAccRoutePolicyResource(t *testing.T) {
 			Config: testAccRoutePolicyResourcePrerequisitesConfig + testAccRoutePolicyResourceConfigAdditional0,
 		},
 		{
+			Config: testAccRoutePolicyResourcePrerequisitesConfig + testAccRoutePolicyResourceConfigAdditional1,
+		},
+		{
+			Config: testAccRoutePolicyResourcePrerequisitesConfig + testAccRoutePolicyResourceConfigAdditional2,
+		},
+		{
 			// Removing everything but the required attributes deletes the emptied single child objects
 			Config: testAccRoutePolicyResourcePrerequisitesConfig + testAccRoutePolicyResourceConfig_minimum(),
 		},
@@ -601,6 +607,42 @@ data "nxos_route_policy" "test" {
 }
 
 const testAccRoutePolicyResourceConfigAdditional0 = `
+resource "nxos_route_policy" "test" {
+  route_maps = {
+    "PREFIX_LIST_ROUTE_MAP" = {
+      entries = {
+        10 = {
+          action = "permit"
+          match_route_prefix_lists = {
+            "sys/rpm/pfxlistv4-[PREFIX_LIST1]" = {}
+          }
+        }
+      }
+    }
+  }
+  depends_on = [nxos_dme.PreReq0, nxos_dme.PreReq1, nxos_dme.PreReq2, nxos_dme.PreReq3]
+}
+`
+
+const testAccRoutePolicyResourceConfigAdditional1 = `
+resource "nxos_route_policy" "test" {
+  route_maps = {
+    "PREFIX_LIST_ROUTE_MAP" = {
+      entries = {
+        10 = {
+          action = "permit"
+          match_route_ipv6_prefix_lists = {
+            "sys/rpm/pfxlistv6-[PREFIX_LIST1]" = {}
+          }
+        }
+      }
+    }
+  }
+  depends_on = [nxos_dme.PreReq0, nxos_dme.PreReq1, nxos_dme.PreReq2, nxos_dme.PreReq3]
+}
+`
+
+const testAccRoutePolicyResourceConfigAdditional2 = `
 resource "nxos_route_policy" "test" {
   route_maps = {
     "PBR_ROUTE_MAP_V4" = {

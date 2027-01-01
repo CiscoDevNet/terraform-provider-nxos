@@ -106,6 +106,7 @@ type RoutePolicyRouteMapsEntries struct {
 	SetPolicyTag                            types.Int64                                                                `tfsdk:"set_policy_tag"`
 	MatchRoutePrefixLists                   map[string]RoutePolicyRouteMapsEntriesMatchRoutePrefixLists                `tfsdk:"match_route_prefix_lists"`
 	MatchRouteAccessLists                   map[string]RoutePolicyRouteMapsEntriesMatchRouteAccessLists                `tfsdk:"match_route_access_lists"`
+	MatchRouteIpv6PrefixLists               map[string]RoutePolicyRouteMapsEntriesMatchRouteIpv6PrefixLists            `tfsdk:"match_route_ipv6_prefix_lists"`
 	MatchRouteIpv6AccessLists               map[string]RoutePolicyRouteMapsEntriesMatchRouteIpv6AccessLists            `tfsdk:"match_route_ipv6_access_lists"`
 	SetRegularCommunityAdditive             types.String                                                               `tfsdk:"set_regular_community_additive"`
 	SetRegularCommunityNoCommunity          types.String                                                               `tfsdk:"set_regular_community_no_community"`
@@ -179,6 +180,9 @@ type RoutePolicyRouteMapsEntriesMatchRoutePrefixLists struct {
 }
 
 type RoutePolicyRouteMapsEntriesMatchRouteAccessLists struct {
+}
+
+type RoutePolicyRouteMapsEntriesMatchRouteIpv6PrefixLists struct {
 }
 
 type RoutePolicyRouteMapsEntriesMatchRouteIpv6AccessLists struct {
@@ -337,11 +341,11 @@ var RoutePolicySubtreeClassMinVersions = map[string]string{}
 var RoutePolicyMinVersions = map[string]helpers.MinVersion{}
 
 // RoutePolicyListClasses holds the list child classes of the resource.
-var RoutePolicyListClasses = map[string]bool{"rtpfxRuleV4": true, "rtpfxEntry": true, "rtpfxRuleV6": true, "rtmapRule": true, "rtmapEntry": true, "rtmapRsRtDstAtt": true, "rtmapRsRtDstAccAtt": true, "rtmapRsRtDstV6AccAtt": true, "rtregcomItem": true, "rtlargecomItem": true, "rtmapMatchRtTag": true, "rtmapRsRtNhAtt": true, "rtmapRsRegCommAtt": true, "rtmapRsExtCommAtt": true, "rtmapRsLargeCommAtt": true, "rtmapRsRtAsPathAccAtt": true, "rtmapRsRtAsnAsPathAccAtt": true, "rtextcomItem": true, "rtmapSetExtCommCost": true, "rtmapMatchRtIf": true, "rtmapMatchRtType": true, "rtmapSetNh": true, "rtmapSetIntf": true, "rtregcomRule": true, "rtregcomEntry": true, "rtextcomRule": true, "rtextcomEntry": true, "rtextcomExtRmac": true, "rtlargecomRule": true, "rtlargecomEntry": true, "rtlistRule": true, "rtlistEntry": true, "rpmRpmIf": true, "rpmRpmv6If": true}
+var RoutePolicyListClasses = map[string]bool{"rtpfxRuleV4": true, "rtpfxEntry": true, "rtpfxRuleV6": true, "rtmapRule": true, "rtmapEntry": true, "rtmapRsRtDstAtt": true, "rtmapRsRtDstAccAtt": true, "rtmapRsRtDstV6Att": true, "rtmapRsRtDstV6AccAtt": true, "rtregcomItem": true, "rtlargecomItem": true, "rtmapMatchRtTag": true, "rtmapRsRtNhAtt": true, "rtmapRsRegCommAtt": true, "rtmapRsExtCommAtt": true, "rtmapRsLargeCommAtt": true, "rtmapRsRtAsPathAccAtt": true, "rtmapRsRtAsnAsPathAccAtt": true, "rtextcomItem": true, "rtmapSetExtCommCost": true, "rtmapMatchRtIf": true, "rtmapMatchRtType": true, "rtmapSetNh": true, "rtmapSetIntf": true, "rtregcomRule": true, "rtregcomEntry": true, "rtextcomRule": true, "rtextcomEntry": true, "rtextcomExtRmac": true, "rtlargecomRule": true, "rtlargecomEntry": true, "rtlistRule": true, "rtlistEntry": true, "rpmRpmIf": true, "rpmRpmv6If": true}
 
 // getRoutePolicyTree reads the object together with the subtree of all classes managed by the resource and the data source.
 func getRoutePolicyTree(ctx context.Context, device *NxosProviderDataDevice, dn string) (nxos.Res, error) {
-	return device.GetSubtree(ctx, dn, []string{"rtpfxRuleV4", "rtpfxEntry", "rtpfxRuleV6", "rtpfxEntry", "rtmapRule", "rtmapEntry", "rtmapSetPolicyTag", "rtmapMatchRtDst", "rtmapRsRtDstAtt", "rtmapRsRtDstAccAtt", "rtmapMatchRtDstV6", "rtmapRsRtDstV6AccAtt", "rtmapSetRegComm", "rtregcomItem", "rtmapSetLargeComm", "rtlargecomItem", "rtmapMatchRtTag", "rtmapSetMetric", "rtmapSetMetricType", "rtmapSetNhPeerAddr", "rtmapSetPref", "rtmapSetPathSelection", "rtmapSetEvpn", "rtmapMatchRtNh", "rtmapRsRtNhAtt", "rtmapMatchRegComm", "rtmapRsRegCommAtt", "rtmapMatchExtComm", "rtmapRsExtCommAtt", "rtmapMatchLargeComm", "rtmapRsLargeCommAtt", "rtmapMatchAsPathAccessList", "rtmapRsRtAsPathAccAtt", "rtmapMatchAsnAsPathAccessList", "rtmapRsRtAsnAsPathAccAtt", "rtmapSetPrepend", "rtmapSetPrependLastAs", "rtmapSetRtTag", "rtmapSetWeight", "rtmapSetOrigin", "rtmapSetRttComm", "rtextcomItem", "rtmapSetExtComm", "rtextcomItem", "rtmapSetExtCommCost", "rtmapSetExtCommColor", "rtmapSetExtCommBandwidth", "rtmapSetExtCommRmac", "rtmapSetCommList", "rtmapSetExtCommList", "rtmapSetLargeCommList", "rtmapMatchRtIf", "rtmapMatchRtType", "rtmapSetNh", "rtmapSetIntf", "rtmapSetVrf", "rtregcomRule", "rtregcomEntry", "rtregcomItem", "rtextcomRule", "rtextcomEntry", "rtextcomItem", "rtextcomExtRmac", "rtlargecomRule", "rtlargecomEntry", "rtlargecomItem", "rtlistRule", "rtlistEntry", "rpmInst", "rpmRpmIf", "rpmRpmv6If"}, RoutePolicySubtreeClassMinVersions)
+	return device.GetSubtree(ctx, dn, []string{"rtpfxRuleV4", "rtpfxEntry", "rtpfxRuleV6", "rtpfxEntry", "rtmapRule", "rtmapEntry", "rtmapSetPolicyTag", "rtmapMatchRtDst", "rtmapRsRtDstAtt", "rtmapRsRtDstAccAtt", "rtmapMatchRtDstV6", "rtmapRsRtDstV6Att", "rtmapRsRtDstV6AccAtt", "rtmapSetRegComm", "rtregcomItem", "rtmapSetLargeComm", "rtlargecomItem", "rtmapMatchRtTag", "rtmapSetMetric", "rtmapSetMetricType", "rtmapSetNhPeerAddr", "rtmapSetPref", "rtmapSetPathSelection", "rtmapSetEvpn", "rtmapMatchRtNh", "rtmapRsRtNhAtt", "rtmapMatchRegComm", "rtmapRsRegCommAtt", "rtmapMatchExtComm", "rtmapRsExtCommAtt", "rtmapMatchLargeComm", "rtmapRsLargeCommAtt", "rtmapMatchAsPathAccessList", "rtmapRsRtAsPathAccAtt", "rtmapMatchAsnAsPathAccessList", "rtmapRsRtAsnAsPathAccAtt", "rtmapSetPrepend", "rtmapSetPrependLastAs", "rtmapSetRtTag", "rtmapSetWeight", "rtmapSetOrigin", "rtmapSetRttComm", "rtextcomItem", "rtmapSetExtComm", "rtextcomItem", "rtmapSetExtCommCost", "rtmapSetExtCommColor", "rtmapSetExtCommBandwidth", "rtmapSetExtCommRmac", "rtmapSetCommList", "rtmapSetExtCommList", "rtmapSetLargeCommList", "rtmapMatchRtIf", "rtmapMatchRtType", "rtmapSetNh", "rtmapSetIntf", "rtmapSetVrf", "rtregcomRule", "rtregcomEntry", "rtregcomItem", "rtextcomRule", "rtextcomEntry", "rtextcomItem", "rtextcomExtRmac", "rtlargecomRule", "rtlargecomEntry", "rtlargecomItem", "rtlistRule", "rtlistEntry", "rpmInst", "rpmRpmIf", "rpmRpmv6If"}, RoutePolicySubtreeClassMinVersions)
 }
 
 // End of section. //template:end types
@@ -382,6 +386,10 @@ func (data RoutePolicyRouteMapsEntriesMatchRoutePrefixLists) getRn(key string) s
 
 func (data RoutePolicyRouteMapsEntriesMatchRouteAccessLists) getRn(key string) string {
 	return fmt.Sprintf("rtrtDstAccAtt-[%s]", key)
+}
+
+func (data RoutePolicyRouteMapsEntriesMatchRouteIpv6PrefixLists) getRn(key string) string {
+	return fmt.Sprintf("rsrtDstV6Att-[%s]", key)
 }
 
 func (data RoutePolicyRouteMapsEntriesMatchRouteIpv6AccessLists) getRn(key string) string {
@@ -734,6 +742,14 @@ func (data RoutePolicy) toBody(config RoutePolicy) nxos.Body {
 						_ = nestedChildrenPath
 						prevBody := body
 						body = childBody
+						for key := range child.MatchRouteIpv6PrefixLists {
+							configChild, configChildOk := configChild.MatchRouteIpv6PrefixLists[key]
+							_ = configChild
+							_ = configChildOk
+							attrs = "{}"
+							attrs, _ = sjson.Set(attrs, "tDn", key)
+							body, _ = sjson.SetRaw(body, nestedChildrenPath+".-1.rtmapRsRtDstV6Att.attributes", attrs)
+						}
 						for key := range child.MatchRouteIpv6AccessLists {
 							configChild, configChildOk := configChild.MatchRouteIpv6AccessLists[key]
 							_ = configChild
@@ -1702,6 +1718,24 @@ func (data *RoutePolicy) fromBody(res gjson.Result) {
 															rrtmapMatchRtDstV6 = nestedV
 															return false
 														}
+														return true
+													},
+												)
+												rrtmapMatchRtDstV6.Get("rtmapMatchRtDstV6").Get("children").ForEach(
+													func(_, nestedV gjson.Result) bool {
+														nestedV.ForEach(
+															func(nestedClassname, nestedValue gjson.Result) bool {
+																if nestedClassname.String() == "rtmapRsRtDstV6Att" {
+																	var nestedChildrtmapRsRtDstV6Att RoutePolicyRouteMapsEntriesMatchRouteIpv6PrefixLists
+																	nestedMapKey := nestedValue.Get("attributes.tDn").String()
+																	if nestedChildrtmapEntry.MatchRouteIpv6PrefixLists == nil {
+																		nestedChildrtmapEntry.MatchRouteIpv6PrefixLists = make(map[string]RoutePolicyRouteMapsEntriesMatchRouteIpv6PrefixLists)
+																	}
+																	nestedChildrtmapEntry.MatchRouteIpv6PrefixLists[nestedMapKey] = nestedChildrtmapRsRtDstV6Att
+																}
+																return true
+															},
+														)
 														return true
 													},
 												)
@@ -3070,6 +3104,24 @@ func (data *RoutePolicy) updateFromBody(res gjson.Result) {
 						return true
 					},
 				)
+				for nc_ := range ncItem.MatchRouteIpv6PrefixLists {
+					nc_Item := ncItem.MatchRouteIpv6PrefixLists[nc_]
+					var rrtmapRsRtDstV6Att gjson.Result
+					rrtmapMatchRtDstV6.Get("rtmapMatchRtDstV6.children").ForEach(
+						func(_, v gjson.Result) bool {
+							if v.Get("rtmapRsRtDstV6Att.attributes.tDn").String() == nc_ {
+								rrtmapRsRtDstV6Att = v
+								return false
+							}
+							return true
+						},
+					)
+					if !rrtmapRsRtDstV6Att.Exists() {
+						delete(ncItem.MatchRouteIpv6PrefixLists, nc_)
+						continue
+					}
+					ncItem.MatchRouteIpv6PrefixLists[nc_] = nc_Item
+				}
 				for nc_ := range ncItem.MatchRouteIpv6AccessLists {
 					nc_Item := ncItem.MatchRouteIpv6AccessLists[nc_]
 					var rrtmapRsRtDstV6AccAtt gjson.Result
@@ -4457,9 +4509,13 @@ func (data RoutePolicy) managedDns() map[string]bool {
 					dns[rtmapRsRtDstAccAttDn__] = true
 				}
 			}
-			if !(len(child_.MatchRouteIpv6AccessLists) == 0) {
+			if !(len(child_.MatchRouteIpv6PrefixLists) == 0 && len(child_.MatchRouteIpv6AccessLists) == 0) {
 				rtmapMatchRtDstV6Dn__ := rtmapEntryDn_ + "/" + "mrtdstv6"
 				dns[rtmapMatchRtDstV6Dn__] = true
+				for key__, child__ := range child_.MatchRouteIpv6PrefixLists {
+					rtmapRsRtDstV6AttDn__ := rtmapMatchRtDstV6Dn__ + "/" + child__.getRn(key__)
+					dns[rtmapRsRtDstV6AttDn__] = true
+				}
 				for key__, child__ := range child_.MatchRouteIpv6AccessLists {
 					rtmapRsRtDstV6AccAttDn__ := rtmapMatchRtDstV6Dn__ + "/" + child__.getRn(key__)
 					dns[rtmapRsRtDstV6AccAttDn__] = true
@@ -4957,7 +5013,7 @@ func (data RoutePolicy) toResetBody(preexisting map[string]bool) nxos.Body {
 					}
 				}
 			}
-			if !(len(child_.MatchRouteIpv6AccessLists) == 0) {
+			if !(len(child_.MatchRouteIpv6PrefixLists) == 0 && len(child_.MatchRouteIpv6AccessLists) == 0) {
 				rtmapMatchRtDstV6Rn__ := "mrtdstv6"
 				rtmapMatchRtDstV6Dn__ := rtmapEntryDn_ + "/" + rtmapMatchRtDstV6Rn__
 				_ = rtmapMatchRtDstV6Dn__
@@ -4965,6 +5021,19 @@ func (data RoutePolicy) toResetBody(preexisting map[string]bool) nxos.Body {
 					rtmapEntryBody_, _ = sjson.Set(rtmapEntryBody_, "rtmapEntry.children.-1.rtmapMatchRtDstV6.attributes", map[string]interface{}{"rn": rtmapMatchRtDstV6Rn__, "status": "deleted"})
 				} else {
 					rtmapMatchRtDstV6Body__ := ""
+					for key__, child__ := range child_.MatchRouteIpv6PrefixLists {
+						_ = child__
+						rtmapRsRtDstV6AttRn__ := child__.getRn(key__)
+						rtmapRsRtDstV6AttDn__ := rtmapMatchRtDstV6Dn__ + "/" + rtmapRsRtDstV6AttRn__
+						_ = rtmapRsRtDstV6AttDn__
+						if !existed(rtmapRsRtDstV6AttDn__) {
+							rtmapMatchRtDstV6Body__, _ = sjson.Set(rtmapMatchRtDstV6Body__, "rtmapMatchRtDstV6.children.-1.rtmapRsRtDstV6Att.attributes", map[string]interface{}{"rn": rtmapRsRtDstV6AttRn__, "status": "deleted"})
+							continue
+						}
+						rtmapRsRtDstV6AttBody__ := ""
+						rtmapRsRtDstV6AttBody__, _ = sjson.Set(rtmapRsRtDstV6AttBody__, "rtmapRsRtDstV6Att.attributes.rn", rtmapRsRtDstV6AttRn__)
+						rtmapMatchRtDstV6Body__, _ = sjson.SetRaw(rtmapMatchRtDstV6Body__, "rtmapMatchRtDstV6.children.-1", rtmapRsRtDstV6AttBody__)
+					}
 					for key__, child__ := range child_.MatchRouteIpv6AccessLists {
 						_ = child__
 						rtmapRsRtDstV6AccAttRn__ := child__.getRn(key__)
@@ -6178,6 +6247,16 @@ func (data RoutePolicy) toBodyWithDeletes(ctx context.Context, state RoutePolicy
 						body.Str, _ = sjson.SetRaw(body.Str, deletePath+".-1", deleteBody)
 					}
 				}
+				for stateKey := range stateItemdi_.MatchRouteIpv6PrefixLists {
+					if _, found := planItemdi_.MatchRouteIpv6PrefixLists[stateKey]; !found {
+						stateChild := stateItemdi_.MatchRouteIpv6PrefixLists[stateKey]
+						deleteBody := ""
+						deleteBody, _ = sjson.Set(deleteBody, "rtmapRsRtDstV6Att.attributes.rn", stateChild.getRn(stateKey))
+						deleteBody, _ = sjson.Set(deleteBody, "rtmapRsRtDstV6Att.attributes.status", "deleted")
+						deletePath := helpers.EnsureChildPath(&body.Str, matchBodyPathdi_, "rtmapMatchRtDstV6") + ".children"
+						body.Str, _ = sjson.SetRaw(body.Str, deletePath+".-1", deleteBody)
+					}
+				}
 				for stateKey := range stateItemdi_.MatchRouteIpv6AccessLists {
 					if _, found := planItemdi_.MatchRouteIpv6AccessLists[stateKey]; !found {
 						stateChild := stateItemdi_.MatchRouteIpv6AccessLists[stateKey]
@@ -6828,6 +6907,13 @@ func (data RoutePolicy) toBodyWithDeletes(ctx context.Context, state RoutePolicy
 										for key := range stateChild.MatchRouteAccessLists {
 											if configChild, ok := configChild.MatchRouteAccessLists[key]; ok {
 												stateChild := stateChild.MatchRouteAccessLists[key]
+												_ = stateChild
+												_ = configChild
+											}
+										}
+										for key := range stateChild.MatchRouteIpv6PrefixLists {
+											if configChild, ok := configChild.MatchRouteIpv6PrefixLists[key]; ok {
+												stateChild := stateChild.MatchRouteIpv6PrefixLists[key]
 												_ = stateChild
 												_ = configChild
 											}

@@ -1,0 +1,1 @@
+- Add IPv6 prefix list matches of route map entries (`match_route_ipv6_prefix_lists`) to `nxos_route_policy` resource and data source
